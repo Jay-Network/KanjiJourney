@@ -5,6 +5,15 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.59 (2026-12-12) — iOS: a new guest's import link shows its result before the placement test (jworks:47)
+
+### Fixed
+- BUG-025: a new guest who opens the app through an import link now sees the import result first; the placement test opens after OK (both at once lost the result alert in simulator run 49025907495).
+- The theme "System" is forced to dark like "Light": on an iPad in light mode, titles without their own colour (e.g. "Japanese Placement Test") were black on the dark background.
+
+### Added
+- Deep-link log lines (queued / import done with counts / failed; never the kanji) and the simulator workflow saves them as `app-deep-link-log.txt`.
+
 ## v1.4.58 (2026-12-12) — Web: public guest learning site (jworks-codex:0)
 
 ### Added

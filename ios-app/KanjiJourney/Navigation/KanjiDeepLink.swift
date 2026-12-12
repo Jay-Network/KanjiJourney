@@ -49,8 +49,13 @@ final class DeepLinkQueue: ObservableObject {
     private(set) var isProcessing = false
 
     func enqueue(_ url: URL) {
-        guard let link = KanjiDeepLink(url: url) else { return }
+        // Logs counts and the URL host only, never the kanji in the link.
+        guard let link = KanjiDeepLink(url: url) else {
+            NSLog("%@", "KanjiJourney deep link: ignored URL (host \(url.host ?? "none"))")
+            return
+        }
         pending.append(link)
+        NSLog("%@", "KanjiJourney deep link: queued (\(pending.count) pending)")
     }
 
     func beginNext(isReady: Bool) -> KanjiDeepLink? {

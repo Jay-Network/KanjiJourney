@@ -34,7 +34,10 @@ struct KanjiJourneyApp: App {
         case .dark:
             return .dark
         case .system:
-            return nil
+            // Same reason as .light: on an iPad set to light mode, `nil` made every Text
+            // without its own colour black on the dark background (the Placement Test
+            // title, simulator run 49025907495, BUGS.md BUG-025).
+            return .dark
         }
     }
 }

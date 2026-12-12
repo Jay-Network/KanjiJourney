@@ -12,6 +12,8 @@ struct AppNavigation: View {
     @State private var isAuthenticated = false
     @State private var deepLinkDiscovery: DeepLinkDiscovery?
     @State private var deepLinkMessage: String?
+    /// A new guest arrived through a link: open the placement test after its result is dismissed.
+    @State private var placementAfterDeepLinks = false
 
     private struct DeepLinkDiscovery: Identifiable {
         let item: CollectedItem
@@ -91,6 +93,10 @@ struct AppNavigation: View {
 
     private func finishDeepLink() {
         deepLinks.finish()
+        if placementAfterDeepLinks && deepLinks.pending.isEmpty {
+            placementAfterDeepLinks = false
+            path.append(NavRoute.placementTest)
+        }
         processPendingDeepLink()
     }
 
@@ -124,6 +130,7 @@ struct AppNavigation: View {
                 case .importKanji(let literals, let source):
                     try await container.importKanjiUseCase.receiveKanji(literals: literals, sourceApp: source)
                     let result = try await container.importKanjiUseCase.processPending()
+                    NSLog("%@", "KanjiJourney deep link: import done (\(literals.count) sent, \(result.imported) added, \(result.alreadyKnown) known, \(result.notFound) not found)")
                     NotificationCenter.default.post(name: .localKanjiDataDidChange, object: nil)
                     deepLinkMessage = KanjiDeepLink.importMessage(
                         imported: result.imported, alreadyKnown: result.alreadyKnown, notFound: result.notFound
@@ -134,6 +141,7 @@ struct AppNavigation: View {
                     finishDeepLink()
                 }
             } catch {
+                NSLog("%@", "KanjiJourney deep link: failed (\(error.localizedDescription))")
                 deepLinkMessage = "Could not finish opening this link. Please try again."
             }
         }
@@ -143,8 +151,14 @@ struct AppNavigation: View {
     private func navigateAfterLogin() {
         let assessmentDone = UserDefaults.standard.bool(forKey: "assessment_completed")
         isAuthenticated = true
-        if !assessmentDone {
+        guard !assessmentDone else { return }
+        if deepLinks.pending.isEmpty {
             path.append(NavRoute.placementTest)
+        } else {
+            // A link (e.g. a teacher's kanji import) came with this launch: show its result
+            // first, then the placement test. Pushing both at once lost the result alert
+            // (simulator run 49025907495, BUGS.md BUG-025).
+            placementAfterDeepLinks = true
         }
     }
 
