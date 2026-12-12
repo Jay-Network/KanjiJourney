@@ -69,8 +69,11 @@ final class SimulatorImportUITests: XCTestCase {
         if app.staticTexts["Japanese Placement Test"].waitForExistence(timeout: 5) {
             app.buttons["Back"].firstMatch.tap()
         }
-        let collect = app.buttons["Collect"]
-        XCTAssertTrue(collect.waitForExistence(timeout: 10), "BLOCKER: main tabs not available after guest entry")
+        // Two "Collect" buttons exist (run 49038008991: "Multiple matching elements"); tap the visible one.
+        let collectButtons = app.buttons.matching(identifier: "Collect")
+        XCTAssertTrue(collectButtons.firstMatch.waitForExistence(timeout: 10), "BLOCKER: main tabs not available after guest entry")
+        let collect = try XCTUnwrap(collectButtons.allElementsBoundByIndex.first(where: { $0.isHittable }),
+                                    "BLOCKER: no tappable Collect tab")
         collect.tap()
         let flashcards = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Flashcards")).firstMatch
         XCTAssertTrue(flashcards.waitForExistence(timeout: 15), "BLOCKER: Flashcards deck entry missing")

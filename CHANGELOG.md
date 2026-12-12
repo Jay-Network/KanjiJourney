@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.63 (2026-12-12) — CI: simulator test taps the visible Collect tab (jworks:47)
+
+### Fixed
+- The simulator import test stopped at "Multiple matching elements" for "Collect" after the import itself passed (run 49038008991: 187 of 187 kanji added, result alert shown). It now taps the visible one.
+
 ## v1.4.62 (2026-12-12) — iOS/CI: test the import link in the exact form students get (jworks:47)
 
 ### Fixed
