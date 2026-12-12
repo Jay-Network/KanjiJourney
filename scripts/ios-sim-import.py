@@ -6,7 +6,7 @@ import plistlib
 import shutil
 import subprocess
 import sys
-from urllib.parse import urlencode
+from urllib.parse import quote
 
 
 def run(*args):
@@ -58,7 +58,9 @@ def import_kanji():
     if not literals or any(len(item) != 1 for item in literals) or len(literals) != len(set(literals)):
         raise RuntimeError("BLOCKER: dispatch input must contain unique single-character kanji")
     kanji = ",".join(literals)
-    url = "kanjijourney://import?" + urlencode({"kanji": kanji, "source": "tutoringjay"})
+    # Same form as the links students get (commas left plain): 187 kanji = 1,916 characters.
+    # urlencode() made it 2,288, and that link reached the app with no readable kanji (run 49034966967).
+    url = "kanjijourney://import?kanji=" + quote(kanji, safe=",") + "&source=tutoringjay"
     print(f"::add-mask::{kanji}")
     print(f"::add-mask::{url}")
     products = Path(os.environ["RUNNER_TEMP"]) / "derived/Build/Products"

@@ -33,6 +33,17 @@ enum KanjiDeepLink: Equatable {
         }
     }
 
+    /// Why a URL was not accepted, without its kanji: lengths and query item names only.
+    static func describeRejected(_ url: URL) -> String {
+        let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        let items = components?.queryItems ?? []
+        let names = items.isEmpty ? "none" : items.map(\.name).joined(separator: "|")
+        let kanjiLength = items.first(where: { $0.name == "kanji" })?.value?.count ?? -1
+        return "host \(url.host ?? "none"), url length \(url.absoluteString.count), "
+            + "query length \(components?.percentEncodedQuery?.count ?? -1), "
+            + "components \(components == nil ? "nil" : "ok"), items \(names), kanji value length \(kanjiLength)"
+    }
+
     static func importMessage(imported: Int32, alreadyKnown: Int32, notFound: Int32) -> String {
         var parts: [String] = []
         if imported > 0 { parts.append("\(imported) kanji added to study deck") }
@@ -51,7 +62,7 @@ final class DeepLinkQueue: ObservableObject {
     func enqueue(_ url: URL) {
         // Logs counts and the URL host only, never the kanji in the link.
         guard let link = KanjiDeepLink(url: url) else {
-            NSLog("%@", "KanjiJourney deep link: ignored URL (host \(url.host ?? "none"))")
+            NSLog("%@", "KanjiJourney deep link: ignored URL (\(KanjiDeepLink.describeRejected(url)))")
             return
         }
         pending.append(link)

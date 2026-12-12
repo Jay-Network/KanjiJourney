@@ -5,6 +5,14 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.62 (2026-12-12) — iOS/CI: test the import link in the exact form students get (jworks:47)
+
+### Fixed
+- BUG-025: the simulator test now opens the import link with plain commas, as student links are written (187 kanji = 1,916 characters); its urlencode form (2,288 characters) reached the app with no readable kanji.
+
+### Added
+- A rejected link logs why, without its kanji: URL and query length, query item names, kanji-value length.
+
 ## v1.4.61 (2026-12-12) — CI: the simulator import test answers iOS's "Open in KanjiJourney?" dialog (jworks:47)
 
 ### Fixed
