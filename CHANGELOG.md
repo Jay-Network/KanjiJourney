@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.60 (2026-12-12) — Web: update framework dependencies (jworks-codex:0)
+
+### Fixed
+- Update the web runtime and matching lint configuration to Next.js 16.5.1 before the first public deployment. Web version: 0.1.2.
+
 ## v1.4.59 (2026-12-12) — iOS: a new guest's import link shows its result before the placement test (jworks:47)
 
 ### Fixed
