@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.52 (2026-12-12) — docs: MISTAKES M-012 (jworks:44)
+
+### Docs
+- MISTAKES.md M-012: a claude.ai link was described to jayhub:131 as openable by Jay without checking; hand Jay files unless a link is proven from his account; headless Chrome gets `--password-store=basic`.
+
 ## v1.4.51 (2026-11-14) — docs: v1.4.49 results, tester APK 1.4.50 (jworks:44)
 
 ### Docs

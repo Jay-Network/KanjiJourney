@@ -58,3 +58,8 @@ Log of agent decision/reasoning errors. BUGS = code broke, MISTAKES = agent chos
 **What:** I stopped two background `./gradlew` runs with TaskStop, which ends the shell, and started a new run. The Gradle daemon kept executing the old build, so the new run failed after 47 minutes on "Timeout waiting to lock file hash cache ... in use by another Gradle instance" (owner PID 3609755) plus collisions in `mergeDebugAssets` and `mergeExtDexDebug` outputs.
 **Why wrong:** Killing the client does not stop work the daemon already accepted. I assumed "stopped" meant the build ended without checking the daemon.
 **Lesson:** After stopping a background Gradle run, check that no Gradle daemon in this repo is still busy (`ps` for the daemon's CPU, or wait for it) before starting the next run, or let the running build finish. Never run `./gradlew --stop` on a shared host: it stops every agent's daemons.
+
+### M-012: Told jayhub:131 that Jay could open a claude.ai link without checking it (2026-12-12)
+**What:** I published the playtest plan as a claude.ai artifact and wrote to jayhub:131 that it was "private to his claude.ai account, so he can open it". jayhub:131 could not open it, and I had no evidence that Jay could. The page belongs to the seat this session runs on (team_3), not to his personal account.
+**Why wrong:** I stated an assumption about who owns the link as a fact, in a message meant for Jay. If jayhub:131 had passed it on, Jay would have hit a page he could not open.
+**Lesson:** For anything Jay must open, hand over a file he can certainly read (a PDF or the HTML in agent-text) unless the link has been opened from his account. Also: running Chrome headless reached for DBus; pass `--password-store=basic` so it never touches his desktop keyring.
