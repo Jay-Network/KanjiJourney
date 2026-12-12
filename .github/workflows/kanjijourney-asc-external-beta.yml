@@ -1,0 +1,226 @@
+name: KanjiJourney iPad External TestFlight
+
+# Manual only. Jay's go (12-12, via tutoringjay:1 and jayhub:131); reviewed by jworks:66 before the first run.
+# setup:  finds or creates ONE external beta group with a public link and a small tester limit on the iPad
+#         app (6759483601), sets the test information and review contact, adds ONE build to that group and
+#         submits that build to Beta App Review.
+# status: reads the group, its public link, the build's external state and its review submission.
+# Never invites anyone by email, never touches another app or group, never deletes anything.
+# The key stays in env and the signed token only in an Authorization header; nothing secret is printed.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'setup or status'
+        required: true
+        default: 'status'
+      build_number:
+        description: 'CFBundleVersion of the iPad build (e.g. 130)'
+        required: true
+        default: '130'
+      group_name:
+        description: 'External beta group name'
+        required: true
+        default: 'Students'
+      public_link_limit:
+        description: 'Maximum testers through the public link'
+        required: true
+        default: '10'
+      contact_first_name:
+        description: 'Beta App Review contact first name (setup only)'
+        required: false
+      contact_last_name:
+        description: 'Beta App Review contact last name (setup only)'
+        required: false
+      contact_email:
+        description: 'Beta App Review contact email, also the feedback email (setup only)'
+        required: false
+      contact_phone:
+        description: 'Beta App Review contact phone (setup only)'
+        required: false
+      privacy_policy_url:
+        description: 'Privacy policy URL for the test information (setup, optional)'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  external-beta:
+    name: External TestFlight (${{ inputs.action }})
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyJWT
+        run: python -m pip install --quiet 'pyjwt[crypto]==2.9.0'
+
+      - name: App Store Connect
+        env:
+          API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+          API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+          ACTION: ${{ inputs.action }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          GROUP_NAME: ${{ inputs.group_name }}
+          LINK_LIMIT: ${{ inputs.public_link_limit }}
+          CONTACT_FIRST: ${{ inputs.contact_first_name }}
+          CONTACT_LAST: ${{ inputs.contact_last_name }}
+          CONTACT_EMAIL: ${{ inputs.contact_email }}
+          CONTACT_PHONE: ${{ inputs.contact_phone }}
+          PRIVACY_URL: ${{ inputs.privacy_policy_url }}
+        run: |
+          python - <<'EOF'
+          import base64, json, os, time, urllib.error, urllib.parse, urllib.request
+          import jwt
+
+          APP_ID = "6759483601"  # com.jworks.kanjiquest.ipad, the iPad app record
+          env = os.environ
+          action, build_number, group_name = env["ACTION"], env["BUILD_NUMBER"], env["GROUP_NAME"]
+          if action not in ("setup", "status"):
+              raise SystemExit(f"REFUSED: action must be setup or status, got {action!r}")
+          now = int(time.time())
+          token = jwt.encode(
+              {"iss": env["API_ISSUER_ID"], "iat": now, "exp": now + 1200, "aud": "appstoreconnect-v1"},
+              base64.b64decode(env["API_KEY_BASE64"]).decode(),
+              algorithm="ES256",
+              headers={"kid": env["API_KEY_ID"], "typ": "JWT"},
+          )
+
+          def call(method, path, params=None, body=None):
+              url = "https://api.appstoreconnect.apple.com" + path
+              if params:
+                  url += "?" + urllib.parse.urlencode(params)
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(url, data=data, method=method,
+                                           headers={"Authorization": "Bearer " + token,
+                                                    "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:
+                  # Status and Apple's error titles/details only; never the request headers.
+                  try:
+                      errs = [(x.get("title"), x.get("detail")) for x in json.load(e).get("errors", [])]
+                  except Exception:
+                      errs = []
+                  raise SystemExit(f"HTTP {e.code} on {method} {path}: {errs}")
+
+          builds = call("GET", "/v1/builds", {"filter[app]": APP_ID, "filter[version]": build_number,
+                                              "include": "buildBetaDetail"})
+          if len(builds["data"]) != 1:
+              raise SystemExit(f"REFUSED: expected exactly one iPad build {build_number}, found {len(builds['data'])}")
+          build = builds["data"][0]
+          if build["attributes"].get("processingState") != "VALID" or build["attributes"].get("expired"):
+              raise SystemExit(f"REFUSED: build {build_number} is not a valid unexpired build: "
+                               f"{build['attributes'].get('processingState')}, expired={build['attributes'].get('expired')}")
+          build_id = build["id"]
+
+          groups = [g for g in call("GET", f"/v1/apps/{APP_ID}/betaGroups", {"limit": 200})["data"]
+                    if g["attributes"].get("name") == group_name]
+          if len(groups) > 1:
+              raise SystemExit(f"REFUSED: {len(groups)} groups named {group_name!r}; expected at most one")
+          group = groups[0] if groups else None
+
+          if action == "setup":
+              missing = [k for k in ("CONTACT_FIRST", "CONTACT_LAST", "CONTACT_EMAIL", "CONTACT_PHONE") if not env.get(k)]
+              if missing:
+                  raise SystemExit(f"REFUSED: setup needs the review contact inputs, missing {missing}")
+              if group and group["attributes"].get("isInternalGroup"):
+                  raise SystemExit(f"REFUSED: {group_name!r} is an internal group; this job only uses an external group")
+              limit = int(env["LINK_LIMIT"])
+              if not 1 <= limit <= 100:
+                  raise SystemExit(f"REFUSED: public link limit {limit} is outside 1-100")
+              link_attrs = {"publicLinkEnabled": True, "publicLinkLimitEnabled": True,
+                            "publicLinkLimit": limit, "feedbackEnabled": True}
+              if group is None:
+                  group = call("POST", "/v1/betaGroups", body={"data": {
+                      "type": "betaGroups",
+                      "attributes": {"name": group_name, **link_attrs},
+                      "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})["data"]
+                  print(f"created group {group_name!r} id={group['id']}")
+              else:
+                  group = call("PATCH", f"/v1/betaGroups/{group['id']}", body={"data": {
+                      "type": "betaGroups", "id": group["id"], "attributes": link_attrs}})["data"]
+                  print(f"updated group {group_name!r} id={group['id']}")
+
+              # Test information (en-US): what testers and Apple's reviewer read.
+              loc_attrs = {
+                  "description": ("KanjiJourney is a kanji learning game. Students practise kanji through "
+                                  "recognition, writing and flashcard rounds. Their tutor gives them a "
+                                  "kanjijourney://import link with the kanji from their tests; opening it adds "
+                                  "those kanji to the study deck."),
+                  "feedbackEmail": env["CONTACT_EMAIL"],
+              }
+              if env.get("PRIVACY_URL"):
+                  loc_attrs["privacyPolicyUrl"] = env["PRIVACY_URL"]
+              locs = [l for l in call("GET", f"/v1/apps/{APP_ID}/betaAppLocalizations")["data"]
+                      if l["attributes"].get("locale") == "en-US"]
+              if locs:
+                  call("PATCH", f"/v1/betaAppLocalizations/{locs[0]['id']}", body={"data": {
+                      "type": "betaAppLocalizations", "id": locs[0]["id"], "attributes": loc_attrs}})
+              else:
+                  call("POST", "/v1/betaAppLocalizations", body={"data": {
+                      "type": "betaAppLocalizations", "attributes": {"locale": "en-US", **loc_attrs},
+                      "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})
+              print("test information set (en-US)")
+
+              # Beta App Review contact. No demo account: the sign-in screen has "Try as Guest"
+              # (LoginView onContinueWithoutAccount), so the reviewer needs no account.
+              detail = call("GET", f"/v1/apps/{APP_ID}/betaAppReviewDetail")["data"]
+              call("PATCH", f"/v1/betaAppReviewDetails/{detail['id']}", body={"data": {
+                  "type": "betaAppReviewDetails", "id": detail["id"], "attributes": {
+                      "contactFirstName": env["CONTACT_FIRST"], "contactLastName": env["CONTACT_LAST"],
+                      "contactEmail": env["CONTACT_EMAIL"], "contactPhone": env["CONTACT_PHONE"],
+                      "demoAccountRequired": False,
+                      "notes": ("No account is needed. Launch the app, tap 'Unlock All Modes', then "
+                                "'Try as Guest' on the sign-in screen. To test the import: open "
+                                "kanjijourney://import?kanji=%E5%AD%97,%E5%AD%A6&source=tutoringjay "
+                                "in Safari; the app adds those two kanji to the study deck and shows "
+                                "how many were added. A link opened earlier waits until you are past "
+                                "the sign-in screen."),
+                  }}})
+              print("review contact set")
+
+              # What to test, for this build.
+              blocs = [l for l in call("GET", f"/v1/builds/{build_id}/betaBuildLocalizations")["data"]
+                       if l["attributes"].get("locale") == "en-US"]
+              whats_new = "Open your tutor's kanjijourney://import link to add your test kanji, then practise them in Flashcards."
+              if blocs:
+                  call("PATCH", f"/v1/betaBuildLocalizations/{blocs[0]['id']}", body={"data": {
+                      "type": "betaBuildLocalizations", "id": blocs[0]["id"], "attributes": {"whatsNew": whats_new}}})
+              else:
+                  call("POST", "/v1/betaBuildLocalizations", body={"data": {
+                      "type": "betaBuildLocalizations", "attributes": {"locale": "en-US", "whatsNew": whats_new},
+                      "relationships": {"build": {"data": {"type": "builds", "id": build_id}}}}})
+              print("what to test set")
+
+              call("POST", f"/v1/betaGroups/{group['id']}/relationships/builds",
+                   body={"data": [{"type": "builds", "id": build_id}]})
+              print(f"build {build_number} added to {group_name!r}")
+
+              existing = call("GET", f"/v1/builds/{build_id}/betaAppReviewSubmission")["data"]
+              if existing:
+                  print(f"review submission already exists: {existing['attributes'].get('betaReviewState')}")
+              else:
+                  sub = call("POST", "/v1/betaAppReviewSubmissions", body={"data": {
+                      "type": "betaAppReviewSubmissions",
+                      "relationships": {"build": {"data": {"type": "builds", "id": build_id}}}}})["data"]
+                  print(f"submitted build {build_number} to Beta App Review: {sub['attributes'].get('betaReviewState')}")
+
+          # status (also printed after setup)
+          if group is None:
+              print(f"no group named {group_name!r}")
+          else:
+              g = call("GET", f"/v1/betaGroups/{group['id']}")["data"]["attributes"]
+              print(f"group {group_name!r}: internal={g.get('isInternalGroup')} publicLinkEnabled={g.get('publicLinkEnabled')} "
+                    f"limit={g.get('publicLinkLimit')} publicLink={g.get('publicLink')}")
+          b = call("GET", f"/v1/builds/{build_id}", {"include": "buildBetaDetail"})
+          beta = next((x["attributes"] for x in b.get("included", []) if x["type"] == "buildBetaDetails"), {})
+          sub = call("GET", f"/v1/builds/{build_id}/betaAppReviewSubmission")["data"]
+          print(f"build {build_number}: internal={beta.get('internalBuildState')} external={beta.get('externalBuildState')} "
+                f"review={(sub or {}).get('attributes', {}).get('betaReviewState')}")
+          EOF

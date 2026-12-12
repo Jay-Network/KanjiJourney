@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.55 (2026-12-12) — CI: iPad external TestFlight job (jworks:47)
+
+### Added
+- `.github/workflows/kanjijourney-asc-external-beta.yml`, manual only. `setup` finds or creates ONE external beta group (default "Students") on the iPad app with a public link and a small tester limit. It then sets the test information and the Beta App Review contact, adds one build, and submits that build to Beta App Review. `status` reads back the group, the public link, the build's external state and its review state. It invites no one by email, touches no other app or group, and deletes nothing. The review contact comes in as run inputs, so no personal data sits in the repo. Jay's go 12-12 (tutoringjay:1, dlg-a7dff324; jayhub:131 ruling 14:27), for his student's kanji practice; jworks:66 reviews it before the first run (task #33).
+
 ## v1.4.54 (2026-12-12) — iOS: import links no longer crash the app, BUG-024 (jworks:47)
 
 ### Fixed
