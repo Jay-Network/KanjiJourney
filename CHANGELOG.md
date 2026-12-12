@@ -8,7 +8,7 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 ## v1.4.57 (2026-12-12) — CI: isolate the import UI-test scheme (jworks-codex:0)
 
 ### Fixed
-- The manual simulator import workflow now builds a dedicated app and UI-test scheme. The first run also compiled stale RecognitionViewModel unit tests despite its selected UI test, blocking the import check. The existing full test scheme is retained.
+- The manual simulator import workflow now builds a dedicated app and UI-test scheme. The first run also compiled stale RecognitionViewModel unit tests despite its selected UI test, blocking the import check. The existing full test scheme is retained; the broken unit tests remain open in BUGS.md.
 
 ## v1.4.56 (2026-12-12) — CI: unsigned iPad simulator import check (jworks-codex:0)
 
