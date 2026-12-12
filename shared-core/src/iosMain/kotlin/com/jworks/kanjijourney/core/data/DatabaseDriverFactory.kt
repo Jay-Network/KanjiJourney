@@ -170,6 +170,19 @@ actual class DatabaseDriverFactory {
                 last_pull_at INTEGER NOT NULL DEFAULT 0,
                 last_full_pull_at INTEGER NOT NULL DEFAULT 0
             )""",
+            // Kanji received through kanjijourney://import links (ReceivedKanji.sq). The bundled
+            // database never had this table, so an import link would crash the app (BUG-024,
+            // fixed for Android in v1.4.53; same columns as androidMain).
+            """CREATE TABLE IF NOT EXISTS received_kanji (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                kanji_literal TEXT NOT NULL,
+                kanji_id INTEGER,
+                source_app TEXT NOT NULL DEFAULT 'kanjisage',
+                received_at INTEGER NOT NULL,
+                processed_at INTEGER,
+                status TEXT NOT NULL DEFAULT 'pending',
+                UNIQUE(kanji_literal, source_app)
+            )""",
             // Indexes
             "CREATE INDEX IF NOT EXISTS idx_sync_queue_status ON coin_sync_queue(sync_status, created_at)",
             "CREATE INDEX IF NOT EXISTS idx_unlocks_user ON premium_content_unlocks(user_id, content_type)",

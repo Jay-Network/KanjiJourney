@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.54 (2026-12-12) — iOS: import links no longer crash the app, BUG-024 (jworks:47)
+
+### Fixed
+- The iOS database factory (`shared-core/src/iosMain/.../data/DatabaseDriverFactory.kt` `ensureNewTables`) now creates `received_kanji`, with the same columns as Android v1.4.53 and `ReceivedKanji.sq`. iOS handles `kanjijourney://import` through `ImportKanjiUseCase` → `ReceivedKanjiRepositoryImpl` (since v1.4.36), and the bundled database never had that table, so every import link would have crashed the iOS app the same way it crashed Android. Needed for a student's kanji practice on iPad (tutoringjay:1, dlg-c7febf87).
+
 ## v1.4.53 (2026-12-12) — Import links no longer crash the app, BUG-024 (jworks:44)
 
 ### Fixed
