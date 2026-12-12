@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.53 (2026-12-12) — Import links no longer crash the app, BUG-024 (jworks:44)
+
+### Fixed
+- Opening any kanjijourney://import link (KanjiSage's "send to KanjiJourney", or a teacher's practice list) crashed the app with "no such table: received_kanji": the bundled database never had that table. DatabaseDriverFactory.ensureNewTables() now creates it, on every start, so phones that already have the app get it when they update.
+
 ## v1.4.52 (2026-12-12) — docs: MISTAKES M-012 (jworks:44)
 
 ### Docs

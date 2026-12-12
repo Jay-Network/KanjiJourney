@@ -271,6 +271,21 @@ actual class DatabaseDriverFactory(private val context: Context) {
                 )
             """.trimIndent())
 
+            // Kanji received through kanjijourney://import links (ReceivedKanji.sq). The bundled
+            // database never had this table, so every import link crashed the app (BUG-024).
+            it.execSQL("""
+                CREATE TABLE IF NOT EXISTS received_kanji (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    kanji_literal TEXT NOT NULL,
+                    kanji_id INTEGER,
+                    source_app TEXT NOT NULL DEFAULT 'kanjisage',
+                    received_at INTEGER NOT NULL,
+                    processed_at INTEGER,
+                    status TEXT NOT NULL DEFAULT 'pending',
+                    UNIQUE(kanji_literal, source_app)
+                )
+            """.trimIndent())
+
             // Insert default deck if empty
             val deckGroupCount = it.rawQuery("SELECT COUNT(*) FROM flashcard_deck_group", null).use { c -> c.moveToFirst(); c.getLong(0) }
             if (deckGroupCount == 0L) {
