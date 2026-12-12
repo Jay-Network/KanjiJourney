@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.61 (2026-12-12) — CI: the simulator import test answers iOS's "Open in KanjiJourney?" dialog (jworks:47)
+
+### Fixed
+- BUG-025 (real cause): XCTest's automatic interruption handling tapped Cancel on the system dialog that `simctl openurl` shows, so the import link never reached the app. The UI test now taps "Open" first. The workflow log keeps every "KanjiJourney" app line.
+
 ## v1.4.60 (2026-12-12) — Web: update framework dependencies (jworks-codex:0)
 
 ### Fixed

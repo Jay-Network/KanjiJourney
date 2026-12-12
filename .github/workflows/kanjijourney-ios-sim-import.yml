@@ -75,9 +75,10 @@ jobs:
           fi
           if [ -n "${SIMULATOR_UDID:-}" ]; then
             xcrun simctl io "$SIMULATOR_UDID" screenshot evidence/final-screen.png
-            # The app's own deep-link lines (counts only, no kanji): queued / import done / failed
+            # The app's own log lines (start-up steps; deep link queued / import done with counts /
+            # failed; never the kanji). Start-up lines prove the capture works when no link line shows.
             xcrun simctl spawn "$SIMULATOR_UDID" log show --last 30m --style compact \
-              --predicate 'eventMessage CONTAINS "KanjiJourney deep link"' > evidence/app-deep-link-log.txt 2>&1 || true
+              --predicate 'eventMessage BEGINSWITH "KanjiJourney"' > evidence/app-deep-link-log.txt 2>&1 || true
           fi
           git rev-parse HEAD > evidence/commit.txt
       - uses: actions/upload-artifact@v4

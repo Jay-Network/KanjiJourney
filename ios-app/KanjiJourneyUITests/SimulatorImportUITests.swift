@@ -20,6 +20,15 @@ final class SimulatorImportUITests: XCTestCase {
         XCTAssertFalse(literals.isEmpty)
         let app = XCUIApplication()
         XCTAssertNotEqual(app.state, .notRunning, "BLOCKER: app stopped after simctl opened the import URL")
+
+        // simctl openurl leaves iOS's "Open in "KanjiJourney"?" dialog on screen. Answer it here:
+        // otherwise XCTest's automatic interruption handling taps Cancel at the first app tap and
+        // the link never reaches the app (screen recording of run 49031097387, BUGS.md BUG-025).
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let openLink = springboard.buttons["Open"]
+        if openLink.waitForExistence(timeout: 15) {
+            openLink.tap()
+        }
         app.activate()
 
         let unlock = app.buttons["Unlock All Modes"]
