@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.56 (2026-12-12) — CI: unsigned iPad simulator import check (jworks-codex:0)
+
+### Added
+- Manual simulator workflow with a comma-separated run input, explicit simulator-slice checks, no signing or account credentials, and short-lived screenshot artifacts. A UI test follows the existing guest path, verifies import counts, opens Collect → Flashcards → Study, checks the card against the input, and captures its front and revealed side. Learner lists are never embedded in the source.
+
 ## v1.4.55 (2026-12-12) — CI: iPad external TestFlight job (jworks:47)
 
 ### Added
