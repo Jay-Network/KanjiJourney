@@ -124,6 +124,15 @@ targets:
         TEST_TARGET_NAME: KanjiJourney
 
 schemes:
+  KanjiJourneySimulatorImport:
+    build:
+      targets:
+        KanjiJourney: all
+        KanjiJourneyUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - KanjiJourneyUITests
   KanjiJourney:
     build:
       targets:

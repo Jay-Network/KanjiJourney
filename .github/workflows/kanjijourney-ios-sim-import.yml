@@ -49,7 +49,7 @@ jobs:
       - name: Build unsigned app and UI test
         run: |
           xcodebuild build-for-testing -project ios-app/KanjiJourney.xcodeproj \
-            -scheme KanjiJourney -configuration Debug -sdk iphonesimulator \
+            -scheme KanjiJourneySimulatorImport -configuration Debug -sdk iphonesimulator \
             -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
             -derivedDataPath "$RUNNER_TEMP/derived" \
             -only-testing:KanjiJourneyUITests/SimulatorImportUITests/testImportAndStudy \
