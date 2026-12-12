@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.58 (2026-12-12) — Web: public guest learning site (jworks-codex:0)
+
+### Added
+- Canonical `web/` application from the existing web demo: quizzes, flashcards, vocabulary, kana and radicals, with bundled learning data, browser-local progress, a global version/Update header and standalone deployment support. Web version: 0.1.1.
+
 ## v1.4.57 (2026-12-12) — CI: isolate the import UI-test scheme (jworks-codex:0)
 
 ### Fixed
