@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.66 (2026-12-13) — Docs: BUG-026 verified, build 132 (jworks:47)
+
+### Changed
+- BUGS.md: BUG-026 verified fixed by simulator run 49043705556 (large flashcard kanji, 187 of 187 imported). TestFlight build 132 = v1.4.64 (run 49043726280, upload OK).
+
 ## v1.4.65 (2026-12-12) — CI: external TestFlight job carries on past Apple's "none yet" / "already done" answers (jworks:47)
 
 ### Fixed
