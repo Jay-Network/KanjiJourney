@@ -1,8 +1,10 @@
 # KanjiJourney web
 
-Guest-first practice site: kanji quizzes, flashcards, vocabulary, kana and radicals.
+Guest-first practice site: collect and write kanji, quizzes, flashcards, vocabulary,
+kana and radicals.
 No account or backend is required. Progress stays in this browser; clearing browser
-storage removes it. Writing practice and named student decks are not included.
+storage removes it. Writing checks stroke order, direction and rough shape locally,
+using KanjiVG paths, and awards +20 XP per completed character.
 
 ## Run and check
 
@@ -10,6 +12,7 @@ Use Node.js 22 and the committed npm lockfile.
 
 ```sh
 npm ci
+npm test
 npm run lint
 npm run build
 npm start
