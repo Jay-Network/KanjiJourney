@@ -2,7 +2,7 @@ import type { Kanji } from "./types";
 import type { ExampleWord } from "./speaking";
 
 export type AlbumKanji = Kanji & { exampleWord?: ExampleWord };
-export type CollectedKanji = { level: number; xp: number };
+export type CollectedKanji = { level: number; xp: number; guidedClean?: true };
 export type Collection = Record<string, CollectedKanji>;
 export const RARITIES = {
   Common: "#9e9e9e", Uncommon: "#4caf50", Rare: "#2196f3",
@@ -44,7 +44,7 @@ export function gainXp(item: CollectedKanji, amount: number): CollectedKanji {
     xp -= xpForLevel(level);
     level++;
   }
-  return { level, xp };
+  return { ...item, level, xp };
 }
 
 export function readCollection(raw: string | null, kanji: AlbumKanji[]): Collection {
@@ -56,7 +56,7 @@ export function readCollection(raw: string | null, kanji: AlbumKanji[]): Collect
     const item = (value as Collection)[k.literal];
     if (item && Number.isInteger(item.level) && item.level >= 1 && item.level <= 10 &&
         Number.isInteger(item.xp) && item.xp >= 0 && (item.level === 10 || item.xp < xpForLevel(item.level))) {
-      result[k.literal] = { level: item.level, xp: item.xp };
+      result[k.literal] = { level: item.level, xp: item.xp, ...(item.guidedClean === true ? { guidedClean: true as const } : {}) };
     }
   }
   return result;

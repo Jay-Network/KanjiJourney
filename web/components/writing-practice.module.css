@@ -12,8 +12,21 @@
 .correction { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1; animation: demonstrate 1.1s ease-out both; }
 .startDot { fill: var(--accent); }
 .status { margin: 14px 0 8px; min-height: 46px; font-size: 14px; line-height: 1.6; }
-.hint, .done { border: 1px solid var(--line); border-radius: 3px; padding: 8px 22px; }
+.hint, .done { min-height: 44px; border: 1px solid var(--line); border-radius: 3px; padding: 8px 22px; }
 .done { background: var(--accent); color: var(--card); width: 100%; border-color: var(--accent); }
+.freeHand { display: block; min-height: 44px; margin: 6px auto 0; color: var(--accent); font-size: 14px; }
+.freeControls { display: flex; gap: 8px; }
+.freeControls button { flex: 1; width: auto; padding: 8px 12px; }
+.freeControls button:disabled { opacity: .45; }
+.result { margin: 10px 0 12px; }
+.score { font-size: 24px; font-weight: 600; }
+.score span { font-size: 14px; font-weight: 400; color: var(--muted); }
+.tip { font-size: 14px; line-height: 1.5; margin-top: 4px; }
+.growth { font-size: 13px; color: #315b3b; margin-top: 5px; }
+.checks { font-size: 13px; text-align: left; }
+.checks summary { min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: underline; }
+.checks ul { padding-left: 18px; list-style: disc; }
+.checks li { margin: 4px 0; line-height: 1.5; }
 .credit { margin: 10px 0 0; text-align: left; font-size: 11px; color: var(--muted); }
 .credit summary { display: grid; place-items: center; list-style: none; width: 44px; height: 44px; margin: auto; font-size: 16px; cursor: pointer; }
 .credit summary::-webkit-details-marker { display: none; }

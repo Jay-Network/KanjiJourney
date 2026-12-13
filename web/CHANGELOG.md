@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.7.0 — 2026-12-13
+
+- Free hand (part 4, built by jworks-codex:0, finished and released by jworks:47): after a guided write with no corrections, a blank practice square unlocks. The browser fits the drawing to the kanji's size and place, then grades stroke count, order, direction and shape, with a score and concrete findings; a fixed tip shows at once. In-house model wording stays in shadow behind a code check until its blind record is live (jworks:20's free-agent rule); one call at a time, 120 an hour, 5 per visitor a minute, 8 s timeout.
+- A draw cannot start twice: a second back or Escape press during Drawing no longer gives two kanji for one bar (jworks:44's review).
+
 ## 0.6.0 — 2026-12-13
 
 - New kanji now come from challenges (Jay 12-13): short rounds of 5 mixed questions (meaning, reading, which kanji, complete the word) on kanji the player already has, with the ones they missed coming back more often.

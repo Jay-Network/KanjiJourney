@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.86 — 2026-12-13
+
+- Web 0.7.0: free-hand writing graded in the browser with template tips (model tips in shadow), on top of web 0.6.0 challenges; one draw at a time. Jay's 12-13 orders via tutoringjay:0 (dlg-411d2e77, dlg-1d1e24d4).
+
 ## 1.4.85 — 2026-12-13
 
 - Web 0.6.0 (jworks:47): challenges fill a bar (rounds + points, a little more for each kanji), a full bar draws a new kanji slightly above the player's level with a short shuffle-and-stamp animation; replaces Meet a wild kanji. Jay's 12-13 order via tutoringjay:0 (dlg-1d1e24d4).

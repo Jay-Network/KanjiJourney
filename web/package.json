@@ -1,13 +1,13 @@
 {
   "name": "kanjijourney-web",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsc lib/writing.ts lib/collection.ts lib/speaking.ts lib/stories.ts lib/challenge.ts --outDir .test-build --module commonjs --target es2020 --skipLibCheck && node --test tests/*.test.mjs"
+    "test": "tsc lib/writing.ts lib/collection.ts lib/speaking.ts lib/stories.ts lib/challenge.ts lib/freehand.ts lib/writing-tips.ts lib/tip-server.ts lib/tip-model.ts lib/tip-records.ts --outDir .test-build --module commonjs --target es2020 --skipLibCheck && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

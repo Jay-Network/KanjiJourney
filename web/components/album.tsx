@@ -6,6 +6,7 @@ import { gainXp, growthText, questionFor, rarity, RARITIES, readCollection, trai
   type AlbumKanji, type Collection, type Question } from "@/lib/collection";
 import styles from "./album.module.css";
 import WritingPractice from "./writing-practice";
+import FreehandPractice from "./freehand-practice";
 import { strokePaths } from "@/lib/writing";
 import SpeakingPractice from "./speaking-practice";
 import { BOOKS_URL } from "@/lib/speaking";
@@ -49,10 +50,12 @@ function AlbumSet({ set }: { set: Set }) {
   const challengeDialog = useRef<HTMLDialogElement>(null);
   const drawDialog = useRef<HTMLDialogElement>(null);
   const statsRef = useRef<ChallengeStats>(emptyStats());
+  // One draw at a time (jworks:44's review): a second back/Escape can close the dialog mid-draw.
+  const drawing = useRef(false);
   const [ready, setReady] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [encounter, setEncounter] = useState<Encounter | null>(null);
-  const [writing, setWriting] = useState<AlbumKanji | null>(null);
+  const [writing, setWriting] = useState<{ kanji: AlbumKanji; free: boolean } | null>(null);
   const [speaking, setSpeaking] = useState<AlbumKanji | null>(null);
   const [newCatch, setNewCatch] = useState<string | null>(null);
   const practiceRound = useRef(0);
@@ -127,12 +130,13 @@ function AlbumSet({ set }: { set: Set }) {
     if (!speaking && speakingDialog.current?.open) speakingDialog.current.close();
   }, [speaking]);
 
-  function save(literal: string, correct?: boolean, practiceXp = 0) {
+  function save(literal: string, correct?: boolean, practiceXp = 0, guidedClean = false) {
     let current = collection;
     try { current = { ...readCollection(localStorage.getItem(key), set.kanji), ...pending.current }; }
     catch { /* Keep this visit's progress if storage is unavailable. */ }
     const previous = current[literal] ?? { level: 1, xp: 0 };
-    const item = practiceXp ? gainXp(previous, practiceXp) : correct === undefined ? previous : train(previous, correct);
+    const earned = practiceXp ? gainXp(previous, practiceXp) : correct === undefined ? previous : train(previous, correct);
+    const item = guidedClean ? { ...earned, guidedClean: true as const } : earned;
     const next = { ...current, [literal]: item };
     setCollection(next);
     try {
@@ -194,9 +198,11 @@ function AlbumSet({ set }: { set: Set }) {
   }
 
   function startDraw() {
+    if (drawing.current) return;
     if (!barState(statsRef.current, Object.keys(collection).length).full) return;
     const kanji = pickNext(set.kanji, collection);
     if (!kanji) return;
+    drawing.current = true;
     setChallenge(null);
     setDraw({ kanji, revealed: false });
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -204,6 +210,7 @@ function AlbumSet({ set }: { set: Set }) {
     window.setTimeout(() => {
       save(kanji.literal);
       saveStats(afterDraw(statsRef.current));
+      drawing.current = false;
       setDraw({ kanji, revealed: true });
     }, reduce ? 800 : 3200);
   }
@@ -262,8 +269,10 @@ function AlbumSet({ set }: { set: Set }) {
           <span className={styles.level}><span>Lv {item.level}</span><progress value={item.level === 10 ? 1 : item.xp / xpForLevel(item.level)} max={1} aria-label={`Level ${item.level} progress`} /></span>
           <div className={styles.actions}>
             <button type="button" onClick={() => practice(k)} aria-label={`Train ${k.literal}, ${k.meanings[0]}, level ${item.level}`}>Train</button>
-            {strokePaths(k.strokeSvg).length === k.strokeCount && <button type="button" onClick={() => setWriting(k)} aria-label={`Write ${k.literal}`}>Write</button>}
+            {strokePaths(k.strokeSvg).length === k.strokeCount && <button type="button" onClick={() => setWriting({ kanji: k, free: false })} aria-label={`Write ${k.literal}`}>Write</button>}
           </div>
+          {item.guidedClean && strokePaths(k.strokeSvg).length === k.strokeCount && <button className={styles.readAction} type="button"
+            onClick={() => setWriting({ kanji: k, free: true })} aria-label={`Free hand ${k.literal}`}>Free hand</button>}
           {k.exampleWord ? <button className={styles.readAction} type="button" onClick={() => setSpeaking(k)}
             aria-label={`Say and read ${k.literal}`}>Say &amp; read</button>
             : <a className={styles.readAction} href={BOOKS_URL} target="_blank" rel="noopener noreferrer"
@@ -273,12 +282,19 @@ function AlbumSet({ set }: { set: Set }) {
     </div>
     <p className={styles.note}>A little practice, one kanji at a time.</p>
     <dialog ref={writingDialog} className={styles.dialog} aria-labelledby="writing-title" onCancel={() => setWriting(null)} onClose={() => setWriting(null)}>
-      {writing && <WritingPractice key={writing.literal} kanji={writing} onClose={() => setWriting(null)} onComplete={() => {
-        const previousLevel = collection[writing.literal].level;
-        const item = save(writing.literal, undefined, 20);
-        saveStats(addPoints(statsRef.current, POINTS.write));
-        return growthText(writing.literal, previousLevel, item.level);
-      }} />}
+      {writing && (writing.free ? <FreehandPractice key={`${writing.kanji.literal}-free`} kanji={writing.kanji}
+        onClose={() => setWriting(null)} onGuided={() => setWriting({ ...writing, free: false })} onComplete={() => {
+          const literal = writing.kanji.literal, previousLevel = collection[literal].level;
+          const item = save(literal, undefined, 30);
+          saveStats(addPoints(statsRef.current, POINTS.write));
+          return growthText(literal, previousLevel, item.level);
+        }} /> : <WritingPractice key={writing.kanji.literal} kanji={writing.kanji} onClose={() => setWriting(null)}
+        onFreeHand={() => setWriting({ ...writing, free: true })} onComplete={clean => {
+          const literal = writing.kanji.literal, previousLevel = collection[literal].level;
+          const item = save(literal, undefined, 20, clean);
+          saveStats(addPoints(statsRef.current, POINTS.write));
+          return growthText(literal, previousLevel, item.level);
+        }} />)}
     </dialog>
     <dialog ref={speakingDialog} className={styles.dialog} aria-labelledby="speaking-title" onCancel={() => setSpeaking(null)} onClose={() => setSpeaking(null)}>
       {speaking?.exampleWord && <SpeakingPractice key={speaking.literal} literal={speaking.literal} word={speaking.exampleWord}

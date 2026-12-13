@@ -5,8 +5,8 @@ import { matchesStroke, samplePath, strokePaths, type Point } from "@/lib/writin
 import type { AlbumKanji } from "@/lib/collection";
 import styles from "./writing-practice.module.css";
 
-export default function WritingPractice({ kanji, onComplete, onClose }: {
-  kanji: AlbumKanji; onComplete: () => string; onClose: () => void;
+export default function WritingPractice({ kanji, onComplete, onClose, onFreeHand }: {
+  kanji: AlbumKanji; onComplete: (clean: boolean) => string; onClose: () => void; onFreeHand: () => void;
 }) {
   const paths = useMemo(() => strokePaths(kanji.strokeSvg), [kanji.strokeSvg]);
   const [step, setStep] = useState(0);
@@ -17,6 +17,7 @@ export default function WritingPractice({ kanji, onComplete, onClose }: {
   const [reward, setReward] = useState("");
   const gesture = useRef<{ pointer: number; points: Point[] } | null>(null);
   const completed = useRef(false);
+  const corrected = useRef(false);
   const samples = useRef<Point[][] | null>(null);
 
   function point(event: PointerEvent<SVGSVGElement>): Point {
@@ -49,6 +50,7 @@ export default function WritingPractice({ kanji, onComplete, onClose }: {
     event.currentTarget.releasePointerCapture(event.pointerId);
     samples.current ??= paths.map(samplePath);
     if (!matchesStroke(drawn, samples.current[step])) {
+      corrected.current = true;
       setMistakes(n => n + 1);
       setCorrection(samples.current[step][0]);
       return;
@@ -57,7 +59,7 @@ export default function WritingPractice({ kanji, onComplete, onClose }: {
     setStep(step + 1);
     if (step + 1 === paths.length && !completed.current) {
       completed.current = true;
-      setReward(onComplete());
+      setReward(onComplete(!corrected.current));
     }
   }
 
@@ -87,6 +89,7 @@ export default function WritingPractice({ kanji, onComplete, onClose }: {
       : `Stroke ${step + 1} of ${paths.length} · Draw with your finger or pen.`)}</p>
     {reward ? <button type="button" className={styles.done} onClick={onClose}>Back to my album</button>
       : <button type="button" className={styles.hint} aria-pressed={hint} onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Show hint"}</button>}
+    {reward && mistakes === 0 && <button type="button" className={styles.freeHand} onClick={onFreeHand}>Try free hand →</button>}
     <details className={styles.credit}>
       <summary className="info-toggle" aria-label="About writing practice">i</summary>
       <p>Your kanji grows when you write it. Order, direction and shape are checked in this browser.</p>
