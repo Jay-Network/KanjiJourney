@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
       // Only this app's three tables (RLS on, signed-in users only); the rest of the Hub's data API stays unreachable.
       { source: "/rest/v1/:table(kanji_progress|kanji_todos|kanji_test_results)",
         destination: `${supabaseUrl}/rest/v1/:table` },
+      { source: "/rest/v1/rpc/kanji_is_owner", destination: `${supabaseUrl}/rest/v1/rpc/kanji_is_owner` },
     ];
   },
   async headers() {

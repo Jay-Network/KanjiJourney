@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.10.0 — 2026-12-13
+
+- /ipad: one short https page with one button that opens the KanjiJourney iPad app and adds the 187 kanji of Practice set A, for a student whose link arrives by text or email (a 1,916-character kanjijourney:// link is not tappable there). The link is built from data/practice-set-a.json in the same form as the simulator run that imported all 187. A plain line covers the app not being installed yet. Not indexed by search engines; no names.
+- Admin accepts either of Jay's Google accounts (jayhub:131, 12-13 16:35): besides the public business address, the owner list lives only in the Auth Hub (kanji_is_owner(), applied by jayhub:110), which the page asks once after sign-in; the site forwards that one function. The repo holds no private address.
+
 ## 0.9.0 — 2026-12-13
 
 - Signed in, the album follows the player to every phone: caught kanji, levels and the challenge bar are saved to their account (the kanji_progress table on the JNM Auth Hub, applied by jayhub:110 from jayhub-mac:110's SQL). Phones merge, never overwrite: each kanji keeps its higher level and XP; the bar comes from the phone that drew and played more.

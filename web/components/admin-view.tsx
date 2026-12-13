@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "./auth-provider";
 import SignInPanel from "./sign-in-panel";
-import { CHAT_URL, isOwner } from "@/lib/auth";
+import { CHAT_URL } from "@/lib/auth";
 import { TEST_ITEMS, TODOS } from "@/lib/admin-board";
 import { addResult, addTodo, listResults, listTodos, setTodoStatus, type DbResult, type DbTodo } from "@/lib/cloud";
 
@@ -13,8 +13,7 @@ const STATE_STYLE: Record<string, string> = {
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
 
 export default function AdminView() {
-  const { user, loading, signOut } = useAuth();
-  const owner = isOwner(user);
+  const { user, owner, loading, signOut } = useAuth();
   const [todos, setTodos] = useState<DbTodo[] | null>(null);
   const [results, setResults] = useState<DbResult[] | null>(null);
   const [draft, setDraft] = useState("");
@@ -137,7 +136,7 @@ export default function AdminView() {
 
       <details className="mt-10 text-xs text-muted">
         <summary className="info-toggle flex min-h-11 w-11 items-center justify-center list-none [&::-webkit-details-marker]:hidden" aria-label="About this page">i</summary>
-        <p className="mt-2 leading-6">Only {user?.email} sees this page. Your answers and todos are saved to your account; the app&apos;s agent reads them at each release.</p>
+        <p className="mt-2 leading-6">Only you see this page (signed in as {user?.email}). Your answers and todos are saved to your account; the app&apos;s agent reads them at each release.</p>
       </details>
     </div>
   </main>;

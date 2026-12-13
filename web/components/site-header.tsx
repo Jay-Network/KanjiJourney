@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "./auth-provider";
-import { isOwner, signInConfigured } from "@/lib/auth";
+import { signInConfigured } from "@/lib/auth";
 
 function AccountLink() {
-  const { user, loading } = useAuth();
+  const { user, owner, loading } = useAuth();
   if (loading || !signInConfigured()) return null;
-  const href = isOwner(user) ? "/admin" : "/sign-in";
-  const label = isOwner(user) ? "Admin" : user ? "Account" : "Sign in";
+  const href = owner ? "/admin" : "/sign-in";
+  const label = owner ? "Admin" : user ? "Account" : "Sign in";
   return <Link href={href} className="inline-flex min-h-11 items-center px-1 text-sm text-muted hover:text-ink">{label}</Link>;
 }
 

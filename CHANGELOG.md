@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.90 — 2026-12-13
+
+- Web 0.10.0: /ipad one-tap import page for Practice set A (tutoringjay:1, dlg-1ed1a504); admin accepts either of Jay's Google accounts via the Auth Hub owner function.
+
 ## 1.4.89 — 2026-12-13
 
 - Web 0.9.0: albums saved across phones for signed-in players; admin test answers and todos saved (Auth Hub tables live 12-13 10:03Z).
