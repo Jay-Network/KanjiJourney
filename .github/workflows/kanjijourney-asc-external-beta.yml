@@ -27,16 +27,16 @@ on:
         required: true
         default: '10'
       contact_first_name:
-        description: 'Beta App Review contact first name (setup only)'
+        description: 'Beta App Review contact first name (setup only; empty = keep the one on file)'
         required: false
       contact_last_name:
-        description: 'Beta App Review contact last name (setup only)'
+        description: 'Beta App Review contact last name (setup only; empty = keep the one on file)'
         required: false
       contact_email:
-        description: 'Beta App Review contact email, also the feedback email (setup only)'
+        description: 'Beta App Review contact email, also the feedback email (setup only; empty = keep the one on file)'
         required: false
       contact_phone:
-        description: 'Beta App Review contact phone (setup only)'
+        description: 'Beta App Review contact phone (setup only; empty = keep the one on file)'
         required: false
       privacy_policy_url:
         description: 'Privacy policy URL for the test information (setup, optional)'
@@ -56,6 +56,21 @@ jobs:
 
       - name: Install PyJWT
         run: python -m pip install --quiet 'pyjwt[crypto]==2.9.0'
+
+      # THIS REPO IS PUBLIC: GitHub prints a step's env values in its log. Mask any contact given as
+      # an input before the App Store Connect step shows its env. Reads the event file, so no value
+      # appears in this step's own script text either.
+      - name: Mask review contact inputs
+        run: |
+          python - <<'EOF'
+          import json, os
+          inputs = json.load(open(os.environ["GITHUB_EVENT_PATH"])).get("inputs") or {}
+          for key in ("contact_first_name", "contact_last_name", "contact_email", "contact_phone"):
+              value = inputs.get(key) or ""
+              for v in {value, value.strip()}:
+                  if v.strip():
+                      print(f"::add-mask::{v}")
+          EOF
 
       - name: App Store Connect
         env:
@@ -130,9 +145,21 @@ jobs:
           group = groups[0] if groups else None
 
           if action == "setup":
-              missing = [k for k in ("CONTACT_FIRST", "CONTACT_LAST", "CONTACT_EMAIL", "CONTACT_PHONE") if not env.get(k)]
+              # THIS REPO IS PUBLIC (BUGS.md BUG-027): contact values are never printed. An empty contact
+              # input keeps the value already on file for this app (set earlier in App Store Connect).
+              detail = call("GET", f"/v1/apps/{APP_ID}/betaAppReviewDetail")["data"]
+              on_file = detail["attributes"]
+              for key in ("contactFirstName", "contactLastName", "contactEmail", "contactPhone"):
+                  if on_file.get(key):
+                      print(f"::add-mask::{on_file[key]}")  # in case Apple echoes one in an error
+              fields = (("contactFirstName", "CONTACT_FIRST", "first name"), ("contactLastName", "CONTACT_LAST", "last name"),
+                        ("contactEmail", "CONTACT_EMAIL", "email"), ("contactPhone", "CONTACT_PHONE", "phone"))
+              contact = {key: (env.get(var) or "").strip() or on_file.get(key) for key, var, _ in fields}
+              missing = [label for key, _, label in fields if not contact[key]]
               if missing:
-                  raise SystemExit(f"REFUSED: setup needs the review contact inputs, missing {missing}")
+                  raise SystemExit(f"REFUSED: no review contact in the inputs or on file for {missing}")
+              print("review contact: " + ", ".join(
+                  f"{label} from {'input' if (env.get(var) or '').strip() else 'file'}" for _, var, label in fields))
               if group and group["attributes"].get("isInternalGroup"):
                   raise SystemExit(f"REFUSED: {group_name!r} is an internal group; this job only uses an external group")
               limit = int(env["LINK_LIMIT"])
@@ -157,7 +184,7 @@ jobs:
                                   "recognition, writing and flashcard rounds. Their tutor gives them a "
                                   "kanjijourney://import link with the kanji from their tests; opening it adds "
                                   "those kanji to the study deck."),
-                  "feedbackEmail": env["CONTACT_EMAIL"],
+                  "feedbackEmail": contact["contactEmail"],
               }
               if env.get("PRIVACY_URL"):
                   loc_attrs["privacyPolicyUrl"] = env["PRIVACY_URL"]
@@ -174,11 +201,9 @@ jobs:
 
               # Beta App Review contact. No demo account: the sign-in screen has "Try as Guest"
               # (LoginView onContinueWithoutAccount), so the reviewer needs no account.
-              detail = call("GET", f"/v1/apps/{APP_ID}/betaAppReviewDetail")["data"]
               call("PATCH", f"/v1/betaAppReviewDetails/{detail['id']}", body={"data": {
                   "type": "betaAppReviewDetails", "id": detail["id"], "attributes": {
-                      "contactFirstName": env["CONTACT_FIRST"], "contactLastName": env["CONTACT_LAST"],
-                      "contactEmail": env["CONTACT_EMAIL"], "contactPhone": env["CONTACT_PHONE"],
+                      **contact,
                       "demoAccountRequired": False,
                       "notes": ("No account is needed. Launch the app, tap 'Unlock All Modes', then "
                                 "'Try as Guest' on the sign-in screen. To test the import: open "

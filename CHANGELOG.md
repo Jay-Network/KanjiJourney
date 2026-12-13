@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.68 (2026-12-13) — CI: external TestFlight job never publishes the review contact (jworks:47)
+
+### Changed
+- `kanjijourney-asc-external-beta.yml` (BUG-027): a new first step masks any contact given as an input (read from the event file) before the App Store Connect step shows its env; the values on file are masked too and never printed. An empty contact input keeps the value already on file for the app; the log says only which fields came from input or file.
+
 ## v1.4.67 (2026-12-13) — Privacy: this repo is public (jworks:47)
 
 ### Fixed
