@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.6.0 — 2026-12-13
+
+- New kanji now come from challenges (Jay 12-13): short rounds of 5 mixed questions (meaning, reading, which kanji, complete the word) on kanji the player already has, with the ones they missed coming back more often.
+- A bar fills from both rounds played and points earned (right answer 10, written kanji 20, word said 10); each new kanji needs a little more. A full bar draws a new kanji: a few seconds of shuffling notebook cards, a seal stamp, then the card turns over.
+- The draw picks a kanji slightly above the player's level: the album's kanji are ranked by school grade, then frequency, then strokes; the pick is one of the 3 uncaught kanji ranked just above the average rank of the kanji the player has (a new player gets one of the 3 easiest). Replaces Meet a wild kanji; saved albums stay.
+
 ## 0.4.2 — 2026-12-13
 
 - Read a caught kanji in the first matching Books story, showing its existing title, reading and page.

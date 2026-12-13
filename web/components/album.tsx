@@ -9,10 +9,14 @@ import WritingPractice from "./writing-practice";
 import { strokePaths } from "@/lib/writing";
 import SpeakingPractice from "./speaking-practice";
 import { BOOKS_URL } from "@/lib/speaking";
+import { addPoints, afterDraw, barState, buildRound, emptyStats, finishRound, pickNext, POINTS, readStats,
+  recordAnswer, ROUND_SIZE, type ChallengeQuestion, type ChallengeStats } from "@/lib/challenge";
 
 type Set = { id: string; name: string; kanji: AlbumKanji[] };
-type Encounter = { kanji: AlbumKanji; mode: "catch" | "train"; questions: Question[]; step: number;
-  result?: "caught" | "escaped" | "trained"; feedback?: string };
+type Encounter = { kanji: AlbumKanji; questions: Question[]; step: number;
+  result?: "trained"; feedback?: string };
+type Challenge = { questions: ChallengeQuestion[]; step: number; right: number; picked?: string; done?: boolean };
+type Draw = { kanji: AlbumKanji; revealed: boolean };
 
 function Face({ kanji, large = false }: { kanji: string; large?: boolean }) {
   return <span className={`${styles.glyph} ${large ? styles.large : ""}`}>
@@ -37,14 +41,20 @@ export default function Album({ sets }: { sets: Set[] }) {
 
 function AlbumSet({ set }: { set: Set }) {
   const key = `kanjijourney-album-v1:${set.id}`;
+  const statsKey = `kanjijourney-challenge-v1:${set.id}`;
   const [collection, setCollection] = useState<Collection>({});
+  const [stats, setStats] = useState<ChallengeStats>(emptyStats());
+  const [challenge, setChallenge] = useState<Challenge | null>(null);
+  const [draw, setDraw] = useState<Draw | null>(null);
+  const challengeDialog = useRef<HTMLDialogElement>(null);
+  const drawDialog = useRef<HTMLDialogElement>(null);
+  const statsRef = useRef<ChallengeStats>(emptyStats());
   const [ready, setReady] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [encounter, setEncounter] = useState<Encounter | null>(null);
   const [writing, setWriting] = useState<AlbumKanji | null>(null);
   const [speaking, setSpeaking] = useState<AlbumKanji | null>(null);
   const [newCatch, setNewCatch] = useState<string | null>(null);
-  const visited = useRef<string[]>([]);
   const practiceRound = useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const writingDialog = useRef<HTMLDialogElement>(null);
@@ -60,13 +70,38 @@ function AlbumSet({ set }: { set: Set }) {
       } catch {
         setSaveError("Your saved album could not be opened. New catches will stay here for this visit.");
       }
+      try { statsRef.current = readStats(localStorage.getItem(statsKey)); }
+      catch { statsRef.current = emptyStats(); }
+      setStats(statsRef.current);
       setReady(true);
     }
     load();
-    const sync = (event: StorageEvent) => { if (event.key === key && !pending.current) load(); };
+    const sync = (event: StorageEvent) => { if ((event.key === key || event.key === statsKey) && !pending.current) load(); };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
-  }, [key, set.kanji]);
+  }, [key, statsKey, set.kanji]);
+
+  function saveStats(next: ChallengeStats) {
+    statsRef.current = next;
+    setStats(next);
+    try { localStorage.setItem(statsKey, JSON.stringify(next)); } catch { /* the bar still works for this visit */ }
+  }
+
+  useEffect(() => {
+    if (challenge && !challengeDialog.current?.open) {
+      challengeDialog.current?.showModal();
+      challengeDialog.current?.querySelector<HTMLElement>("h2")?.focus();
+    }
+    if (!challenge && challengeDialog.current?.open) challengeDialog.current.close();
+  }, [challenge]);
+
+  useEffect(() => {
+    if (draw && !drawDialog.current?.open) {
+      drawDialog.current?.showModal();
+      drawDialog.current?.querySelector<HTMLElement>("h2")?.focus();
+    }
+    if (!draw && drawDialog.current?.open) drawDialog.current.close();
+  }, [draw]);
 
   useEffect(() => {
     if (encounter && !dialog.current?.open) {
@@ -111,23 +146,10 @@ function AlbumSet({ set }: { set: Set }) {
     return item;
   }
 
-  function meet() {
-    const uncaught = set.kanji.filter(k => !collection[k.literal]);
-    let candidates = uncaught.filter(k => !visited.current.includes(k.literal));
-    if (!candidates.length) { visited.current = []; candidates = uncaught; }
-    if (!candidates.length) return;
-    const kanji = candidates[Math.floor(Math.random() * candidates.length)];
-    visited.current.push(kanji.literal);
-    answerLock.current = false;
-    setEncounter({ kanji, mode: "catch", step: 0,
-      questions: (["meaning", "reading", "kanji"] as const).map(kind => questionFor(kanji, set.kanji, kind)) });
-  }
-
   function practice(kanji: AlbumKanji) {
     answerLock.current = false;
     const kind = practiceRound.current++ % 2 === 0 ? "meaning" : "reading";
-    setEncounter({ kanji, mode: "train", step: 0,
-      questions: [questionFor(kanji, set.kanji, kind)] });
+    setEncounter({ kanji, step: 0, questions: [questionFor(kanji, set.kanji, kind)] });
   }
 
   function answer(choice: string) {
@@ -135,51 +157,97 @@ function AlbumSet({ set }: { set: Set }) {
     answerLock.current = true;
     const q = encounter.questions[encounter.step];
     const correct = choice === q.answer;
-    if (encounter.mode === "train") {
-      const previousLevel = collection[encounter.kanji.literal].level;
-      const item = save(encounter.kanji.literal, correct);
-      setEncounter({ ...encounter, result: "trained", feedback: correct
-        ? `Nice. ${growthText(encounter.kanji.literal, previousLevel, item.level)}`
-        : `One to remember: ${q.answer}. Keep practising.` });
-    } else if (!correct) {
-      setEncounter({ ...encounter, result: "escaped", feedback: `The answer was ${q.answer}. It may come back later!` });
-    } else if (encounter.step === 2) {
-      save(encounter.kanji.literal);
-      setEncounter({ ...encounter, result: "caught" });
-    } else {
-      setEncounter({ ...encounter, step: encounter.step + 1 });
-      // Keep rapid double taps from answering the next question too.
-      window.setTimeout(() => { answerLock.current = false; }, 250);
-    }
+    const previousLevel = collection[encounter.kanji.literal].level;
+    const item = save(encounter.kanji.literal, correct);
+    setEncounter({ ...encounter, result: "trained", feedback: correct
+      ? `Nice. ${growthText(encounter.kanji.literal, previousLevel, item.level)}`
+      : `One to remember: ${q.answer}. Keep practising.` });
   }
 
-  function closeEncounter() {
-    const caught = encounter?.result === "caught" ? encounter.kanji.literal : null;
-    setEncounter(null);
-    if (caught) requestAnimationFrame(() => {
-      document.getElementById(`card-${caught}`)?.scrollIntoView({ block: "center" });
-      setNewCatch(caught);
+  function closeEncounter() { setEncounter(null); }
+
+  // Part 5: challenges fill the bar; a full bar draws a new kanji.
+  function startChallenge() {
+    const questions = buildRound(set.kanji, collection, statsRef.current);
+    if (!questions.length) return;
+    answerLock.current = false;
+    setChallenge({ questions, step: 0, right: 0 });
+  }
+
+  function answerChallenge(choice: string) {
+    if (!challenge || challenge.picked || challenge.done || answerLock.current) return;
+    answerLock.current = true;
+    const q = challenge.questions[challenge.step];
+    const right = choice === q.answer;
+    saveStats(recordAnswer(statsRef.current, q.literal, right));
+    save(q.literal, right);
+    setChallenge({ ...challenge, picked: choice, right: challenge.right + (right ? 1 : 0) });
+  }
+
+  function nextChallenge() {
+    if (!challenge) return;
+    answerLock.current = false;
+    if (challenge.step + 1 >= challenge.questions.length) {
+      saveStats(finishRound(statsRef.current));
+      setChallenge({ ...challenge, picked: undefined, done: true });
+    } else setChallenge({ ...challenge, step: challenge.step + 1, picked: undefined });
+  }
+
+  function startDraw() {
+    if (!barState(statsRef.current, Object.keys(collection).length).full) return;
+    const kanji = pickNext(set.kanji, collection);
+    if (!kanji) return;
+    setChallenge(null);
+    setDraw({ kanji, revealed: false });
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // A few seconds of waiting before the reveal builds the expectation Jay asked for.
+    window.setTimeout(() => {
+      save(kanji.literal);
+      saveStats(afterDraw(statsRef.current));
+      setDraw({ kanji, revealed: true });
+    }, reduce ? 800 : 3200);
+  }
+
+  function closeDraw() {
+    const drawn = draw?.revealed ? draw.kanji.literal : null;
+    setDraw(null);
+    if (drawn) requestAnimationFrame(() => {
+      document.getElementById(`card-${drawn}`)?.scrollIntoView({ block: "center" });
+      setNewCatch(drawn);
     });
   }
 
   const count = Object.keys(collection).length;
   const question = encounter?.questions[encounter.step];
+  const bar = barState(stats, count);
+  const complete = count === set.kanji.length;
+  const cq = challenge && !challenge.done ? challenge.questions[challenge.step] : undefined;
   return <>
     <p className={styles.subtitle}>{set.name} · <strong>{ready ? count : "…"}</strong> of {set.kanji.length} caught</p>
     <progress className={styles.progress} value={count} max={set.kanji.length} aria-label={`${set.name} collection progress`} />
     <details className={styles.info}>
       <summary className="info-toggle" aria-label="About this album">i</summary>
       <p>Saved in this browser. No account needed. Your kanji grow as you train, write and speak.</p>
+      <p>Challenges fill the bar: play enough rounds and earn enough points (a right answer {POINTS.right}, a written kanji {POINTS.write}, a word said {POINTS.say}). A full bar draws a new kanji a little above your level. Each new kanji needs a little more.</p>
       <div className={styles.counts}>{Object.keys(RARITIES).map(label => {
         const members = set.kanji.filter(k => rarity(k) === label);
         return members.length ? <span key={label}>{label} <b>{members.filter(k => collection[k.literal]).length}</b>/{members.length}</span> : null;
       })}</div>
     </details>
     {saveError && <p role="alert" className={styles.warning}>{saveError}</p>}
-    <button className={styles.meet} type="button" onClick={meet} disabled={!ready || count === set.kanji.length}>
-      {count === set.kanji.length ? "Album complete!" : "Meet a wild kanji"}
-    </button>
-    <p className={styles.hint}>{count === set.kanji.length ? "Train your friends all the way to level 10." : "Three right answers and a new friend is yours."}</p>
+    <section className={`${styles.bar} ${bar.full && !complete ? styles.barFull : ""}`} aria-label="Next kanji">
+      <div className={styles.barTop}>
+        <span>{complete ? "Album complete" : count === 0 ? "Your first kanji" : "Next kanji"}</span>
+        {!complete && count > 0 && <span className={styles.barNumbers}>
+          Rounds {Math.min(stats.rounds, bar.goal.rounds)}/{bar.goal.rounds} · Points {Math.min(stats.points, bar.goal.points)}/{bar.goal.points}</span>}
+      </div>
+      <progress className={styles.barMeter} value={complete ? 1 : bar.fill} max={1} aria-label="Bar to the next kanji" />
+      <button className={styles.meet} type="button" disabled={!ready || complete}
+        onClick={bar.full ? startDraw : startChallenge}>
+        {complete ? "Album complete!" : bar.full ? (count === 0 ? "Draw your first kanji" : "Draw a new kanji") : "Start a challenge"}
+      </button>
+    </section>
+    <p className={styles.hint}>{complete ? "Train your kanji all the way to level 10." : bar.full ? "The bar is full. Draw to see who joins you." : `${ROUND_SIZE} quick questions on kanji you have. Fill the bar to draw a new one.`}</p>
     <div className={styles.grid} aria-label={`${set.name} kanji cards`}>
       {set.kanji.map(k => {
         const item = collection[k.literal];
@@ -208,6 +276,7 @@ function AlbumSet({ set }: { set: Set }) {
       {writing && <WritingPractice key={writing.literal} kanji={writing} onClose={() => setWriting(null)} onComplete={() => {
         const previousLevel = collection[writing.literal].level;
         const item = save(writing.literal, undefined, 20);
+        saveStats(addPoints(statsRef.current, POINTS.write));
         return growthText(writing.literal, previousLevel, item.level);
       }} />}
     </dialog>
@@ -216,22 +285,74 @@ function AlbumSet({ set }: { set: Set }) {
         onClose={() => setSpeaking(null)} onComplete={() => {
           const previousLevel = collection[speaking.literal].level;
           const item = save(speaking.literal, undefined, 10);
+          saveStats(addPoints(statsRef.current, POINTS.say));
           return growthText(speaking.literal, previousLevel, item.level);
         }} />}
+    </dialog>
+    <dialog ref={challengeDialog} className={styles.dialog} aria-labelledby="challenge-title" onCancel={() => setChallenge(null)} onClose={() => setChallenge(null)}>
+      {challenge && <div className={styles.encounter}>
+        <button type="button" className={styles.close} aria-label="Back to album" onClick={() => setChallenge(null)}>×</button>
+        <h2 id="challenge-title" tabIndex={-1}>{challenge.done ? "Round complete" : "Challenge"}</h2>
+        {challenge.done ? <div aria-live="polite">
+          <p className={styles.feedback}>{challenge.right} of {challenge.questions.length} right · {challenge.right * POINTS.right} points</p>
+          <progress className={styles.barMeter} value={bar.fill} max={1} aria-label="Bar to the next kanji" />
+          <p className={styles.reward}>{bar.full ? "The bar is full!" : `Rounds ${Math.min(stats.rounds, bar.goal.rounds)}/${bar.goal.rounds} · Points ${Math.min(stats.points, bar.goal.points)}/${bar.goal.points}`}</p>
+          {bar.full ? <button type="button" className={styles.meet} onClick={startDraw}>Draw a new kanji</button>
+            : <button type="button" className={styles.meet} onClick={startChallenge}>Another round</button>}
+          <button type="button" className={styles.secondary} onClick={() => setChallenge(null)}>Back to my album</button>
+        </div> : cq && <>
+          <p className={styles.questionCount}>{challenge.step + 1} of {challenge.questions.length}</p>
+          {cq.word ? <div className={styles.stage}><span className={styles.wordBlank}>{cq.word.masked}</span>
+            <span className={styles.wordHint}>{cq.word.reading} · {cq.word.meaning}</span></div>
+            : <div className={styles.stage}>{cq.kind === "kanji" ? <span className={styles.mystery}>?</span>
+              : <Face kanji={cq.literal} large />}</div>}
+          <h3 aria-live="polite">{cq.prompt}</h3>
+          <div className={`${styles.choices} ${cq.kind !== "meaning" ? styles.japanese : ""}`}>
+            {cq.choices.map(choice => <button type="button" key={`${challenge.step}-${choice}`} onClick={() => answerChallenge(choice)}
+              className={challenge.picked ? (choice === cq.answer ? styles.right : choice === challenge.picked ? styles.wrong : "") : ""}
+              disabled={!!challenge.picked}>{choice}</button>)}
+          </div>
+          {challenge.picked && <div aria-live="polite">
+            <p className={styles.feedback}>{challenge.picked === cq.answer ? `Right. +${POINTS.right} points` : `The answer is ${cq.answer}. It will come back to you.`}</p>
+            <button type="button" className={styles.meet} onClick={nextChallenge}>{challenge.step + 1 >= challenge.questions.length ? "See the round" : "Next"}</button>
+          </div>}
+        </>}
+      </div>}
+    </dialog>
+    <dialog ref={drawDialog} className={styles.dialog} aria-labelledby="draw-title"
+      onCancel={event => { if (!draw?.revealed) event.preventDefault(); else closeDraw(); }} onClose={() => setDraw(null)}>
+      {draw && <div className={styles.encounter}>
+        {draw.revealed && <button type="button" className={styles.close} aria-label="Back to album" onClick={closeDraw}>×</button>}
+        <h2 id="draw-title" tabIndex={-1}>{draw.revealed ? "A new kanji joins you" : "Drawing…"}</h2>
+        <div className={`${styles.drawStage} ${draw.revealed ? styles.drawRevealed : ""}`} aria-hidden={!draw.revealed}>
+          <span className={`${styles.drawCard} ${styles.drawCardA}`} />
+          <span className={`${styles.drawCard} ${styles.drawCardB}`} />
+          <span className={`${styles.drawCard} ${styles.drawCardFront}`}>
+            <span className={styles.drawBack}><svg viewBox="0 0 80 80"><path d="M1 1h78v78H1zM40 1v78M1 40h78" /></svg></span>
+            {/* Rendered only at the reveal: WebKit can show a card's back face through a 3D turn. */}
+            {draw.revealed && <span className={styles.drawFace}><Face kanji={draw.kanji.literal} large /></span>}
+          </span>
+          <span className={styles.seal} />
+        </div>
+        {draw.revealed ? <div aria-live="polite">
+          <p className={styles.feedback}>{draw.kanji.literal} · {draw.kanji.meanings[0]}</p>
+          <p className={styles.reward}>{rarity(draw.kanji)} · Level 1</p>
+          <button type="button" className={styles.meet} onClick={closeDraw}>See it in my album →</button>
+        </div> : <p className={styles.hint} aria-live="polite">Shuffling the cards…</p>}
+      </div>}
     </dialog>
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="encounter-title" onCancel={closeEncounter} onClose={() => setEncounter(null)}>
       {encounter && question && <div className={styles.encounter}>
         <button type="button" className={styles.close} aria-label="Back to album" onClick={closeEncounter}>×</button>
-        <h2 id="encounter-title" tabIndex={-1}>{encounter.result === "caught" ? "A new friend!" : encounter.result === "escaped" ? "Whoosh! It ran off." : encounter.result === "trained" ? "A little stronger!" : encounter.mode === "train" ? "Time to train" : "A wild kanji appears!"}</h2>
-        <div className={`${styles.stage} ${encounter.result === "caught" ? styles.celebrate : ""} ${encounter.result === "escaped" ? styles.escape : ""}`}>
-          {question.kind === "kanji" && !encounter.result ? <span className={styles.mystery}>?</span> : <Face kanji={encounter.kanji.literal} large />}
+        <h2 id="encounter-title" tabIndex={-1}>{encounter.result ? "A little stronger!" : "Time to train"}</h2>
+        <div className={styles.stage}>
+          <Face kanji={encounter.kanji.literal} large />
         </div>
         {encounter.result ? <div aria-live="polite">
-          <p className={styles.feedback}>{encounter.feedback ?? `${encounter.kanji.meanings[0]} is now in your album.`}</p>
-          {encounter.result !== "escaped" && <p className={styles.reward}>{rarity(encounter.kanji)} · Level {collection[encounter.kanji.literal]?.level ?? 1}</p>}
-          <button type="button" className={styles.meet} onClick={closeEncounter}>{encounter.result === "caught" ? "See my new friend →" : "Back to my album"}</button>
+          <p className={styles.feedback}>{encounter.feedback}</p>
+          <p className={styles.reward}>{rarity(encounter.kanji)} · Level {collection[encounter.kanji.literal]?.level ?? 1}</p>
+          <button type="button" className={styles.meet} onClick={closeEncounter}>Back to my album</button>
         </div> : <>
-          {encounter.mode === "catch" && <p className={styles.questionCount}>Question {encounter.step + 1} of 3</p>}
           <h3 aria-live="polite">{question.prompt}</h3>
           <div className={`${styles.choices} ${question.kind !== "meaning" ? styles.japanese : ""}`}>
             {question.choices.map(choice => <button type="button" key={`${encounter.step}-${choice}`} onClick={() => answer(choice)}>{choice}</button>)}

@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.85 — 2026-12-13
+
+- Web 0.6.0 (jworks:47): challenges fill a bar (rounds + points, a little more for each kanji), a full bar draws a new kanji slightly above the player's level with a short shuffle-and-stamp animation; replaces Meet a wild kanji. Jay's 12-13 order via tutoringjay:0 (dlg-1d1e24d4).
+
 ## 1.4.83 — 2026-12-13
 
 - Web 0.4.2: open the first matching Books story page from a caught kanji, with an on-demand index and a shelf fallback.
