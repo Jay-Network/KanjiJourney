@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.79 (2026-12-13) — Writing practice shows the answer kanji clearly, BUG-035 (jworks:44)
+
+### Fixed
+- After a writing answer the correct kanji was white on a pale pink (or green) card and nearly invisible; it is now dark grey.
+
 ## v1.4.78 (2026-12-13) — Stuck J Coin earns get another round after an update, BUG-034 (jworks:44)
 
 ### Fixed

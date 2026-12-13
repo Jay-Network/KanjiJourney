@@ -541,7 +541,9 @@ private fun WritingResultContent(
         Card(
             modifier = Modifier.size(160.dp),
             colors = CardDefaults.cardColors(
-                containerColor = if (state.isCorrect) StateColors.CorrectBackground else StateColors.IncorrectBackground
+                containerColor = if (state.isCorrect) StateColors.CorrectBackground else StateColors.IncorrectBackground,
+                // The light card took the dark theme's white text, so the answer kanji was nearly invisible (BUG-035)
+                contentColor = Color(0xFF212121)
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
         ) {
