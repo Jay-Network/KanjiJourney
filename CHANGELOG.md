@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.78 (2026-12-13) — Stuck J Coin earns get another round after an update, BUG-034 (jworks:44)
+
+### Fixed
+- Earns that hit the 5-retry cap in an older build were never sent again, so their coins never reached J Coin and "Pending sync..." stayed on the home screen. On the first start of each new version the app now resets their retries and syncs (`JCoinRepository.retryFailedEarns()`; shared-core interface change, iOS informed).
+
 ## v1.4.77 (2026-12-13) — Web: unambiguous collection questions
 
 ### Fixed

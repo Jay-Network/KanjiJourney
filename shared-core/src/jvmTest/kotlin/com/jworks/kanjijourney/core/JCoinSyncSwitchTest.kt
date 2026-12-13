@@ -179,6 +179,21 @@ class JCoinSyncSwitchTest {
     }
 
     @Test
+    fun earnOutOfRetries_getsAnotherRoundAfterAnUpdate() = runTest {
+        // BUG-034: an earn refused 5 times by an older build stayed stuck forever on an install that already had a session
+        val db = createTestDb()
+        val repo = JCoinRepositoryImpl(db, fixedClock)
+        repo.earnCoins(LOCAL_USER_ID, "srs_review_complete", 5, "Refused by an older build")
+        val id = db.jCoinQueries.getPendingEvents().executeAsList().single().id
+        repeat(5) { db.jCoinQueries.updateSyncStatus("failed", 1700000000L, "HTTP 400", id) }
+        assertEquals(0L, repo.getPendingSyncCount())
+
+        repo.retryFailedEarns()
+
+        assertEquals(1L, repo.getPendingSyncCount())
+    }
+
+    @Test
     fun earnOutOfRetries_isSentAfterTheFirstSession() = runTest {
         val db = createTestDb()
         val repo = JCoinRepositoryImpl(db, fixedClock)

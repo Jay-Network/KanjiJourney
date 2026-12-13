@@ -31,6 +31,13 @@ interface JCoinRepository {
     suspend fun syncPendingEvents(): Int
 
     /**
+     * Gives earns that ran out of retries another full round of tries. Called once per app version, so an earn
+     * the server refused in an older build (and would accept now) is not stuck on the phone forever (BUG-034).
+     * Safe to repeat: the server ignores an earn it already credited (same client_event_id).
+     */
+    suspend fun retryFailedEarns()
+
+    /**
      * Send ONE reconciling earn event carrying an aggregate amount, tagged with a
      * deterministic [eventId] so a retry is (eventually) safe to dedupe server-side.
      * Used by guest-to-auth migration to move an unsynced local balance to the server

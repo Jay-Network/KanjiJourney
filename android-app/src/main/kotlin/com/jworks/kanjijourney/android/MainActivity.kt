@@ -24,6 +24,10 @@ import com.jworks.kanjijourney.android.ui.theme.KanjiJourneyTheme
 import com.jworks.kanjijourney.core.data.SyncOnEarnJCoinRepository
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+
+private const val KEY_EARN_RETRY_VERSION = "earn_retry_reset_version"
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -36,7 +40,18 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        jCoinSync.syncSoon()
+        // First start of each new version: earns that ran out of retries in an older build get another
+        // round before the sync, so they do not stay stuck on the phone forever (BUG-034)
+        val prefs = getSharedPreferences("kanjijourney_prefs", MODE_PRIVATE)
+        if (prefs.getString(KEY_EARN_RETRY_VERSION, null) != BuildConfig.VERSION_NAME) {
+            lifecycleScope.launch {
+                jCoinSync.retryFailedEarns()
+                prefs.edit().putString(KEY_EARN_RETRY_VERSION, BuildConfig.VERSION_NAME).apply()
+                jCoinSync.syncSoon()
+            }
+        } else {
+            jCoinSync.syncSoon()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

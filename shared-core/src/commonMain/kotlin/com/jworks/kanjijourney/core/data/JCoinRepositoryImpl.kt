@@ -131,6 +131,10 @@ class JCoinRepositoryImpl(
         queries.getPendingCount().executeAsOne()
     }
 
+    override suspend fun retryFailedEarns() {
+        withContext(Dispatchers.Default) { queries.resetFailedEarnRetries() }
+    }
+
     override suspend fun getSyncStatus(): SyncStatus = withContext(Dispatchers.Default) {
         val pending = queries.getPendingEvents().executeAsList()
         val pendingCount = pending.count { it.sync_status == "pending" }
