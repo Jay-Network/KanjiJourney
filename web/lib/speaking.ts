@@ -1,13 +1,18 @@
-import type { Vocabulary } from "./types";
+import type { Kanji, Vocabulary } from "./types";
 
 export type ExampleWord = Pick<Vocabulary, "kanjiForm" | "reading" | "meanings">;
 
 // Verified Aozora tab. Books' owner will supply shelf/story links when live.
 export const BOOKS_URL = "https://books.jayismocking.com/?library=aozora";
 
-export function exampleFor(literal: string, words: Vocabulary[]): ExampleWord | undefined {
-  const word = words.filter(w => w.kanjiForm.includes(literal) && w.reading && w.meanings.length)
-    .sort((a, b) => b.jlpt - a.jlpt ||
+export function exampleFor(kanji: Pick<Kanji, "literal" | "jlpt">, words: Vocabulary[],
+  knownLevels: ReadonlyMap<string, number>): ExampleWord | undefined {
+  // Vocabulary level labels vary in quality. Prefer familiar kanji before those labels.
+  const familiar = (word: Vocabulary) => [...word.kanjiForm]
+    .filter(c => /\p{Script=Han}/u.test(c))
+    .every(c => (knownLevels.get(c) ?? 0) >= kanji.jlpt);
+  const word = words.filter(w => w.kanjiForm.includes(kanji.literal) && w.reading && w.meanings.length)
+    .sort((a, b) => Number(familiar(b)) - Number(familiar(a)) || b.jlpt - a.jlpt ||
       Number(a.kanjiForm.length === 1) - Number(b.kanjiForm.length === 1) ||
       (a.frequency ?? 999999) - (b.frequency ?? 999999) ||
       a.kanjiForm.length - b.kanjiForm.length || a.id - b.id)[0];

@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.4.1 — 2026-12-13
+
+- Prefer example words made entirely of kanji at the card's level or easier, without changing vocabulary data.
+
 ## 0.4.0 — 2026-12-13
 
 - Hear and say an existing example word on caught cards where the browser supports Japanese speech.

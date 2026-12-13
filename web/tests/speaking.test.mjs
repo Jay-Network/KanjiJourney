@@ -4,6 +4,10 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { matchesSpokenWord, normalizeSpeech, exampleFor } = require('../.test-build/speaking.js');
 const words = require('../data/vocabulary/n5.json');
+const allWords = [5, 4, 3, 2, 1].flatMap(level => require(`../data/vocabulary/n${level}.json`));
+const kanji = [5, 4, 3, 2, 1].flatMap(level => require(`../data/kanji/n${level}.json`));
+const knownLevels = new Map(kanji.map(k => [k.literal, k.jlpt]));
+const day = kanji.find(k => k.literal === '日');
 const word = words.find(w => w.id === 31391);
 assert.ok(word, 'use an existing vocabulary entry');
 
@@ -35,8 +39,26 @@ test('normalization handles half-width katakana but preserves long vowels', () =
 });
 
 test('examples come verbatim from existing vocabulary and no match stays absent', () => {
-  const example = exampleFor('日', words);
+  const example = exampleFor(day, words, knownLevels);
   assert.ok(example.kanjiForm.includes('日'));
   assert.ok(words.some(w => w.kanjiForm === example.kanjiForm && w.reading === example.reading && w.meanings[0] === example.meanings[0]));
-  assert.equal(exampleFor('not-in-data', words), undefined);
+  assert.equal(exampleFor({ literal: 'not-in-data', jlpt: 5 }, words, knownLevels), undefined);
+});
+
+test('beginner day card prefers every day over same day despite vocabulary level labels', () => {
+  const example = exampleFor(day, allWords, knownLevels);
+  const expected = allWords.find(w => w.kanjiForm === '毎日');
+  assert.equal(example.kanjiForm, expected.kanjiForm);
+  assert.equal(example.reading, expected.reading);
+  assert.notEqual(example.kanjiForm, '同日');
+});
+
+test('unknown or harder kanji lose priority, while missing familiar candidates still have an example', () => {
+  const everyDay = allWords.find(w => w.kanjiForm === '毎日');
+  const sameDay = allWords.find(w => w.kanjiForm === '同日');
+  const candidates = [sameDay, everyDay];
+  assert.equal(exampleFor(day, candidates, knownLevels).kanjiForm, everyDay.kanjiForm);
+  const unknownOther = new Map(knownLevels); unknownOther.delete('同');
+  assert.equal(exampleFor(day, candidates, unknownOther).kanjiForm, everyDay.kanjiForm);
+  assert.equal(exampleFor(day, [sameDay], knownLevels).kanjiForm, sameDay.kanjiForm);
 });

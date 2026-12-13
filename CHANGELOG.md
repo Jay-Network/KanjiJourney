@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.82 — 2026-12-13
+
+- Web 0.4.1: prefer familiar kanji in spoken example words, preserving the existing vocabulary data.
+
 All notable changes to KanjiJourney are documented here.
 Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
