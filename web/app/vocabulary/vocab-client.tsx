@@ -48,11 +48,11 @@ export default function VocabClient({
             setExpanded(null);
           }}
           placeholder="Search kanji, reading, or meaning..."
-          className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-500/50"
+          className="rounded-sm border border-line bg-card px-4 py-2 text-sm text-ink placeholder-muted outline-none focus:border-accent"
         />
       </div>
 
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-muted">
         {filtered.length === vocabList.length
           ? `${filtered.length.toLocaleString()} words`
           : `${filtered.length.toLocaleString()} of ${vocabList.length.toLocaleString()} words`}
@@ -64,25 +64,25 @@ export default function VocabClient({
           <button
             key={v.id}
             onClick={() => setExpanded(expanded === v.id ? null : v.id)}
-            className={`w-full rounded-lg border p-3 text-left transition ${
+            className={`w-full rounded-sm border p-3 text-left transition ${
               expanded === v.id
-                ? "border-indigo-500/30 bg-white/10"
-                : "border-white/5 bg-white/[0.02] hover:bg-white/5"
+                ? "border-accent bg-card"
+                : "border-line bg-card hover:bg-card"
             }`}
           >
-            <div className="flex items-baseline gap-3">
-              <span className="text-xl font-medium">{v.kanjiForm}</span>
-              <span className="text-sm text-slate-400">{v.reading}</span>
-              <span className="ml-auto text-sm text-slate-500">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-kanji text-xl font-medium">{v.kanjiForm}</span>
+              <span className="text-sm text-muted">{v.reading}</span>
+              <span className="w-full text-sm text-muted sm:ml-auto sm:w-auto">
                 {v.meanings[0]}
               </span>
             </div>
             {expanded === v.id && (
-              <div className="mt-3 border-t border-white/5 pt-3">
-                <p className="text-sm text-slate-300">
+              <div className="mt-3 border-t border-line pt-3">
+                <p className="text-sm text-muted">
                   {v.meanings.join("; ")}
                 </p>
-                <div className="mt-2 flex gap-3 text-xs text-slate-600">
+                <div className="mt-2 flex gap-3 text-xs text-muted">
                   <span>JLPT N{v.jlpt}</span>
                   {v.frequency && <span>Freq #{v.frequency}</span>}
                 </div>
@@ -97,23 +97,23 @@ export default function VocabClient({
           <button
             onClick={() => changePage(Math.max(0, page - 1))}
             disabled={page === 0}
-            className="rounded-lg border border-white/10 px-3 py-1.5 text-sm transition hover:bg-white/10 disabled:opacity-30"
+            className="rounded-sm border border-line px-3 py-1.5 text-sm transition hover:bg-card disabled:opacity-30"
           >
             Prev
           </button>
           {pageRange(page, totalPages).map((p) =>
             p === -1 ? (
-              <span key={`ellipsis-${p}`} className="px-1 text-slate-600">
+              <span key={`ellipsis-${p}`} className="px-1 text-muted">
                 ...
               </span>
             ) : (
               <button
                 key={p}
                 onClick={() => changePage(p)}
-                className={`rounded-lg px-3 py-1.5 text-sm transition ${
+                className={`rounded-sm px-3 py-1.5 text-sm transition ${
                   p === page
-                    ? "bg-indigo-600 text-white"
-                    : "border border-white/10 text-slate-400 hover:bg-white/10"
+                    ? "bg-accent text-paper"
+                    : "border border-line text-muted hover:bg-card"
                 }`}
               >
                 {p + 1}
@@ -123,7 +123,7 @@ export default function VocabClient({
           <button
             onClick={() => changePage(Math.min(totalPages - 1, page + 1))}
             disabled={page === totalPages - 1}
-            className="rounded-lg border border-white/10 px-3 py-1.5 text-sm transition hover:bg-white/10 disabled:opacity-30"
+            className="rounded-sm border border-line px-3 py-1.5 text-sm transition hover:bg-card disabled:opacity-30"
           >
             Next
           </button>
@@ -152,10 +152,10 @@ function LevelPicker({ current }: { current: JlptLevel }) {
         <a
           key={l}
           href={`/vocabulary?level=${l}`}
-          className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+          className={`rounded-sm px-3 py-1.5 text-sm font-medium transition ${
             l === current
-              ? "bg-indigo-600 text-white"
-              : "border border-white/10 text-slate-400 hover:bg-white/10"
+              ? "bg-accent text-paper"
+              : "border border-line text-muted hover:bg-card"
           }`}
         >
           N{l}

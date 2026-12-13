@@ -5,6 +5,10 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.80 (2026-12-13) — Web: writing practice and notebook design
+
+- Web 0.3.0: finger-writing practice with local stroke checks and +20 XP, plus a paper-and-ink design across the site. Existing browser progress is preserved.
+
 ## v1.4.79 (2026-12-13) — Writing practice shows the answer kanji clearly, BUG-035 (jworks:44)
 
 ### Fixed

@@ -1,6 +1,6 @@
 import type { Kanji } from "./types";
 
-export type AlbumKanji = Omit<Kanji, "strokeSvg">;
+export type AlbumKanji = Kanji;
 export type CollectedKanji = { level: number; xp: number };
 export type Collection = Record<string, CollectedKanji>;
 export const RARITIES = {
@@ -28,8 +28,12 @@ export const xpForLevel = (level: number) => level * level * 25;
 
 // ItemLevelEngine, without the optional combo bonus (this game has no combos).
 export function train(item: CollectedKanji, correct: boolean): CollectedKanji {
+  return gainXp(item, correct ? 10 : 2);
+}
+
+export function gainXp(item: CollectedKanji, amount: number): CollectedKanji {
   let { level, xp } = item;
-  xp += correct ? 10 : 2;
+  xp += amount;
   if (level < 10 && xp >= xpForLevel(level)) {
     xp -= xpForLevel(level);
     level++;

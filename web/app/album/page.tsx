@@ -9,11 +9,12 @@ export const metadata = { title: "My Kanji Album — KanjiJourney" };
 
 export default function AlbumPage() {
   const all = [...([5, 4, 3, 2, 1] as JlptLevel[]).flatMap(getKanjiByLevel), ...extra];
-  // Stroke paths belong to writing practice, not the collection payload.
+  // Only the two playable sets cross the client boundary, including writing paths.
   const compact = (k: (typeof all)[number]): AlbumKanji => ({
     id: k.id, literal: k.literal, grade: k.grade, jlpt: k.jlpt,
     frequency: k.frequency, strokeCount: k.strokeCount, meanings: k.meanings,
     onReadings: k.onReadings, kunReadings: k.kunReadings,
+    strokeSvg: k.strokeSvg,
   });
   const index = new Map(all.map(k => [k.literal, k]));
   return <Album sets={[

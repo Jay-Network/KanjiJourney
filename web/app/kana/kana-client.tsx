@@ -85,10 +85,10 @@ export default function KanaClient({ kanaList }: { kanaList: Kana[] }) {
                 setType(t);
                 setSelected(null);
               }}
-              className={`rounded-lg px-4 py-2 text-sm font-medium capitalize transition ${
+              className={`rounded-sm px-4 py-2 text-sm font-medium capitalize transition ${
                 t === type
-                  ? "bg-indigo-600 text-white"
-                  : "border border-white/10 text-slate-400 hover:bg-white/10"
+                  ? "bg-accent text-paper"
+                  : "border border-line text-muted hover:bg-card"
               }`}
             >
               {t}
@@ -96,7 +96,7 @@ export default function KanaClient({ kanaList }: { kanaList: Kana[] }) {
           ))}
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {availableVariants.map((v) => (
             <button
               key={v}
@@ -104,10 +104,10 @@ export default function KanaClient({ kanaList }: { kanaList: Kana[] }) {
                 setVariant(v);
                 setSelected(null);
               }}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`shrink-0 whitespace-nowrap rounded-sm px-3 py-1.5 text-xs font-medium transition ${
                 v === variant
-                  ? "bg-slate-700 text-white"
-                  : "border border-white/10 text-slate-500 hover:bg-white/10"
+                  ? "bg-ink text-paper"
+                  : "border border-line text-muted hover:bg-card"
               }`}
             >
               {VARIANT_LABELS[v]}
@@ -119,24 +119,24 @@ export default function KanaClient({ kanaList }: { kanaList: Kana[] }) {
       <div className="space-y-3">
         {grouped.map(({ row, label, kana }) => (
           <div key={row} className="flex items-start gap-3">
-            <span className="w-10 pt-2 text-right text-sm text-slate-600">
+            <span className="w-8 shrink-0 pt-2 text-right text-sm text-muted">
               {label}
             </span>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid min-w-0 flex-1 grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
               {kana.map((k) => (
                 <button
                   key={k.id}
                   onClick={() =>
                     setSelected(selected?.id === k.id ? null : k)
                   }
-                  className={`flex h-16 w-16 flex-col items-center justify-center rounded-lg border transition ${
+                  className={`flex h-16 min-w-0 flex-col items-center justify-center rounded-sm border transition sm:w-16 ${
                     selected?.id === k.id
-                      ? "border-indigo-500 bg-indigo-500/20"
-                      : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10"
+                      ? "border-accent bg-wash"
+                      : "border-line bg-card hover:border-line hover:bg-card"
                   }`}
                 >
-                  <span className="text-2xl">{k.literal}</span>
-                  <span className="text-[10px] text-slate-500">
+                  <span className="font-kanji text-2xl">{k.literal}</span>
+                  <span className="text-[10px] text-muted">
                     {k.romanization}
                   </span>
                 </button>
@@ -147,25 +147,25 @@ export default function KanaClient({ kanaList }: { kanaList: Kana[] }) {
       </div>
 
       {selected && (
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+        <div className="rounded-sm border border-line bg-card p-6 ">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-6">
-              <span className="text-6xl">{selected.literal}</span>
+              <span className="font-kanji text-6xl">{selected.literal}</span>
               <div>
                 <h3 className="text-xl font-semibold">
                   {selected.romanization}
                 </h3>
-                <p className="mt-1 text-sm capitalize text-slate-400">
+                <p className="mt-1 text-sm capitalize text-muted">
                   {selected.type} · {selected.variant}
                 </p>
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-muted">
                   {selected.strokeCount} strokes · {selected.group}
                 </p>
               </div>
             </div>
             <button
               onClick={() => setSelected(null)}
-              className="text-slate-500 hover:text-white"
+              className="text-muted hover:text-ink"
             >
               &times;
             </button>

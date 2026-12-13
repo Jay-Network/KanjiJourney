@@ -1,5 +1,12 @@
 # KanjiJourney Web changelog
 
+## 0.3.0 — 2026-12-13
+
+- Write caught kanji by finger, with stroke order, direction and shape checked locally. Complete a character for +20 XP.
+- Use a paper-and-ink notebook design across every activity, with locally bundled Klee One and Zen Kaku Gothic New fonts.
+- Keep existing albums and quiz progress; put supporting details behind info controls.
+- Credit KanjiVG stroke data and include the font licences.
+
 ## 0.2.1 — 2026-12-13
 
 - Keep every question unambiguous when kanji share a meaning.

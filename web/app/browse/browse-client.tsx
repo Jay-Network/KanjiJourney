@@ -37,18 +37,18 @@ export default function BrowseClient({
               setView("grid");
               setSelectedIndex(null);
             }}
-            className="text-sm text-slate-400 hover:text-white"
+            className="text-sm text-muted hover:text-ink"
           >
             &larr; Back to grid
           </button>
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-muted">
             {flashcardIndex + 1} / {kanjiList.length}
           </span>
         </div>
 
-        <div className="h-1 overflow-hidden rounded-full bg-slate-800">
+        <div className="h-1 overflow-hidden rounded-full bg-line">
           <div
-            className="h-full rounded-full bg-indigo-500 transition-all"
+            className="h-full rounded-full bg-accent text-paper transition-all"
             style={{
               width: `${((flashcardIndex + 1) / kanjiList.length) * 100}%`,
             }}
@@ -57,33 +57,33 @@ export default function BrowseClient({
 
         <button
           onClick={() => setFlipped((f) => !f)}
-          className="w-full cursor-pointer rounded-2xl border border-white/10 bg-white/5 p-10 text-center backdrop-blur transition hover:bg-white/10"
+          className="w-full cursor-pointer rounded-sm border border-line bg-card p-10 text-center  transition hover:bg-card"
         >
           {!flipped ? (
             <>
-              <p className="text-9xl font-light">{k.literal}</p>
-              <p className="mt-6 text-sm text-slate-500">Tap to reveal</p>
+              <p className="font-kanji text-9xl font-light">{k.literal}</p>
+              <p className="mt-6 text-sm text-muted">Tap to reveal</p>
             </>
           ) : (
             <>
-              <p className="text-7xl font-light">{k.literal}</p>
+              <p className="font-kanji text-7xl font-light">{k.literal}</p>
               <div className="mt-6 space-y-2">
                 <p className="text-lg font-semibold">
                   {k.meanings.join(", ")}
                 </p>
                 {k.onReadings.length > 0 && (
-                  <p className="text-slate-400">
-                    <span className="text-xs text-slate-600">ON</span>{" "}
+                  <p className="text-muted">
+                    <span className="text-xs text-muted">ON</span>{" "}
                     {k.onReadings.join("、")}
                   </p>
                 )}
                 {k.kunReadings.length > 0 && (
-                  <p className="text-slate-400">
-                    <span className="text-xs text-slate-600">KUN</span>{" "}
+                  <p className="text-muted">
+                    <span className="text-xs text-muted">KUN</span>{" "}
                     {k.kunReadings.join("、")}
                   </p>
                 )}
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-muted">
                   {k.strokeCount} strokes
                   {k.grade ? ` · Grade ${k.grade}` : ""}
                   {k.frequency ? ` · #${k.frequency} freq` : ""}
@@ -100,7 +100,7 @@ export default function BrowseClient({
               setFlipped(false);
             }}
             disabled={flashcardIndex === 0}
-            className="rounded-xl border border-white/10 px-6 py-3 font-medium transition hover:bg-white/10 disabled:opacity-30"
+            className="rounded-sm border border-line px-6 py-3 font-medium transition hover:bg-card disabled:opacity-30"
           >
             Previous
           </button>
@@ -112,7 +112,7 @@ export default function BrowseClient({
               setFlipped(false);
             }}
             disabled={flashcardIndex === kanjiList.length - 1}
-            className="rounded-xl bg-indigo-600 px-6 py-3 font-medium transition hover:bg-indigo-500 disabled:opacity-30"
+            className="rounded-sm bg-accent text-paper px-6 py-3 font-medium transition hover:bg-accent-deep disabled:opacity-30"
           >
             Next
           </button>
@@ -129,7 +129,7 @@ export default function BrowseClient({
         <LevelPicker current={level} base="/browse" />
         <button
           onClick={() => startFlashcards()}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium transition hover:bg-indigo-500"
+          className="rounded-sm bg-accent text-paper px-4 py-2 text-sm font-medium transition hover:bg-accent-deep"
         >
           Flashcards
         </button>
@@ -140,10 +140,10 @@ export default function BrowseClient({
           <button
             key={k.id}
             onClick={() => openDetail(i)}
-            className={`rounded-lg border p-2 text-center text-2xl transition ${
+            className={`rounded-sm border p-2 font-kanji text-center text-2xl transition ${
               selectedIndex === i
-                ? "border-indigo-500 bg-indigo-500/20"
-                : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10"
+                ? "border-accent bg-wash"
+                : "border-line bg-card hover:border-line hover:bg-card"
             }`}
           >
             {k.literal}
@@ -172,23 +172,23 @@ function KanjiDetail({
   onFlashcard: () => void;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+    <div className="rounded-sm border border-line bg-card p-6 ">
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-6">
-          <span className="text-6xl">{kanji.literal}</span>
+          <span className="font-kanji text-6xl">{kanji.literal}</span>
           <div>
             <h3 className="text-xl font-semibold">
               {kanji.meanings.join(", ")}
             </h3>
             {kanji.onReadings.length > 0 && (
-              <p className="mt-1 text-slate-400">
-                <span className="text-xs text-slate-600">ON</span>{" "}
+              <p className="mt-1 text-muted">
+                <span className="text-xs text-muted">ON</span>{" "}
                 {kanji.onReadings.join("、")}
               </p>
             )}
             {kanji.kunReadings.length > 0 && (
-              <p className="text-slate-400">
-                <span className="text-xs text-slate-600">KUN</span>{" "}
+              <p className="text-muted">
+                <span className="text-xs text-muted">KUN</span>{" "}
                 {kanji.kunReadings.join("、")}
               </p>
             )}
@@ -196,19 +196,19 @@ function KanjiDetail({
         </div>
         <button
           onClick={onClose}
-          className="text-slate-500 hover:text-white"
+          className="text-muted hover:text-ink"
         >
           &times;
         </button>
       </div>
-      <div className="mt-4 flex items-center gap-4 text-sm text-slate-500">
+      <div className="mt-4 flex items-center gap-4 text-sm text-muted">
         <span>{kanji.strokeCount} strokes</span>
         {kanji.grade && <span>Grade {kanji.grade}</span>}
         {kanji.frequency && <span>Freq #{kanji.frequency}</span>}
         <span>JLPT N{kanji.jlpt}</span>
         <button
           onClick={onFlashcard}
-          className="ml-auto text-indigo-400 hover:text-indigo-300"
+          className="ml-auto text-accent hover:text-accent"
         >
           Start flashcards from here &rarr;
         </button>
@@ -230,10 +230,10 @@ function LevelPicker({
         <a
           key={l}
           href={`${base}?level=${l}`}
-          className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+          className={`rounded-sm px-3 py-1.5 text-sm font-medium transition ${
             l === current
-              ? "bg-indigo-600 text-white"
-              : "border border-white/10 text-slate-400 hover:bg-white/10"
+              ? "bg-accent text-paper"
+              : "border border-line text-muted hover:bg-card"
           }`}
         >
           N{l}

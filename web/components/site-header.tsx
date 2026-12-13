@@ -51,19 +51,19 @@ export default function SiteHeader({ version }: { version: string }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 text-white backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper text-ink ">
       <div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-2 px-3 sm:px-5">
         <Link href="/" className="inline-flex min-h-11 items-center text-sm font-bold tracking-tight sm:text-base">
-          Kanji<span className="text-indigo-400">Journey</span>
+          Kanji<span className="text-accent">Journey</span>
         </Link>
         <div className="flex shrink-0 items-center gap-2">
-          <span className="text-xs text-slate-400" aria-label={`Version ${version}`}>v{version}</span>
+          <span className="text-xs text-muted" aria-label={`Version ${version}`}>v{version}</span>
           <button
             type="button"
             onClick={update}
             disabled={updating}
             title={available ? "A newer version is ready" : "Load the newest version; your progress stays saved"}
-            className={`min-h-11 rounded-xl border px-3 text-sm font-semibold transition disabled:opacity-60 ${available ? "border-amber-300 bg-amber-300 text-slate-950" : "border-indigo-400/40 bg-indigo-500/15 text-indigo-100 hover:bg-indigo-500/30"}`}
+            className={`min-h-11 rounded-sm border px-3 text-sm font-semibold transition disabled:opacity-60 ${available ? "border-accent bg-accent text-paper" : "border-accent bg-wash text-accent hover:bg-wash"}`}
           >
             {updating ? "Updating…" : "⟳ Update"}
           </button>

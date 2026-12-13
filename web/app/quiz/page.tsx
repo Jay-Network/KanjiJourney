@@ -24,14 +24,14 @@ export default async function QuizPage({
   const kanji: Kanji[] = getKanjiByLevel(level);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-950 to-slate-900 text-white">
+    <main className="min-h-screen bg-paper text-ink">
       <div className="mx-auto max-w-2xl px-4 py-8">
         <header className="mb-8 text-center">
-          <Link href="/" className="text-sm text-slate-500 hover:text-slate-300">
+          <Link href="/" className="text-sm text-muted hover:text-muted">
             &larr; Home
           </Link>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">漢字 Kanji Quiz</h1>
-          <p className="mt-2 text-slate-400">
+          <p className="mt-2 text-muted">
             JLPT N{level} — {kanji.length} kanji
           </p>
         </header>

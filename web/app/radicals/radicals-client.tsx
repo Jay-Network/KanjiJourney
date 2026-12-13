@@ -42,10 +42,10 @@ export default function RadicalsClient({
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setFilterStrokes(null)}
-          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+          className={`rounded-sm px-3 py-1.5 text-xs font-medium transition ${
             filterStrokes === null
-              ? "bg-indigo-600 text-white"
-              : "border border-white/10 text-slate-400 hover:bg-white/10"
+              ? "bg-accent text-paper"
+              : "border border-line text-muted hover:bg-card"
           }`}
         >
           All
@@ -56,10 +56,10 @@ export default function RadicalsClient({
             onClick={() =>
               setFilterStrokes(filterStrokes === strokes ? null : strokes)
             }
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+            className={`rounded-sm px-3 py-1.5 text-xs font-medium transition ${
               filterStrokes === strokes
-                ? "bg-indigo-600 text-white"
-                : "border border-white/10 text-slate-400 hover:bg-white/10"
+                ? "bg-accent text-paper"
+                : "border border-line text-muted hover:bg-card"
             }`}
           >
             {strokes}画 ({rads.length})
@@ -69,7 +69,7 @@ export default function RadicalsClient({
 
       {visibleGroups.map(({ strokes, radicals: rads }) => (
         <div key={strokes}>
-          <h3 className="mb-3 text-sm font-semibold text-slate-400">
+          <h3 className="mb-3 text-sm font-semibold text-muted">
             {strokes} stroke{strokes !== 1 ? "s" : ""} — {rads.length} radicals
           </h3>
           <div className="grid grid-cols-6 gap-2 sm:grid-cols-8 md:grid-cols-10">
@@ -79,14 +79,14 @@ export default function RadicalsClient({
                 onClick={() =>
                   setSelected(selected?.id === r.id ? null : r)
                 }
-                className={`flex h-16 w-full flex-col items-center justify-center rounded-lg border transition ${
+                className={`flex h-16 w-full flex-col items-center justify-center rounded-sm border transition ${
                   selected?.id === r.id
-                    ? "border-indigo-500 bg-indigo-500/20"
-                    : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10"
+                    ? "border-accent bg-wash"
+                    : "border-line bg-card hover:border-line hover:bg-card"
                 }`}
               >
-                <span className="text-2xl">{r.literal}</span>
-                <span className="truncate text-[10px] text-slate-500">
+                <span className="font-kanji text-2xl">{r.literal}</span>
+                <span className="truncate text-[10px] text-muted">
                   {r.meaningEn}
                 </span>
               </button>
@@ -96,16 +96,16 @@ export default function RadicalsClient({
       ))}
 
       {selected && (
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+        <div className="rounded-sm border border-line bg-card p-6 ">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-6">
-              <span className="text-6xl">{selected.literal}</span>
+              <span className="font-kanji text-6xl">{selected.literal}</span>
               <div>
                 <h3 className="text-xl font-semibold">{selected.meaningEn}</h3>
                 {selected.meaningJp && (
-                  <p className="text-sm text-slate-400">{selected.meaningJp}</p>
+                  <p className="text-sm text-muted">{selected.meaningJp}</p>
                 )}
-                <div className="mt-2 flex gap-3 text-xs text-slate-500">
+                <div className="mt-2 flex gap-3 text-xs text-muted">
                   <span>{selected.strokeCount} strokes</span>
                   {selected.position && (
                     <span>{POSITION_LABELS[selected.position]}</span>
@@ -116,19 +116,19 @@ export default function RadicalsClient({
             </div>
             <button
               onClick={() => setSelected(null)}
-              className="text-slate-500 hover:text-white"
+              className="text-muted hover:text-ink"
             >
               &times;
             </button>
           </div>
           {selected.exampleKanji.length > 0 && (
-            <div className="mt-4 border-t border-white/5 pt-4">
-              <p className="mb-2 text-xs text-slate-600">Example kanji</p>
+            <div className="mt-4 border-t border-line pt-4">
+              <p className="mb-2 text-xs text-muted">Example kanji</p>
               <div className="flex gap-2">
                 {selected.exampleKanji.map((code) => (
                   <span
                     key={code}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xl"
+                    className="rounded-sm border border-line bg-card px-3 py-1 text-xl"
                   >
                     {String.fromCodePoint(code)}
                   </span>

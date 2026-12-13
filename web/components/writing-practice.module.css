@@ -1,0 +1,24 @@
+.practice { padding: 26px 20px 16px; position: relative; text-align: center; }
+.practice h2 { font-size: 26px; font-weight: 600; padding-right: 22px; }
+.meaning { color: var(--muted); font-size: 14px; margin: 4px 0 18px; }
+.close { position: absolute; top: 3px; right: 4px; width: 44px; height: 44px; font-size: 26px; }
+.boardWrap { border: 1px solid var(--ink); background: var(--card); width: 100%; aspect-ratio: 1; }
+.board { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.board path, .board polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.grid { stroke: var(--line); stroke-width: .4; stroke-dasharray: 2 2; }
+.ghost { stroke: var(--ink); stroke-opacity: .12; stroke-width: 3; }
+.accepted { stroke: var(--ink); stroke-width: 3; }
+.correction { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 1; animation: demonstrate 1.1s ease-out both; }
+.startDot { fill: var(--accent); }
+.status { margin: 14px 0 8px; min-height: 46px; font-size: 14px; line-height: 1.6; }
+.hint, .done { border: 1px solid var(--line); border-radius: 3px; padding: 8px 22px; }
+.done { background: var(--accent); color: var(--card); width: 100%; border-color: var(--accent); }
+.credit { margin: 10px 0 0; text-align: left; font-size: 11px; color: var(--muted); }
+.credit summary { display: grid; place-items: center; list-style: none; width: 44px; height: 44px; margin: auto; font-size: 16px; cursor: pointer; }
+.credit summary::-webkit-details-marker { display: none; }
+.credit p { margin: 8px 0; line-height: 1.6; }
+.credit a { text-decoration: underline; }
+.shake { animation: shake .24s ease-out; }
+@keyframes demonstrate { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .shake, .correction { animation: none; } }

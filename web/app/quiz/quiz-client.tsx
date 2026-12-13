@@ -84,25 +84,26 @@ export default function QuizClient({
   if (state.phase === "ready") {
     return (
       <div className="space-y-6 text-center">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur">
-          <p className="text-6xl">漢</p>
+        <div className="rounded-sm border border-line bg-card p-8 ">
+          <p className="font-kanji text-6xl">漢</p>
           <h2 className="mt-4 text-xl font-semibold">
             JLPT N{level} Kanji Quiz
           </h2>
-          <p className="mt-2 text-slate-400">
+          <p className="mt-2 text-muted">
             {QUIZ_SIZE} questions — reading &amp; meaning
           </p>
           <button
             onClick={startQuiz}
-            className="mt-6 rounded-xl bg-indigo-600 px-8 py-3 font-semibold transition hover:bg-indigo-500"
+            className="mt-6 rounded-sm bg-accent text-paper px-8 py-3 font-semibold transition hover:bg-accent-deep"
           >
             Start Quiz
           </button>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-          <h3 className="font-semibold text-slate-300">Your Progress</h3>
-          <div className="mt-3 grid grid-cols-3 gap-4 text-center">
+        <details className="border-t border-line pt-3">
+          <summary className="flex min-h-11 w-11 items-center justify-center" aria-label="Your quiz progress">i</summary>
+          <h3 className="font-semibold text-muted">Your Progress</h3>
+          <div className="mt-3 grid grid-cols-2 gap-4 text-center">
             <Stat label="Quizzes" value={progress.totalQuizzes} />
             <Stat
               label="Accuracy"
@@ -112,18 +113,16 @@ export default function QuizClient({
                   : "—"
               }
             />
-            <Stat label="Streak" value={`${progress.streak}🔥`} />
           </div>
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-muted">
             {progress.kanjiSeen.length} kanji encountered
           </p>
-        </div>
+          <p className="mt-2 text-xs text-muted">Progress saved locally in your browser. No account needed.</p>
+        </details>
 
         <LevelPicker current={level} />
 
-        <p className="text-xs text-slate-600">
-          Progress saved locally in your browser. No account needed.
-        </p>
+
       </div>
     );
   }
@@ -133,23 +132,22 @@ export default function QuizClient({
     const pct = Math.round((correct / state.questions.length) * 100);
     return (
       <div className="space-y-6 text-center">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur">
-          <p className="text-5xl">{pct >= 80 ? "🎉" : pct >= 50 ? "👍" : "💪"}</p>
+        <div className="rounded-sm border border-line bg-card p-8 ">
           <h2 className="mt-4 text-2xl font-bold">
             {correct}/{state.questions.length} correct
           </h2>
-          <p className="mt-1 text-lg text-slate-400">{pct}%</p>
+          <p className="mt-1 text-lg text-muted">{pct}%</p>
 
           <div className="mt-6 flex justify-center gap-4">
             <button
               onClick={startQuiz}
-              className="rounded-xl bg-indigo-600 px-6 py-3 font-semibold transition hover:bg-indigo-500"
+              className="rounded-sm bg-accent text-paper px-6 py-3 font-semibold transition hover:bg-accent-deep"
             >
               Try Again
             </button>
             <Link
               href="/"
-              className="rounded-xl border border-white/20 px-6 py-3 font-semibold transition hover:bg-white/10"
+              className="rounded-sm border border-line px-6 py-3 font-semibold transition hover:bg-card"
             >
               Home
             </Link>
@@ -157,23 +155,23 @@ export default function QuizClient({
         </div>
 
         <div className="space-y-2 text-left">
-          <h3 className="font-semibold text-slate-300">Review</h3>
+          <h3 className="font-semibold text-muted">Review</h3>
           {state.questions.map((q, i) => (
             <div
               key={q.kanji.id}
-              className={`flex items-center gap-3 rounded-lg border p-3 ${
+              className={`flex items-center gap-3 rounded-sm border p-3 ${
                 state.answers[i]
-                  ? "border-green-500/30 bg-green-500/5"
-                  : "border-red-500/30 bg-red-500/5"
+                  ? "border-ink bg-wash"
+                  : "border-accent bg-wash"
               }`}
             >
-              <span className="text-2xl">{q.kanji.literal}</span>
+              <span className="font-kanji text-2xl">{q.kanji.literal}</span>
               <div className="flex-1 text-sm">
                 <p>
                   {q.mode === "reading" ? "Reading" : "Meaning"}:{" "}
                   <strong>{q.correctAnswer}</strong>
                 </p>
-                <p className="text-slate-500">
+                <p className="text-muted">
                   {q.kanji.meanings.join(", ")} — {q.kanji.onReadings.join(", ")}
                 </p>
               </div>
@@ -190,23 +188,23 @@ export default function QuizClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between text-sm text-slate-400">
+      <div className="flex items-center justify-between text-sm text-muted">
         <span>
           {state.currentIndex + 1} / {state.questions.length}
         </span>
         <span>{q.mode === "reading" ? "Reading" : "Meaning"}</span>
       </div>
 
-      <div className="h-1 overflow-hidden rounded-full bg-slate-800">
+      <div className="h-1 overflow-hidden rounded-full bg-line">
         <div
-          className="h-full rounded-full bg-indigo-500 transition-all"
+          className="h-full rounded-full bg-accent text-paper transition-all"
           style={{ width: `${progressPct}%` }}
         />
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur">
-        <p className="text-8xl font-light">{q.kanji.literal}</p>
-        <p className="mt-4 text-sm text-slate-400">
+      <div className="rounded-sm border border-line bg-card p-8 text-center ">
+        <p className="font-kanji text-8xl font-light">{q.kanji.literal}</p>
+        <p className="mt-4 text-sm text-muted">
           {q.mode === "reading"
             ? "What is the reading?"
             : "What does this kanji mean?"}
@@ -216,24 +214,24 @@ export default function QuizClient({
       <div className="grid grid-cols-2 gap-3">
         {q.choices.map((choice) => {
           let style =
-            "rounded-xl border border-white/10 bg-white/5 p-4 text-center font-medium transition";
+            "rounded-sm border border-line bg-card p-4 text-center font-medium transition";
 
           if (state.phase === "feedback") {
             if (choice === q.correctAnswer) {
               style =
-                "rounded-xl border border-green-500 bg-green-500/20 p-4 text-center font-medium";
+                "rounded-sm border border-ink bg-wash p-4 text-center font-medium";
             } else if (
               choice === state.selectedChoice &&
               choice !== q.correctAnswer
             ) {
               style =
-                "rounded-xl border border-red-500 bg-red-500/20 p-4 text-center font-medium";
+                "rounded-sm border border-accent bg-wash p-4 text-center font-medium";
             } else {
               style =
-                "rounded-xl border border-white/5 bg-white/5 p-4 text-center font-medium opacity-50";
+                "rounded-sm border border-line bg-card p-4 text-center font-medium opacity-50";
             }
           } else {
-            style += " cursor-pointer hover:bg-white/10 hover:border-white/20";
+            style += " cursor-pointer hover:bg-card hover:border-line";
           }
 
           return (
@@ -252,7 +250,7 @@ export default function QuizClient({
       {state.phase === "feedback" && (
         <button
           onClick={nextQuestion}
-          className="w-full rounded-xl bg-indigo-600 py-3 font-semibold transition hover:bg-indigo-500"
+          className="w-full rounded-sm bg-accent text-paper py-3 font-semibold transition hover:bg-accent-deep"
         >
           {state.currentIndex + 1 < state.questions.length
             ? "Next"
@@ -267,7 +265,7 @@ function Stat({ label, value }: { label: string; value: string | number }) {
   return (
     <div>
       <p className="text-2xl font-bold">{value}</p>
-      <p className="text-xs text-slate-500">{label}</p>
+      <p className="text-xs text-muted">{label}</p>
     </div>
   );
 }
@@ -279,10 +277,10 @@ function LevelPicker({ current }: { current: JlptLevel }) {
         <Link
           key={l}
           href={`/quiz?level=${l}`}
-          className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+          className={`rounded-sm px-4 py-2 text-sm font-medium transition ${
             l === current
-              ? "bg-indigo-600 text-white"
-              : "border border-white/10 text-slate-400 hover:bg-white/10"
+              ? "bg-accent text-paper"
+              : "border border-line text-muted hover:bg-card"
           }`}
         >
           N{l}
