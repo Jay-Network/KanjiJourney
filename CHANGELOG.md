@@ -5,6 +5,15 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.64 (2026-12-12) — iOS: kanji draw at the size their screen asks for (jworks:47)
+
+### Fixed
+- BUG-026: `KanjiText` applied its own default font inside, which beat the size set around it, so 7 places drew kanji at body size, among them the flashcard front (meant to be 96 pt). It now applies a font only when one is passed.
+- BUG-025 verified fixed: simulator run 49040768159 imported 187 of 187 kanji from a student-form link and studied the deck; TestFlight build 131 (v1.4.63).
+
+### Added
+- TODO backlog: move iOS builds to the iOS 27 SDK before April 2027 (App Store Connect warning on build 131).
+
 ## v1.4.63 (2026-12-12) — CI: simulator test taps the visible Collect tab (jworks:47)
 
 ### Fixed

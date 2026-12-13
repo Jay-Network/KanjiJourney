@@ -19,6 +19,7 @@
 - Camera Challenge: AVFoundation + Vision OCR camera preview (BUG-002, iOS)
 - [UNVERIFIED — build pending] Apply Glass UI to remaining iOS screens (jworks:47 scope) — code landed in v1.4.0 (commit 4116094) but no Swift compiler has run and no screen has been rendered/screenshotted; do not treat as done until a Mac build confirms it (2026-10-09, jworks:0 caught this). Update 2026-11-13 (jworks:47): the CI Release archive (macos-15, Xcode 26.3) has compiled all iOS screens since build 122, and build 126 is IN_BETA_TESTING, so the compiler half is done; no screen has been rendered or looked at yet [@solo]
 - Polish from beta student feedback (4 students testing)
+- [backlog] iOS builds move to the iOS 27 SDK before April 2027: App Store Connect warned on build 131 (run 49040771899) "Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later"; today CI uses Xcode 26.3 / iOS 26.2 SDK [@codex] (2026-12-12)
 
 ## Completed
 - [x] Accessibility: 14 back buttons Text("←")→Icon(ArrowBack) + contentDescription (v1.2.6, 2026-04-15)
