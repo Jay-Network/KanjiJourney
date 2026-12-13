@@ -173,6 +173,8 @@ class JCoinSyncSwitchTest {
         // Only the spend is left queued, and the earn counts as synced for a later guest migration
         assertEquals(listOf("spend"), db.jCoinQueries.getPendingEvents().executeAsList().map { it.event_type })
         assertEquals(5L, db.jCoinQueries.getBalance(LOCAL_USER_ID).executeAsOne().synced_balance)
+        // No earn left to send (the spend never is), so "Pending sync..." clears (BUG-028)
+        assertEquals(0L, db.jCoinQueries.getBalance(LOCAL_USER_ID).executeAsOne().needs_sync)
         assertEquals(JCoinSession.RESTORED, SupabaseClientFactory.ensureAnonymousSession())
     }
 

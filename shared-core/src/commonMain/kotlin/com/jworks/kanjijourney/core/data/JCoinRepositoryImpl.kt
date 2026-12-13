@@ -206,6 +206,8 @@ class JCoinRepositoryImpl(
                     queries.transaction {
                         queries.deleteSyncEvent(event.id)
                         queries.addToSyncedBalance(event.base_amount, event.user_id)
+                        // Without this the home screen said "Pending sync..." forever (BUG-028)
+                        queries.markSyncedIfNoEarnsLeft(now = clock.now().epochSeconds, userId = event.user_id)
                     }
                     syncedCount++
                 } else {

@@ -5,6 +5,16 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.69 (2026-12-12) — Play-through fixes: sync label, links, stats label (jworks:44)
+
+### Fixed
+- BUG-028: "Pending sync..." no longer stays on the home screen after J Coins have uploaded.
+- BUG-029: a kanjijourney:// link opened while the app is running goes to the open app (no second copy at the sign-in screen).
+- BUG-030: the home stats card says "Flashcards" for the number of flashcards (it said "Decks").
+
+### Verification
+- JCoinSyncSwitchTest: after a credited earn, needs_sync is 0. Found by the emulator play-through of 12-12.
+
 ## v1.4.68 (2026-12-13) — CI: external TestFlight job never publishes the review contact (jworks:47)
 
 ### Changed

@@ -112,6 +112,13 @@ addToSyncedBalance:
 UPDATE coin_balance SET synced_balance = synced_balance + ?
 WHERE user_id = ?;
 
+-- Once no earn is left to send, the balance is in step with J Coin: clear the home screen's
+-- "Pending sync..." flag. Spends never leave the queue (only earns are sent), so they do not count.
+markSyncedIfNoEarnsLeft:
+UPDATE coin_balance SET needs_sync = 0, last_synced_at = :now
+WHERE user_id = :userId
+  AND NOT EXISTS (SELECT 1 FROM coin_sync_queue WHERE user_id = :userId AND event_type = 'earn');
+
 insertSyncEvent:
 INSERT INTO coin_sync_queue(user_id, event_type, source_business, source_type, base_amount, description, metadata, created_at, sync_status, client_event_id)
 VALUES (?, ?, 'kanjijourney', ?, ?, ?, ?, ?, 'pending', ?);

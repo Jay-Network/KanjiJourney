@@ -316,7 +316,7 @@ fun HomeScreen(
                             color = GameColors.Writing
                         )
                         Text(
-                            text = "Decks",
+                            text = "Flashcards",
                             style = MaterialTheme.typography.labelSmall,
                             color = GlassTextSecondary
                         )
