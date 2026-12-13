@@ -14,7 +14,7 @@ type Encounter = { kanji: AlbumKanji; mode: "catch" | "train"; questions: Questi
 
 function Face({ kanji, large = false }: { kanji: string; large?: boolean }) {
   return <span className={`${styles.glyph} ${large ? styles.large : ""}`}>
-    {kanji}<svg className={styles.face} viewBox="0 0 28 18" aria-hidden="true"><path d="M7 5l.2 2M20 4.5l-.2 2M10 11q4 4 8-1" /></svg>
+    {kanji}<svg className={styles.face} viewBox="0 0 28 18" aria-hidden="true"><circle cx="6" cy="5" r="1.8" /><circle cx="21" cy="5" r="1.8" /><path d="M7 11q7 7 14-1" /></svg>
   </span>;
 }
 
@@ -65,12 +65,18 @@ function AlbumSet({ set }: { set: Set }) {
   }, [key, set.kanji]);
 
   useEffect(() => {
-    if (encounter && !dialog.current?.open) dialog.current?.showModal();
+    if (encounter && !dialog.current?.open) {
+      dialog.current?.showModal();
+      dialog.current?.querySelector<HTMLElement>("h2")?.focus();
+    }
     if (!encounter && dialog.current?.open) dialog.current.close();
   }, [encounter]);
 
   useEffect(() => {
-    if (writing && !writingDialog.current?.open) writingDialog.current?.showModal();
+    if (writing && !writingDialog.current?.open) {
+      writingDialog.current?.showModal();
+      writingDialog.current?.querySelector<HTMLElement>("h2")?.focus();
+    }
     if (!writing && writingDialog.current?.open) writingDialog.current.close();
   }, [writing]);
 
@@ -150,7 +156,7 @@ function AlbumSet({ set }: { set: Set }) {
     <p className={styles.subtitle}>{set.name} · <strong>{ready ? count : "…"}</strong> of {set.kanji.length} caught</p>
     <progress className={styles.progress} value={count} max={set.kanji.length} aria-label={`${set.name} collection progress`} />
     <details className={styles.info}>
-      <summary aria-label="About this album">i</summary>
+      <summary className="info-toggle" aria-label="About this album">i</summary>
       <p>Saved in this browser. No account needed. Train for +10 XP; write a whole kanji for +20 XP.</p>
       <div className={styles.counts}>{Object.keys(RARITIES).map(label => {
         const members = set.kanji.filter(k => rarity(k) === label);
@@ -192,7 +198,7 @@ function AlbumSet({ set }: { set: Set }) {
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="encounter-title" onCancel={closeEncounter} onClose={() => setEncounter(null)}>
       {encounter && question && <div className={styles.encounter}>
         <button type="button" className={styles.close} aria-label="Back to album" onClick={closeEncounter}>×</button>
-        <h2 id="encounter-title">{encounter.result === "caught" ? "A new friend!" : encounter.result === "escaped" ? "Whoosh! It ran off." : encounter.result === "trained" ? "A little stronger!" : encounter.mode === "train" ? "Time to train" : "A wild kanji appears!"}</h2>
+        <h2 id="encounter-title" tabIndex={-1}>{encounter.result === "caught" ? "A new friend!" : encounter.result === "escaped" ? "Whoosh! It ran off." : encounter.result === "trained" ? "A little stronger!" : encounter.mode === "train" ? "Time to train" : "A wild kanji appears!"}</h2>
         <div className={`${styles.stage} ${encounter.result === "caught" ? styles.celebrate : ""} ${encounter.result === "escaped" ? styles.escape : ""}`}>
           {question.kind === "kanji" && !encounter.result ? <span className={styles.mystery}>?</span> : <Face kanji={encounter.kanji.literal} large />}
         </div>

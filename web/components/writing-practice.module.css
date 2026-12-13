@@ -1,5 +1,6 @@
 .practice { padding: 26px 20px 16px; position: relative; text-align: center; }
 .practice h2 { font-size: 26px; font-weight: 600; padding-right: 22px; }
+.practice h2:focus { outline: none; }
 .meaning { color: var(--muted); font-size: 14px; margin: 4px 0 18px; }
 .close { position: absolute; top: 3px; right: 4px; width: 44px; height: 44px; font-size: 26px; }
 .boardWrap { border: 1px solid var(--ink); background: var(--card); width: 100%; aspect-ratio: 1; }

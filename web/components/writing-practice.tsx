@@ -67,7 +67,7 @@ export default function WritingPractice({ kanji, onComplete, onClose }: {
 
   return <div className={styles.practice}>
     <button type="button" className={styles.close} aria-label="Back to album" onClick={onClose}>×</button>
-    <h2 id="writing-title">{reward ? "Written well." : <>Write <span className="font-kanji">{kanji.literal}</span></>}</h2>
+    <h2 id="writing-title" tabIndex={-1}>{reward ? "Written well." : <>Write <span className="font-kanji">{kanji.literal}</span></>}</h2>
     <p className={styles.meaning}>{kanji.meanings[0]} · {paths.length} strokes</p>
     <div className={styles.boardWrap}>
       <svg className={`${styles.board} ${correction ? styles.shake : ""}`} key={mistakes}
@@ -88,7 +88,7 @@ export default function WritingPractice({ kanji, onComplete, onClose }: {
     {reward ? <button type="button" className={styles.done} onClick={onClose}>Back to my album</button>
       : <button type="button" className={styles.hint} aria-pressed={hint} onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Show hint"}</button>}
     <details className={styles.credit}>
-      <summary aria-label="About writing practice">i</summary>
+      <summary className="info-toggle" aria-label="About writing practice">i</summary>
       <p>Complete all strokes for +20 XP. Order, direction and shape are checked in this browser.</p>
       <p>Stroke paths: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © 2009–2026 Ulrich Apel.
         {" "}<a href="https://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-Share Alike 3.0</a>.

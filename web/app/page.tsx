@@ -31,7 +31,7 @@ export default function Home() {
         </Link>)}
       </nav>
       <details className="mt-8 text-sm text-muted">
-        <summary className="flex min-h-11 w-11 items-center justify-center" aria-label="About KanjiJourney">i</summary>
+        <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="About KanjiJourney">i</summary>
         <p className="my-3">No account needed. Your progress is saved in this browser.</p>
         <p className="my-3">Letterforms: Klee One. Interface: Zen Kaku Gothic New. Both are bundled here under the SIL Open Font License.</p>
         <a className="mr-5 underline" href="/fonts/KleeOne-Regular-OFL.txt">Klee One licence</a>

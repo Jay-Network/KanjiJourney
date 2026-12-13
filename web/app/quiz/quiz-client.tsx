@@ -101,7 +101,7 @@ export default function QuizClient({
         </div>
 
         <details className="border-t border-line pt-3">
-          <summary className="flex min-h-11 w-11 items-center justify-center" aria-label="Your quiz progress">i</summary>
+          <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="Your quiz progress">i</summary>
           <h3 className="font-semibold text-muted">Your Progress</h3>
           <div className="mt-3 grid grid-cols-2 gap-4 text-center">
             <Stat label="Quizzes" value={progress.totalQuizzes} />

@@ -33,4 +33,6 @@ button, a[href] { min-height: 44px; touch-action: manipulation; }
 button:disabled { cursor: default; }
 a.text-sm { display: inline-flex; align-items: center; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.info-toggle { position: relative; width: 44px; height: 44px; border-radius: 50%; }
+.info-toggle::before { content: ""; position: absolute; inset: 10px; border: 1px solid var(--muted); border-radius: 50%; pointer-events: none; }
 ::selection { background: #b53b2d25; }
