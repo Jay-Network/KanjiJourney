@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.70 (2026-12-12) — Returning guests go straight in, BUG-031 (jworks:44)
+
+### Fixed
+- A student who chose "Try as Guest" no longer lands on the sign-in screen each time the app restarts: the choice is saved and the app opens on the home screen. Signing in clears it.
+
 ## v1.4.69 (2026-12-12) — Play-through fixes: sync label, links, stats label (jworks:44)
 
 ### Fixed

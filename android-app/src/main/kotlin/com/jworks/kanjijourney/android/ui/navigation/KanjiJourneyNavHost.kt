@@ -53,6 +53,7 @@ import com.jworks.kanjijourney.core.domain.model.GameMode
 import com.jworks.kanjijourney.core.domain.model.KanaType
 
 private const val MAIN_SCAFFOLD_ROUTE = "main_scaffold"
+private const val KEY_GUEST_CHOSEN = "guest_chosen"
 
 @Composable
 fun KanjiJourneyNavHost(
@@ -132,6 +133,10 @@ fun KanjiJourneyNavHost(
         }
     }
 
+    val guestPrefs = remember {
+        context.getSharedPreferences("kanjijourney_prefs", android.content.Context.MODE_PRIVATE)
+    }
+
     // Helper to navigate after login — always go to main screen
     fun navigateAfterLogin() {
         navController.navigate(MAIN_SCAFFOLD_ROUTE) {
@@ -155,8 +160,17 @@ fun KanjiJourneyNavHost(
         composable(NavRoute.Splash.route) {
             com.jworks.kanjijourney.android.ui.splash.SplashScreen(
                 onSplashComplete = {
-                    navController.navigate(NavRoute.Login.route) {
-                        popUpTo(NavRoute.Splash.route) { inclusive = true }
+                    // A student who chose "Try as Guest" goes straight back in on every later start
+                    // (BUG-031: they had to find the guest button again each time). Only at app start,
+                    // so a guest can still open the sign-in screen from inside the app.
+                    if (guestPrefs.getBoolean(KEY_GUEST_CHOSEN, false)) {
+                        navController.navigate(MAIN_SCAFFOLD_ROUTE) {
+                            popUpTo(NavRoute.Splash.route) { inclusive = true }
+                        }
+                    } else {
+                        navController.navigate(NavRoute.Login.route) {
+                            popUpTo(NavRoute.Splash.route) { inclusive = true }
+                        }
                     }
                 }
             )
@@ -164,8 +178,14 @@ fun KanjiJourneyNavHost(
 
         composable(NavRoute.Login.route) {
             LoginScreen(
-                onLoginSuccess = { navigateAfterLogin() },
-                onContinueWithoutAccount = { navigateAfterLogin() }
+                onLoginSuccess = {
+                    guestPrefs.edit().putBoolean(KEY_GUEST_CHOSEN, false).apply()
+                    navigateAfterLogin()
+                },
+                onContinueWithoutAccount = {
+                    guestPrefs.edit().putBoolean(KEY_GUEST_CHOSEN, true).apply()
+                    navigateAfterLogin()
+                }
             )
         }
 

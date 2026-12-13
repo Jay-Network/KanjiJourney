@@ -131,6 +131,7 @@ History: BUG-001 (APK size)
 - [ ] [BUG-028] The home screen said "Pending sync..." forever after J Coins were earned, even once they had uploaded: a successful sync raised synced_balance but never cleared needs_sync or set last_synced_at (play-through 12-12 on 1.4.53: synced 5 = local 5, queue empty, label still on). FIX v1.4.69: markSyncedIfNoEarnsLeft clears it when no earn is left to send (spends are never sent, so they do not count); JCoinSyncSwitchTest asserts it.
 - [ ] [BUG-029] Opening a kanjijourney:// link while the app was open started a second copy of the app at the sign-in screen, so a guest had to tap "Try as Guest" again before the import ran (MainActivity had no launchMode). FIX v1.4.69: launchMode singleTop, so the link reaches the open copy through onNewIntent.
 - [ ] [BUG-030] Home stats card read "187 Decks" after importing 187 kanji: the number counts flashcards, not decks. FIX v1.4.69: label "Flashcards".
+- [ ] [BUG-031] A guest had to find "Try as Guest" again every time the app restarted: the splash screen always went to the sign-in screen and the guest choice was never saved (play-through 12-12: guest home, Back, reopen = sign-in screen). FIX v1.4.70: the choice is saved and the splash goes straight to the home screen for a returning guest; checked only at start, so a guest can still open sign-in from inside the app; a real sign-in clears it.
 
 ## Resolved
 
