@@ -13,11 +13,21 @@ export default function Home() {
             漢字<span className="text-indigo-400">Journey</span>
           </h1>
           <p className="mt-3 text-lg text-slate-400">
-            A little practice, every day. Start with a quick quiz.
+            Meet a kanji. Make a friend. Watch it grow.
           </p>
         </header>
 
         <div className="mt-10 grid gap-4">
+          <Link href="/album" className="group rounded-2xl border border-violet-400/60 bg-violet-500/15 p-6 transition hover:bg-violet-500/25">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="text-xl font-semibold">My Kanji Album</h2>
+                <p className="mt-1 text-sm text-slate-300">Catch new kanji and help your collection grow.</p>
+                <p className="mt-3 text-xs font-semibold text-violet-200">N5 · Practice set A →</p>
+              </div>
+              <span className="text-4xl" aria-hidden="true">✦</span>
+            </div>
+          </Link>
           <Link
             href="/quiz?level=5"
             className="group rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:border-indigo-500/30 hover:bg-white/10"

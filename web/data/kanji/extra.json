@@ -1,0 +1,119 @@
+[
+  {
+    "id": 23713,
+    "literal": "岡",
+    "grade": 4,
+    "jlpt": 0,
+    "frequency": 463,
+    "strokeCount": 8,
+    "meanings": [
+      "mount",
+      "hill",
+      "knoll"
+    ],
+    "onReadings": [
+      "コウ"
+    ],
+    "kunReadings": [
+      "おか"
+    ],
+    "strokeSvg": null
+  },
+  {
+    "id": 22346,
+    "literal": "坊",
+    "grade": 8,
+    "jlpt": 0,
+    "frequency": 1832,
+    "strokeCount": 7,
+    "meanings": [
+      "boy",
+      "priest's residence",
+      "priest"
+    ],
+    "onReadings": [
+      "ボウ",
+      "ボッ"
+    ],
+    "kunReadings": [],
+    "strokeSvg": null
+  },
+  {
+    "id": 38867,
+    "literal": "韓",
+    "grade": 8,
+    "jlpt": 0,
+    "frequency": 445,
+    "strokeCount": 18,
+    "meanings": [
+      "Korea"
+    ],
+    "onReadings": [
+      "カン"
+    ],
+    "kunReadings": [
+      "から",
+      "いげた"
+    ],
+    "strokeSvg": null
+  },
+  {
+    "id": 33600,
+    "literal": "荀",
+    "grade": null,
+    "jlpt": 0,
+    "frequency": null,
+    "strokeCount": 9,
+    "meanings": [
+      "type of plant",
+      "proper name"
+    ],
+    "onReadings": [
+      "ジュン",
+      "シュン"
+    ],
+    "kunReadings": [],
+    "strokeSvg": null
+  },
+  {
+    "id": 39171,
+    "literal": "餃",
+    "grade": null,
+    "jlpt": 0,
+    "frequency": null,
+    "strokeCount": 15,
+    "meanings": [
+      "gyoza"
+    ],
+    "onReadings": [
+      "ギョウ",
+      "キョウ",
+      "コウ"
+    ],
+    "kunReadings": [],
+    "strokeSvg": null
+  },
+  {
+    "id": 28818,
+    "literal": "炒",
+    "grade": null,
+    "jlpt": 0,
+    "frequency": 2001,
+    "strokeCount": 8,
+    "meanings": [
+      "broil",
+      "parch",
+      "roast",
+      "fry"
+    ],
+    "onReadings": [
+      "ソウ",
+      "ショウ"
+    ],
+    "kunReadings": [
+      "い.る",
+      "いた.める"
+    ],
+    "strokeSvg": null
+  }
+]

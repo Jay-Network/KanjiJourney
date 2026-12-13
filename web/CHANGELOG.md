@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.2.0 — 2026-12-13
+
+- Collect N5 and Practice set A kanji in a browser-saved album.
+- Catch a wild kanji with three correct answers; train caught cards up to level 10.
+- Match the apps' rarity, colours and experience rules with original CSS faces.
+
 ## 0.1.1 — 2026-12-12
 
 - Move the existing web demo and learning data into the canonical app repository.

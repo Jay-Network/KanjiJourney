@@ -5,6 +5,12 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.76 (2026-12-13) — Web: catch and grow a kanji collection
+
+### Added
+- Web 0.2.0: N5 and Practice set A albums, three-question encounters, and card training using the shared rarity and level rules.
+- Browser-saved collections, original kanji faces, and phone-sized layouts.
+
 ## v1.4.75 (2026-12-13) — Privacy: beta students' names out of BETA_STARTED.md; allow-list for public credits (jworks:47)
 
 ### Fixed
