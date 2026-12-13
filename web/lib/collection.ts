@@ -64,14 +64,15 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
-const readings = (k: AlbumKanji) => [...k.onReadings, ...k.kunReadings];
+const readings = (k: AlbumKanji) => [...k.onReadings, ...k.kunReadings].map(reading => reading.replace(/[.-]/g, ""));
 
 export function questionFor(kanji: AlbumKanji, pool: AlbumKanji[], kind: QuestionKind): Question {
   const answers = kind === "meaning" ? kanji.meanings : kind === "reading" ? readings(kanji) : [kanji.literal];
   const answer = answers[0];
   if (!answer) throw new Error("Missing question data");
   // Exclude every valid meaning/reading, so another valid answer cannot be a distractor.
-  const candidates = pool.filter(k => k.literal !== kanji.literal).flatMap(k =>
+  const candidates = pool.filter(k => k.literal !== kanji.literal &&
+    (kind !== "kanji" || !k.meanings.includes(kanji.meanings[0]))).flatMap(k =>
     kind === "meaning" ? k.meanings.slice(0, 1) : kind === "reading" ? readings(k).slice(0, 1) : [k.literal]);
   const wrong = shuffle([...new Set(candidates)].filter(x => !answers.includes(x))).slice(0, 3);
   return {

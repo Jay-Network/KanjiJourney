@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.77 (2026-12-13) — Web: unambiguous collection questions
+
+### Fixed
+- Web 0.2.1: exclude kanji sharing a prompted meaning from wrong choices and hide dictionary notation in reading choices.
+
 ## v1.4.76 (2026-12-13) — Web: catch and grow a kanji collection
 
 ### Added

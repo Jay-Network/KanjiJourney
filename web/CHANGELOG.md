@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.2.1 — 2026-12-13
+
+- Keep every question unambiguous when kanji share a meaning.
+- Hide dictionary separators in reading choices.
+
 ## 0.2.0 — 2026-12-13
 
 - Collect N5 and Practice set A kanji in a browser-saved album.

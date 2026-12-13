@@ -51,9 +51,29 @@ test("saved cards round-trip; malformed entries cannot inflate the album", () =>
 test("each question has four distinct choices with exactly one valid answer", () => {
   for (const k of pool) for (const kind of ["meaning", "reading", "kanji"]) {
     const q = questionFor(k, pool, kind);
-    const valid = kind === "meaning" ? k.meanings : kind === "reading" ? [...k.onReadings, ...k.kunReadings] : [k.literal];
+    const valid = kind === "meaning" ? k.meanings : kind === "reading" ? [...k.onReadings, ...k.kunReadings].map(r => r.replace(/[.-]/g, "")) : pool.filter(candidate => candidate.meanings.includes(k.meanings[0])).map(candidate => candidate.literal);
     assert.equal(new Set(q.choices).size, 4, `${k.literal}: ${kind}`);
     assert.equal(q.choices.filter(x => valid.includes(x)).length, 1);
     assert.ok(q.choices.includes(q.answer));
   }
+});
+
+test("a kanji sharing the prompted meaning is never marked wrong", () => {
+  const target = { ...n5[0], literal: "target", meanings: ["a shared meaning"] };
+  const synonym = { ...n5[1], literal: "synonym", meanings: ["another meaning", "a shared meaning"] };
+  const others = ["first", "second", "third"].map(literal => ({ ...n5[2], literal, meanings: [literal] }));
+  const q = questionFor(target, [target, synonym, ...others], "kanji");
+  assert.equal(q.choices.length, 4);
+  assert.ok(!q.choices.includes("synonym"));
+});
+
+test("reading choices hide dictionary notation and exclude equivalent readings", () => {
+  const target = { ...n5[0], literal: "target", onReadings: [], kunReadings: ["-READ.ING"] };
+  const equivalent = { ...n5[1], literal: "equivalent", onReadings: ["READING"], kunReadings: [] };
+  const others = ["FIRST", "SECOND", "THIRD"].map(reading => ({ ...n5[2], literal: reading, onReadings: [reading], kunReadings: [] }));
+  const q = questionFor(target, [target, equivalent, ...others], "reading");
+  assert.equal(q.answer, "READING");
+  assert.equal(q.choices.length, 4);
+  assert.equal(q.choices.filter(choice => choice === "READING").length, 1);
+  assert.ok(q.choices.every(choice => !/[.-]/.test(choice)));
 });
