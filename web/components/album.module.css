@@ -34,6 +34,8 @@
 .actions button { flex: 1; min-width: 44px; font-size: 11px; }
 .actions button + button { border-left: 1px solid var(--line); color: var(--accent); }
 .actions button:hover { background: var(--wash); }
+.readAction { display: grid; place-items: center; width: calc(100% + 14px); min-height: 44px; border-top: 1px solid var(--line); font-size: 11px; color: var(--accent); }
+.readAction:hover { background: var(--wash); }
 .empty { border: 1px solid var(--line); background: transparent; justify-content: center; }
 .empty svg { width: 68%; color: var(--line); }
 .empty path { stroke: currentColor; stroke-width: .8; fill: none; }

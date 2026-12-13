@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.81 (2026-12-13) — Web: say and read
+
+- Web 0.4.0: practise an existing example word with supported browser speech, and open Books from a caught card. Keep recordings and transcripts out of site storage.
+- Describe practice as growth; keep experience numbers internal and preserve saved levels.
+
 ## v1.4.80 (2026-12-13) — Web: writing practice and notebook design
 
 - Web 0.3.0: finger-writing practice with local stroke checks and +20 XP, plus a paper-and-ink design across the site. Existing browser progress is preserved.

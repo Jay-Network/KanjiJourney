@@ -1,0 +1,22 @@
+.practice { position: relative; padding: 38px 22px 20px; text-align: center; }
+.close { position: absolute; top: 4px; right: 5px; width: 44px; height: 44px; color: var(--muted); font-size: 27px; }
+.practice h2 { font-size: 24px; font-weight: 600; letter-spacing: -.4px; }
+.practice h2:focus { outline: none; }
+.word { margin: 26px 0 22px; padding: 20px 8px; border-block: 1px solid var(--line); }
+.japanese { font-family: var(--font-kanji); font-size: clamp(36px, 10vw, 52px); line-height: 1.45; overflow-wrap: anywhere; }
+.reading { font-family: var(--font-kanji); font-size: 22px; margin-top: 5px; overflow-wrap: anywhere; }
+.meaning { font-size: 15px; color: var(--muted); margin-top: 10px; text-wrap: balance; }
+.controls { display: flex; gap: 10px; }
+.controls button { flex: 1; min-height: 48px; border: 1px solid var(--ink); border-radius: 2px; background: var(--card); font-size: 16px; }
+.controls button:hover { background: var(--wash); }
+.controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.controls button:disabled { color: var(--muted); border-color: var(--line); }
+.controls button[data-heard="true"] { color: #315b3b; border-color: #315b3b; background: #e8eee2; }
+.feedback { min-height: 54px; padding: 13px 0; line-height: 1.5; font-size: 15px; }
+.feedback[data-heard="true"] { color: #315b3b; }
+.story { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; border: 1px solid var(--line); border-radius: 2px; color: var(--accent); font-size: 16px; }
+.story:hover { background: var(--wash); }
+.info { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: left; }
+.info summary { display: grid; place-items: center; width: 44px; height: 44px; margin: auto; list-style: none; cursor: pointer; }
+.info summary::-webkit-details-marker { display: none; }
+.info p { line-height: 1.65; margin-top: 10px; }

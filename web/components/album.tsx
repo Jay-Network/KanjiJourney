@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { gainXp, questionFor, rarity, RARITIES, readCollection, train, xpForLevel,
+import { gainXp, growthText, questionFor, rarity, RARITIES, readCollection, train, xpForLevel,
   type AlbumKanji, type Collection, type Question } from "@/lib/collection";
 import styles from "./album.module.css";
 import WritingPractice from "./writing-practice";
 import { strokePaths } from "@/lib/writing";
+import SpeakingPractice from "./speaking-practice";
+import { BOOKS_URL } from "@/lib/speaking";
 
 type Set = { id: string; name: string; kanji: AlbumKanji[] };
 type Encounter = { kanji: AlbumKanji; mode: "catch" | "train"; questions: Question[]; step: number;
@@ -40,11 +42,13 @@ function AlbumSet({ set }: { set: Set }) {
   const [saveError, setSaveError] = useState("");
   const [encounter, setEncounter] = useState<Encounter | null>(null);
   const [writing, setWriting] = useState<AlbumKanji | null>(null);
+  const [speaking, setSpeaking] = useState<AlbumKanji | null>(null);
   const [newCatch, setNewCatch] = useState<string | null>(null);
   const visited = useRef<string[]>([]);
   const practiceRound = useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const writingDialog = useRef<HTMLDialogElement>(null);
+  const speakingDialog = useRef<HTMLDialogElement>(null);
   const answerLock = useRef(false);
   const pending = useRef<Collection | null>(null);
 
@@ -80,12 +84,20 @@ function AlbumSet({ set }: { set: Set }) {
     if (!writing && writingDialog.current?.open) writingDialog.current.close();
   }, [writing]);
 
-  function save(literal: string, correct?: boolean, writingXp = 0) {
+  useEffect(() => {
+    if (speaking && !speakingDialog.current?.open) {
+      speakingDialog.current?.showModal();
+      speakingDialog.current?.querySelector<HTMLElement>("h2")?.focus();
+    }
+    if (!speaking && speakingDialog.current?.open) speakingDialog.current.close();
+  }, [speaking]);
+
+  function save(literal: string, correct?: boolean, practiceXp = 0) {
     let current = collection;
     try { current = { ...readCollection(localStorage.getItem(key), set.kanji), ...pending.current }; }
     catch { /* Keep this visit's progress if storage is unavailable. */ }
     const previous = current[literal] ?? { level: 1, xp: 0 };
-    const item = writingXp ? gainXp(previous, writingXp) : correct === undefined ? previous : train(previous, correct);
+    const item = practiceXp ? gainXp(previous, practiceXp) : correct === undefined ? previous : train(previous, correct);
     const next = { ...current, [literal]: item };
     setCollection(next);
     try {
@@ -127,8 +139,8 @@ function AlbumSet({ set }: { set: Set }) {
       const previousLevel = collection[encounter.kanji.literal].level;
       const item = save(encounter.kanji.literal, correct);
       setEncounter({ ...encounter, result: "trained", feedback: correct
-        ? `Nice! +10 XP${item.level > previousLevel ? ` · Level ${item.level}!` : ""}`
-        : `One to remember: ${q.answer}. +2 XP for trying.` });
+        ? `Nice. ${growthText(encounter.kanji.literal, previousLevel, item.level)}`
+        : `One to remember: ${q.answer}. Keep practising.` });
     } else if (!correct) {
       setEncounter({ ...encounter, result: "escaped", feedback: `The answer was ${q.answer}. It may come back later!` });
     } else if (encounter.step === 2) {
@@ -157,7 +169,7 @@ function AlbumSet({ set }: { set: Set }) {
     <progress className={styles.progress} value={count} max={set.kanji.length} aria-label={`${set.name} collection progress`} />
     <details className={styles.info}>
       <summary className="info-toggle" aria-label="About this album">i</summary>
-      <p>Saved in this browser. No account needed. Train for +10 XP; write a whole kanji for +20 XP.</p>
+      <p>Saved in this browser. No account needed. Your kanji grow as you train, write and speak.</p>
       <div className={styles.counts}>{Object.keys(RARITIES).map(label => {
         const members = set.kanji.filter(k => rarity(k) === label);
         return members.length ? <span key={label}>{label} <b>{members.filter(k => collection[k.literal]).length}</b>/{members.length}</span> : null;
@@ -184,6 +196,10 @@ function AlbumSet({ set }: { set: Set }) {
             <button type="button" onClick={() => practice(k)} aria-label={`Train ${k.literal}, ${k.meanings[0]}, level ${item.level}`}>Train</button>
             {strokePaths(k.strokeSvg).length === k.strokeCount && <button type="button" onClick={() => setWriting(k)} aria-label={`Write ${k.literal}`}>Write</button>}
           </div>
+          {k.exampleWord ? <button className={styles.readAction} type="button" onClick={() => setSpeaking(k)}
+            aria-label={`Say and read ${k.literal}`}>Say &amp; read</button>
+            : <a className={styles.readAction} href={BOOKS_URL} target="_blank" rel="noopener noreferrer"
+              aria-label={`Read a story for ${k.literal}`}>Read a story</a>}
         </article>;
       })}
     </div>
@@ -192,8 +208,16 @@ function AlbumSet({ set }: { set: Set }) {
       {writing && <WritingPractice key={writing.literal} kanji={writing} onClose={() => setWriting(null)} onComplete={() => {
         const previousLevel = collection[writing.literal].level;
         const item = save(writing.literal, undefined, 20);
-        return `All strokes accepted. +20 XP${item.level > previousLevel ? ` · Level ${item.level}!` : ""}`;
+        return growthText(writing.literal, previousLevel, item.level);
       }} />}
+    </dialog>
+    <dialog ref={speakingDialog} className={styles.dialog} aria-labelledby="speaking-title" onCancel={() => setSpeaking(null)} onClose={() => setSpeaking(null)}>
+      {speaking?.exampleWord && <SpeakingPractice key={speaking.literal} literal={speaking.literal} word={speaking.exampleWord}
+        onClose={() => setSpeaking(null)} onComplete={() => {
+          const previousLevel = collection[speaking.literal].level;
+          const item = save(speaking.literal, undefined, 10);
+          return growthText(speaking.literal, previousLevel, item.level);
+        }} />}
     </dialog>
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="encounter-title" onCancel={closeEncounter} onClose={() => setEncounter(null)}>
       {encounter && question && <div className={styles.encounter}>
@@ -204,7 +228,7 @@ function AlbumSet({ set }: { set: Set }) {
         </div>
         {encounter.result ? <div aria-live="polite">
           <p className={styles.feedback}>{encounter.feedback ?? `${encounter.kanji.meanings[0]} is now in your album.`}</p>
-          {encounter.result !== "escaped" && <p className={styles.reward}>{rarity(encounter.kanji)} · Level {collection[encounter.kanji.literal]?.level ?? 1}{encounter.result === "trained" ? ` · ${collection[encounter.kanji.literal]?.xp ?? 0} XP` : ""}</p>}
+          {encounter.result !== "escaped" && <p className={styles.reward}>{rarity(encounter.kanji)} · Level {collection[encounter.kanji.literal]?.level ?? 1}</p>}
           <button type="button" className={styles.meet} onClick={closeEncounter}>{encounter.result === "caught" ? "See my new friend →" : "Back to my album"}</button>
         </div> : <>
           {encounter.mode === "catch" && <p className={styles.questionCount}>Question {encounter.step + 1} of 3</p>}

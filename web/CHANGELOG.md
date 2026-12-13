@@ -1,5 +1,12 @@
 # KanjiJourney Web changelog
 
+## 0.4.0 — 2026-12-13
+
+- Hear and say an existing example word on caught cards where the browser supports Japanese speech.
+- Open Books from a caught card; keep its destination in one place for the forthcoming story links.
+- Give calm growth feedback instead of visible experience points. Saved albums and levels stay intact.
+- Explain the browser speech service behind the info control; save no recording or transcript on this site.
+
 ## 0.3.0 — 2026-12-13
 
 - Write caught kanji by finger, with stroke order, direction and shape checked locally. Complete a character for +20 XP.

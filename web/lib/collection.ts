@@ -1,6 +1,7 @@
 import type { Kanji } from "./types";
+import type { ExampleWord } from "./speaking";
 
-export type AlbumKanji = Kanji;
+export type AlbumKanji = Kanji & { exampleWord?: ExampleWord };
 export type CollectedKanji = { level: number; xp: number };
 export type Collection = Record<string, CollectedKanji>;
 export const RARITIES = {
@@ -25,6 +26,11 @@ export function rarity(kanji: AlbumKanji): Rarity {
 }
 
 export const xpForLevel = (level: number) => level * level * 25;
+
+export function growthText(literal: string, before: number, after: number): string {
+  if (before === 10) return `${literal} is well practised.`;
+  return after > before ? `${literal} grew: Level ${after}.` : `${literal} grew a little.`;
+}
 
 // ItemLevelEngine, without the optional combo bonus (this game has no combos).
 export function train(item: CollectedKanji, correct: boolean): CollectedKanji {

@@ -89,7 +89,7 @@ export default function WritingPractice({ kanji, onComplete, onClose }: {
       : <button type="button" className={styles.hint} aria-pressed={hint} onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Show hint"}</button>}
     <details className={styles.credit}>
       <summary className="info-toggle" aria-label="About writing practice">i</summary>
-      <p>Complete all strokes for +20 XP. Order, direction and shape are checked in this browser.</p>
+      <p>Your kanji grows when you write it. Order, direction and shape are checked in this browser.</p>
       <p>Stroke paths: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © 2009–2026 Ulrich Apel.
         {" "}<a href="https://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-Share Alike 3.0</a>.
         Paths extracted from the original SVGs; displayed with practice guides and ink styling.</p>
