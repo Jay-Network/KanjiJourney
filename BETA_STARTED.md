@@ -18,11 +18,7 @@
 **Beta Testing:**
 - ✅ Started Feb 7, 2026 evening
 - ✅ Jay sending download links directly to students
-- ✅ 4 students identified for initial beta:
-  - (name removed)
-  - (name removed)
-  - (name removed)
-  - (name removed)
+- ✅ 4 students identified for initial beta (names kept out of this public repo; tutoringjay:0's student record has them)
 
 ## 📱 Download Information
 

@@ -5,6 +5,12 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.75 (2026-12-13) — Privacy: beta students' names out of BETA_STARTED.md; allow-list for public credits (jworks:47)
+
+### Fixed
+- BETA_STARTED.md no longer names the 4 beta students (BUG-027 check, with tutoringjay:0's full student list).
+- `scripts/check-private-names.py` takes exact public phrases from `scripts/private-names-allow.txt` (the KRADFILE licence credit names its authors) and removes them from a line before checking.
+
 ## v1.4.74 (2026-12-13) — 16 KB page support for Android 15+ phones, BUG-033 (jworks:44)
 
 ### Fixed

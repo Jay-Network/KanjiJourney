@@ -39,11 +39,21 @@ def main():
         print("check-private-names: no names configured (PRIVATE_NAMES / PRIVATE_NAMES_FILE); nothing checked")
         return 0
     pattern = re.compile(r"(?i)\b(" + "|".join(re.escape(n) for n in names) + r")(?![a-z])")
+    # Exact public phrases that may contain a listed first name (e.g. a licence credit naming a
+    # dictionary's authors). They are removed from a line before it is checked.
+    allow_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "private-names-allow.txt")
+    allowed = []
+    if os.path.isfile(allow_file):
+        allowed = [l.strip() for l in open(allow_file, encoding="utf-8") if l.strip() and not l.startswith("#")]
+    allow_re = re.compile("|".join(re.escape(a) for a in allowed), re.I) if allowed else None
     hits = []
+
+    def flagged(line):
+        return bool(pattern.search(allow_re.sub(" ", line) if allow_re else line))
 
     def scan(label, text):
         for number, line in enumerate(text.splitlines(), 1):
-            if pattern.search(line):
+            if flagged(line):
                 hits.append(f"{label}:{number}")
 
     mode = sys.argv[1] if len(sys.argv) > 1 else "--tree"
@@ -70,10 +80,10 @@ def main():
                 commit = line[9:]
             elif line.startswith("+++ b/"):
                 path = line[6:]
-            elif line.startswith("+") and not line.startswith("+++") and pattern.search(line):
+            elif line.startswith("+") and not line.startswith("+++") and flagged(line):
                 hits.append(f"{commit} {path}")
         for line in git("log", "--all", "--format=%h %B").splitlines():
-            if pattern.search(line):
+            if flagged(line):
                 hits.append(f"commit message {line.split(' ', 1)[0]}")
     else:
         print(__doc__)

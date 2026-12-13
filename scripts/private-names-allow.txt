@@ -1,0 +1,4 @@
+# Exact public phrases allowed although they contain a first name that is also on the private
+# student-names list (BUGS.md BUG-027). One phrase per line. Only public credits belong here.
+Michael Raine
+James Breen
