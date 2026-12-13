@@ -5,6 +5,14 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.67 (2026-12-13) — Privacy: this repo is public (jworks:47)
+
+### Fixed
+- BUG-027: a student's first name removed from BUGS.md and CHANGELOG.md (older commits still hold it).
+
+### Added
+- `kanjijourney-asc-read.yml` reports, for every app in the account, whether a Beta App Review / App Store review contact is on file, and whether the account holder's name is readable: set/empty, email domain and phone last 4 only, never a name or address (public run logs).
+
 ## v1.4.66 (2026-12-13) — Docs: BUG-026 verified, build 132 (jworks:47)
 
 ### Changed

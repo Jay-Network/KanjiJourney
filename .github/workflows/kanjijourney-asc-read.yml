@@ -124,4 +124,38 @@ jobs:
               a = c["attributes"]
               print(f"  cert id={c['id']}  name={a.get('name')!r}  serial={a.get('serialNumber')}  "
                     f"expires={a.get('expirationDate')}")
+
+          # THIS REPO IS PUBLIC: its run logs are readable by anyone. The two sections below say only
+          # whether a contact is on file (set/empty, email domain, phone last 4), never a name or address.
+          def shape(first, last, email, phone):
+              email = email or ""
+              return (f"first={'set' if first else 'empty'} last={'set' if last else 'empty'} "
+                      f"email_domain={email.split('@')[-1] if '@' in email else 'empty'} "
+                      f"phone_last4={(phone or '')[-4:] or 'empty'}")
+
+          print("\n== Beta App Review contact on file, every app in the account (values not printed) ==")
+          for app in get("/v1/apps", {"limit": 200})["data"]:
+              bundle = app["attributes"].get("bundleId")
+              try:
+                  d = get(f"/v1/apps/{app['id']}/betaAppReviewDetail", {})["data"]["attributes"]
+                  print(f"  {bundle}  app id={app['id']}  beta: " + shape(d.get("contactFirstName"), d.get("contactLastName"),
+                                                                    d.get("contactEmail"), d.get("contactPhone")))
+              except SystemExit as e:
+                  print(f"  {bundle}  beta: {e}")
+              try:
+                  v = get(f"/v1/apps/{app['id']}/appStoreVersions", {"limit": 1, "include": "appStoreReviewDetail"})
+                  r = next((x["attributes"] for x in v.get("included", []) if x["type"] == "appStoreReviewDetails"), None)
+                  if r:
+                      print(f"  {bundle}  app store: " + shape(r.get("contactFirstName"), r.get("contactLastName"),
+                                                               r.get("contactEmail"), r.get("contactPhone")))
+              except SystemExit as e:
+                  print(f"  {bundle}  app store: {e}")
+
+          print("\n== Account holder (values not printed) ==")
+          try:
+              for u in get("/v1/users", {"filter[roles]": "ACCOUNT_HOLDER", "limit": 10})["data"]:
+                  ua = u["attributes"]
+                  print("  " + shape(ua.get("firstName"), ua.get("lastName"), ua.get("username"), None))
+          except SystemExit as e:
+              print(f"  {e}")
           EOF
