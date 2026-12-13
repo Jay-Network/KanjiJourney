@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BOOKS_URL, matchesSpokenWord, type ExampleWord } from "@/lib/speaking";
+import { matchesSpokenWord, type ExampleWord } from "@/lib/speaking";
+import { loadStoryIndex, storyDestination, type StoryIndex } from "@/lib/stories";
 import styles from "./speaking-practice.module.css";
 
 type SpeechResult = { isFinal: boolean; length: number; [index: number]: { transcript: string } };
@@ -30,10 +31,18 @@ export default function SpeakingPractice({ literal, word, onComplete, onClose }:
   const [status, setStatus] = useState<"idle" | "listening" | "heard" | "retry">("idle");
   const [feedback, setFeedback] = useState("");
   const [speaking, setSpeaking] = useState(false);
+  const [storyIndex, setStoryIndex] = useState<StoryIndex | null>(null);
+  const story = storyDestination(literal, storyIndex);
   const recognition = useRef<Recognition | null>(null);
   const utterance = useRef<SpeechSynthesisUtterance | null>(null);
   const deadline = useRef<ReturnType<typeof setTimeout> | null>(null);
   const completed = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    loadStoryIndex().then(index => { if (active) setStoryIndex(index); });
+    return () => { active = false; };
+  }, []);
 
   function stopListening() {
     if (deadline.current) clearTimeout(deadline.current);
@@ -169,7 +178,11 @@ export default function SpeakingPractice({ literal, word, onComplete, onClose }:
         data-heard={status === "heard"} aria-pressed={status === "listening"}>{status === "listening" ? "Stop listening" : status === "heard" ? "Heard it" : "Say it"}</button>}
     </div>
     <p className={styles.feedback} data-heard={status === "heard"} role="status">{feedback || "A word to take into a story."}</p>
-    <a className={styles.story} href={BOOKS_URL} target="_blank" rel="noopener noreferrer">Read a story <span aria-hidden="true">↗</span></a>
+    <a className={styles.story} href={story.href} target="_blank" rel="noopener noreferrer">
+      <span className={styles.storyLabel}>{story.title ? <>Read it in <span lang="ja">{story.titleRuby
+        ? <ruby>{story.title}<rt>{story.titleRuby}</rt></ruby> : story.title}</span></> : "Read a story"} <span aria-hidden="true">↗</span></span>
+      {story.page && <span className={styles.storyPage}>page {story.page}</span>}
+    </a>
     <details className={styles.info}>
       <summary className="info-toggle" aria-label="About speech and stories">i</summary>
       <p>Your browser may send your voice to its speech service (such as Apple or Google). This site saves no recording or transcript.</p>

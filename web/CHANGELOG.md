@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.4.2 — 2026-12-13
+
+- Read a caught kanji in the first matching Books story, showing its existing title, reading and page.
+- Load the story index only when the speaking panel opens; share it in memory for an hour and preserve HTTP caching. Fall back to the intermediate shelf when no match is available or the four-second request fails.
+
 ## 0.4.1 — 2026-12-13
 
 - Prefer example words made entirely of kanji at the card's level or easier, without changing vocabulary data.

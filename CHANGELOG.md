@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.83 — 2026-12-13
+
+- Web 0.4.2: open the first matching Books story page from a caught kanji, with an on-demand index and a shelf fallback.
+
 ## 1.4.82 — 2026-12-13
 
 - Web 0.4.1: prefer familiar kanji in spoken example words, preserving the existing vocabulary data.

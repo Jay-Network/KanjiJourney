@@ -14,8 +14,11 @@
 .controls button[data-heard="true"] { color: #315b3b; border-color: #315b3b; background: #e8eee2; }
 .feedback { min-height: 54px; padding: 13px 0; line-height: 1.5; font-size: 15px; }
 .feedback[data-heard="true"] { color: #315b3b; }
-.story { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; border: 1px solid var(--line); border-radius: 2px; color: var(--accent); font-size: 16px; }
+.story { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; color: var(--accent); font-size: 16px; }
 .story:hover { background: var(--wash); }
+.storyLabel { line-height: 1.8; overflow-wrap: anywhere; text-wrap: balance; }
+.storyLabel rt { color: var(--muted); font-size: 11px; }
+.storyPage { color: var(--muted); font-size: 12px; }
 .info { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: left; }
 .info summary { display: grid; place-items: center; width: 44px; height: 44px; margin: auto; list-style: none; cursor: pointer; }
 .info summary::-webkit-details-marker { display: none; }
