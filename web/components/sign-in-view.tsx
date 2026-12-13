@@ -22,8 +22,8 @@ export default function SignInView() {
         <SignInPanel onSignedIn={() => router.push("/admin")} />
       </>}
       <details className="mt-8 text-left text-xs text-muted">
-        <summary className="info-toggle mx-auto list-none [&::-webkit-details-marker]:hidden" aria-label="About signing in">i</summary>
-        <p className="mt-2 leading-6">Sign-in uses Google, the same as TutoringJay Books. Your album is saved on this phone for now; saving it across phones comes next.</p>
+        <summary className="info-toggle mx-auto flex min-h-11 w-11 items-center justify-center list-none [&::-webkit-details-marker]:hidden" aria-label="About signing in">i</summary>
+        <p className="mt-2 leading-6">Sign-in uses Google, the same as TutoringJay Books. Signed in, your album follows you to every phone you sign in on; without signing in it stays on this phone.</p>
       </details>
     </div>
   </main>;

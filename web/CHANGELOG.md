@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.9.0 — 2026-12-13
+
+- Signed in, the album follows the player to every phone: caught kanji, levels and the challenge bar are saved to their account (the kanji_progress table on the JNM Auth Hub, applied by jayhub:110 from jayhub-mac:110's SQL). Phones merge, never overwrite: each kanji keeps its higher level and XP; the bar comes from the phone that drew and played more.
+- Admin: Works / Doesn't work on each Please-test item, saved with the time; Jay's own todos (add, mark done, reopen). Only jay@jayismocking.com can read or write them (row-level security).
+- The site forwards only this app's three tables to the Auth Hub, not its whole data API.
+
 ## 0.8.1 — 2026-12-13
 
 - Word levels now come from Jonathan Waller's JLPT lists (tanos.co.uk, CC BY), matched by word and reading: 6,152 words carry a level (日本 had shown N2, 同日 N5). The other 18,990 words have no level and leave the N1-N5 lists; they stay available as example words. The vocabulary page's i note credits the source and says levels are estimates.

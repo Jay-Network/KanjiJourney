@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.89 — 2026-12-13
+
+- Web 0.9.0: albums saved across phones for signed-in players; admin test answers and todos saved (Auth Hub tables live 12-13 10:03Z).
+
 ## 1.4.88 — 2026-12-13
 
 - Web 0.8.1: JLPT word levels from Waller's lists (CC BY); example words reviewed by JDialogs (dlg-680810d7).

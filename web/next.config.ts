@@ -9,7 +9,13 @@ const nextConfig: NextConfig = {
   experimental: { cpus: 2 },
   outputFileTracingIncludes: { "/*": ["./data/**/*.json", "./VERSION"] },
   async rewrites() {
-    return supabaseUrl ? [{ source: "/auth/v1/:path*", destination: `${supabaseUrl}/auth/v1/:path*` }] : [];
+    if (!supabaseUrl) return [];
+    return [
+      { source: "/auth/v1/:path*", destination: `${supabaseUrl}/auth/v1/:path*` },
+      // Only this app's three tables (RLS on, signed-in users only); the rest of the Hub's data API stays unreachable.
+      { source: "/rest/v1/:table(kanji_progress|kanji_todos|kanji_test_results)",
+        destination: `${supabaseUrl}/rest/v1/:table` },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }] }];

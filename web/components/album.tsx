@@ -12,6 +12,8 @@ import SpeakingPractice from "./speaking-practice";
 import { BOOKS_URL } from "@/lib/speaking";
 import { addPoints, afterDraw, barState, buildRound, emptyStats, finishRound, pickNext, POINTS, readStats,
   recordAnswer, ROUND_SIZE, type ChallengeQuestion, type ChallengeStats } from "@/lib/challenge";
+import { useAuth } from "./auth-provider";
+import { queueAlbumSync, syncAlbum, SYNCED_EVENT } from "@/lib/cloud";
 
 type Set = { id: string; name: string; kanji: AlbumKanji[] };
 type Encounter = { kanji: AlbumKanji; questions: Question[]; step: number;
@@ -28,6 +30,9 @@ function Face({ kanji, large = false }: { kanji: string; large?: boolean }) {
 export default function Album({ sets }: { sets: Set[] }) {
   const [setId, setSetId] = useState(sets[0].id);
   const selected = sets.find(s => s.id === setId)!;
+  // Signed in: the album follows the player across phones (merged, never overwritten).
+  const userId = useAuth().user?.id;
+  useEffect(() => { if (userId) void syncAlbum(); }, [userId]);
   return <main className={styles.page}>
     <div className={styles.shell}>
       <div className={styles.heading}><h1>My Kanji Album</h1><Link href="/" aria-label="All activities">⌂</Link></div>
@@ -80,14 +85,16 @@ function AlbumSet({ set }: { set: Set }) {
     }
     load();
     const sync = (event: StorageEvent) => { if ((event.key === key || event.key === statsKey) && !pending.current) load(); };
+    const synced = () => { if (!pending.current) load(); };
     window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
+    window.addEventListener(SYNCED_EVENT, synced);
+    return () => { window.removeEventListener("storage", sync); window.removeEventListener(SYNCED_EVENT, synced); };
   }, [key, statsKey, set.kanji]);
 
   function saveStats(next: ChallengeStats) {
     statsRef.current = next;
     setStats(next);
-    try { localStorage.setItem(statsKey, JSON.stringify(next)); } catch { /* the bar still works for this visit */ }
+    try { localStorage.setItem(statsKey, JSON.stringify(next)); queueAlbumSync(); } catch { /* the bar still works for this visit */ }
   }
 
   useEffect(() => {
@@ -143,6 +150,7 @@ function AlbumSet({ set }: { set: Set }) {
       localStorage.setItem(key, JSON.stringify(next));
       pending.current = null;
       setSaveError("");
+      queueAlbumSync();
     } catch {
       pending.current = next;
       setSaveError("This browser could not save your album. Keep this tab open to keep playing.");
