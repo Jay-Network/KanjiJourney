@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.74 (2026-12-13) — 16 KB page support for Android 15+ phones, BUG-033 (jworks:44)
+
+### Fixed
+- CameraX 1.3.1 -> 1.4.2 and ML Kit digital ink 18.1.0 -> 19.0.0: their native libraries were 4 KB aligned, so 16 KB phones (Pixel 10 Pro) showed a compatibility warning on every launch, and Google Play requires 16 KB support.
+
 ## v1.4.73 (2026-12-13) — Learning Path cards open their practice, BUG-032 (jworks:44)
 
 ### Fixed
