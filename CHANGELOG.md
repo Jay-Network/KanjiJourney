@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.65 (2026-12-12) — CI: external TestFlight job carries on past Apple's "none yet" / "already done" answers (jworks:47)
+
+### Fixed
+- `kanjijourney-asc-external-beta.yml` (reviewed PASS by jworks:66, dlg-d5f9f997, with these two changes suggested): a 404 from `GET /v1/builds/{id}/betaAppReviewSubmission` now means "no submission yet" instead of stopping before the submit; a 409 when adding the build to the group on a re-run means "already in the group".
+
 ## v1.4.64 (2026-12-12) — iOS: kanji draw at the size their screen asks for (jworks:47)
 
 ### Fixed

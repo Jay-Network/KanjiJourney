@@ -89,7 +89,8 @@ jobs:
               headers={"kid": env["API_KEY_ID"], "typ": "JWT"},
           )
 
-          def call(method, path, params=None, body=None):
+          def call(method, path, params=None, body=None, allow=()):
+              # allow: HTTP codes that mean "nothing there" or "already done" for this call; returns None.
               url = "https://api.appstoreconnect.apple.com" + path
               if params:
                   url += "?" + urllib.parse.urlencode(params)
@@ -107,6 +108,9 @@ jobs:
                       errs = [(x.get("title"), x.get("detail")) for x in json.load(e).get("errors", [])]
                   except Exception:
                       errs = []
+                  if e.code in allow:
+                      print(f"HTTP {e.code} on {method} {path} (expected, carrying on): {errs}")
+                      return None
                   raise SystemExit(f"HTTP {e.code} on {method} {path}: {errs}")
 
           builds = call("GET", "/v1/builds", {"filter[app]": APP_ID, "filter[version]": build_number,
@@ -198,11 +202,13 @@ jobs:
                       "relationships": {"build": {"data": {"type": "builds", "id": build_id}}}}})
               print("what to test set")
 
+              # 409 on a re-run: the build is already in the group (jworks:66 review, dlg-d5f9f997)
               call("POST", f"/v1/betaGroups/{group['id']}/relationships/builds",
-                   body={"data": [{"type": "builds", "id": build_id}]})
-              print(f"build {build_number} added to {group_name!r}")
+                   body={"data": [{"type": "builds", "id": build_id}]}, allow=(409,))
+              print(f"build {build_number} in {group_name!r}")
 
-              existing = call("GET", f"/v1/builds/{build_id}/betaAppReviewSubmission")["data"]
+              # Apple may answer 404 instead of data:null when no submission exists yet
+              existing = (call("GET", f"/v1/builds/{build_id}/betaAppReviewSubmission", allow=(404,)) or {}).get("data")
               if existing:
                   print(f"review submission already exists: {existing['attributes'].get('betaReviewState')}")
               else:
@@ -220,7 +226,7 @@ jobs:
                     f"limit={g.get('publicLinkLimit')} publicLink={g.get('publicLink')}")
           b = call("GET", f"/v1/builds/{build_id}", {"include": "buildBetaDetail"})
           beta = next((x["attributes"] for x in b.get("included", []) if x["type"] == "buildBetaDetails"), {})
-          sub = call("GET", f"/v1/builds/{build_id}/betaAppReviewSubmission")["data"]
+          sub = (call("GET", f"/v1/builds/{build_id}/betaAppReviewSubmission", allow=(404,)) or {}).get("data")
           print(f"build {build_number}: internal={beta.get('internalBuildState')} external={beta.get('externalBuildState')} "
                 f"review={(sub or {}).get('attributes', {}).get('betaReviewState')}")
           EOF
