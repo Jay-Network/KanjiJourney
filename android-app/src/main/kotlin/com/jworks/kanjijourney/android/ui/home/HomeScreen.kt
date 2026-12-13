@@ -73,6 +73,8 @@ fun HomeScreen(
     onAchievementsClick: () -> Unit = {},
     onLeaderboardClick: () -> Unit = {},
     onFeedbackClick: () -> Unit = {},
+    /** "HIRAGANA", "KATAKANA", "RADICALS" or "KANJI": opens that practice (BUG-032) */
+    onLearningPathClick: (String) -> Unit = {},
     viewModel: HomeViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -440,26 +442,30 @@ fun HomeScreen(
                     title = "Hiragana",
                     subtitle = "ひらがな",
                     progress = uiState.hiraganaProgress,
-                    color = GameColors.Hiragana
+                    color = GameColors.Hiragana,
+                    onClick = { onLearningPathClick("HIRAGANA") }
                 )
                 LearningPathCard(
                     title = "Katakana",
                     subtitle = "カタカナ",
                     progress = uiState.katakanaProgress,
-                    color = GameColors.Katakana
+                    color = GameColors.Katakana,
+                    onClick = { onLearningPathClick("KATAKANA") }
                 )
                 LearningPathCard(
                     title = "Radicals",
                     subtitle = "部首",
                     progress = uiState.radicalProgress,
-                    color = GameColors.Radical
+                    color = GameColors.Radical,
+                    onClick = { onLearningPathClick("RADICALS") }
                 )
                 uiState.gradeMasteryList.forEach { mastery ->
                     LearningPathCard(
                         title = "Grade ${mastery.grade}",
                         subtitle = "漢字",
                         progress = mastery.masteryScore,
-                        color = GameColors.Writing
+                        color = GameColors.Writing,
+                        onClick = { onLearningPathClick("KANJI") }
                     )
                 }
             }
@@ -497,10 +503,11 @@ private fun LearningPathCard(
     title: String,
     subtitle: String,
     progress: Float,
-    color: Color
+    color: Color,
+    onClick: () -> Unit
 ) {
     GlassCard(
-        modifier = Modifier.size(width = 100.dp, height = 80.dp),
+        modifier = Modifier.size(width = 100.dp, height = 80.dp).clickable(onClick = onClick),
         borderColor = color.copy(alpha = 0.25f)
     ) {
         Column(

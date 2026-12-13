@@ -117,7 +117,16 @@ fun MainScaffold(
                     onProgressClick = onProgressClick,
                     onAchievementsClick = onAchievementsClick,
                     onLeaderboardClick = onLeaderboardClick,
-                    onFeedbackClick = onFeedbackClick
+                    onFeedbackClick = onFeedbackClick,
+                    // Learning Path cards open their practice; all four modes are free (StudyViewModel)
+                    onLearningPathClick = { stage ->
+                        when (stage) {
+                            "HIRAGANA", "KATAKANA" ->
+                                rootNavController.navigate(NavRoute.KanaRecognition.createRoute(stage))
+                            "RADICALS" -> rootNavController.navigate(NavRoute.RadicalRecognition.route)
+                            else -> rootNavController.navigate(NavRoute.Recognition.route)
+                        }
+                    }
                 )
             }
 

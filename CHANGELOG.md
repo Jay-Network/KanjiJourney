@@ -5,6 +5,11 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.73 (2026-12-13) — Learning Path cards open their practice, BUG-032 (jworks:44)
+
+### Fixed
+- Tapping Hiragana, Katakana, Radicals or a Grade card on the home screen's Learning Path now starts that practice (it did nothing). BUG-028 gets its iOS note.
+
 ## v1.4.72 (2026-12-13) — Privacy: student names refused in this public repo (jworks:47)
 
 ### Added
