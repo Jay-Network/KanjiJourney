@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.8.1 — 2026-12-13
+
+- Word levels now come from Jonathan Waller's JLPT lists (tanos.co.uk, CC BY), matched by word and reading: 6,152 words carry a level (日本 had shown N2, 同日 N5). The other 18,990 words have no level and leave the N1-N5 lists; they stay available as example words. The vocabulary page's i note credits the source and says levels are estimates.
+- Example words on kanji cards follow the new levels (母 shows お母さん, 食 shows 食べる). JDialogs checked all 123 changes and chose 9 by hand (東京 for 京, 子供 for 子, 自分 for 分 and others); 両替 now reads "currency exchange".
+
 ## 0.8.0 — 2026-12-13
 
 - Sign in with Google (Jay 12-13), the same popup sign-in as TutoringJay Books, through the JNM Auth Hub. No account is needed to play; the header shows Sign in, Account or Admin.

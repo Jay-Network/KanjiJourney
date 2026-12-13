@@ -4,11 +4,13 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { matchesSpokenWord, normalizeSpeech, exampleFor } = require('../.test-build/speaking.js');
 const words = require('../data/vocabulary/n5.json');
-const allWords = [5, 4, 3, 2, 1].flatMap(level => require(`../data/vocabulary/n${level}.json`));
+// Same pool as the album: the five level files plus the words with no level on Waller's list.
+const allWords = [...[5, 4, 3, 2, 1].flatMap(level => require(`../data/vocabulary/n${level}.json`)),
+  ...require('../data/vocabulary/other.json')];
 const kanji = [5, 4, 3, 2, 1].flatMap(level => require(`../data/kanji/n${level}.json`));
 const knownLevels = new Map(kanji.map(k => [k.literal, k.jlpt]));
 const day = kanji.find(k => k.literal === '日');
-const word = words.find(w => w.id === 31391);
+const word = allWords.find(w => w.id === 31391);
 assert.ok(word, 'use an existing vocabulary entry');
 
 test('spoken kanji, hiragana and katakana forms match the existing word', () => {
@@ -25,7 +27,7 @@ test('surrounding words, spaces and punctuation do not obscure the target', () =
 });
 
 test('a different word, silence and partial reading are refused', () => {
-  const wrong = words.find(w => w.kanjiForm === '安全');
+  const wrong = allWords.find(w => w.kanjiForm === '安全');
   assert.equal(matchesSpokenWord(wrong.kanjiForm, word), false);
   assert.equal(matchesSpokenWord('', word), false);
   assert.equal(matchesSpokenWord('。 ', word), false);
@@ -43,6 +45,13 @@ test('examples come verbatim from existing vocabulary and no match stays absent'
   assert.ok(example.kanjiForm.includes('日'));
   assert.ok(words.some(w => w.kanjiForm === example.kanjiForm && w.reading === example.reading && w.meanings[0] === example.meanings[0]));
   assert.equal(exampleFor({ literal: 'not-in-data', jlpt: 5 }, words, knownLevels), undefined);
+});
+
+test('JDialogs choices win, and the pairs it flagged no longer share a word', () => {
+  const ex = literal => exampleFor({ literal, jlpt: 5 }, allWords, knownLevels);
+  assert.equal(ex('京').kanjiForm, '東京');
+  assert.equal(ex('下').reading, 'した');
+  for (const [a, b] of [['子', '女'], ['人', '二'], ['分', '半']]) assert.notEqual(ex(a).kanjiForm, ex(b).kanjiForm);
 });
 
 test('beginner day card prefers every day over same day despite vocabulary level labels', () => {

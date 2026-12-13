@@ -38,6 +38,14 @@ export default async function VocabularyPage({
           </p>
         </header>
         <VocabClient vocabList={vocab} level={level} />
+        <details className="mt-10 text-center text-xs text-muted">
+          <summary className="info-toggle mx-auto list-none [&::-webkit-details-marker]:hidden" aria-label="About these levels">i</summary>
+          <p className="mx-auto mt-2 max-w-md leading-6">
+            JLPT has published no official word list since 2010, so these levels are estimates. They come from{" "}
+            <a className="underline" href="https://www.tanos.co.uk/jlpt/">Jonathan Waller&apos;s JLPT Resources</a>,{" "}
+            <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>.
+          </p>
+        </details>
       </div>
     </main>
   );

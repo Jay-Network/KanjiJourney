@@ -1,5 +1,5 @@
 import Album from "@/components/album";
-import { getKanjiByLevel, getVocabByLevel } from "@/lib/data";
+import { getKanjiByLevel, getUnlevelledVocab, getVocabByLevel } from "@/lib/data";
 import { exampleFor } from "@/lib/speaking";
 import type { AlbumKanji } from "@/lib/collection";
 import type { JlptLevel } from "@/lib/types";
@@ -10,7 +10,7 @@ export const metadata = { title: "My Kanji Album — KanjiJourney" };
 
 export default function AlbumPage() {
   const all = [...([5, 4, 3, 2, 1] as JlptLevel[]).flatMap(getKanjiByLevel), ...extra];
-  const words = ([5, 4, 3, 2, 1] as JlptLevel[]).flatMap(getVocabByLevel);
+  const words = [...([5, 4, 3, 2, 1] as JlptLevel[]).flatMap(getVocabByLevel), ...getUnlevelledVocab()];
   const knownLevels = new Map(all.map(k => [k.literal, k.jlpt]));
   // Only the two playable sets cross the client boundary, including writing paths.
   const compact = (k: (typeof all)[number]): AlbumKanji => ({

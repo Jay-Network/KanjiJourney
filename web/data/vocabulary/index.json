@@ -1,10 +1,12 @@
 {
-  "total": 25142,
+  "total": 6152,
   "levels": {
-    "N5": 1461,
-    "N4": 1474,
-    "N3": 8064,
-    "N2": 5212,
-    "N1": 8931
-  }
+    "N5": 525,
+    "N4": 488,
+    "N3": 1766,
+    "N2": 1298,
+    "N1": 2075
+  },
+  "other": 18990,
+  "source": "JLPT levels: Jonathan Waller's JLPT Resources, tanos.co.uk, CC BY"
 }

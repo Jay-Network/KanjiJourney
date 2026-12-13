@@ -28,6 +28,11 @@ export function getVocabByLevel(level: JlptLevel): Vocabulary[] {
   );
 }
 
+/** Words not on Waller's JLPT lists: example-word candidates only, never shown under a level. */
+export function getUnlevelledVocab(): Vocabulary[] {
+  return cached("vocab-other", () => readJson<Vocabulary[]>("vocabulary/other.json"));
+}
+
 export function getRadicals(): Radical[] {
   return cached("radicals", () => readJson<Radical[]>("radicals.json"));
 }
@@ -40,6 +45,6 @@ export function getKanjiIndex(): { totalWithJlpt: number; levels: Record<string,
   return cached("kanji-index", () => readJson("kanji/index.json"));
 }
 
-export function getVocabIndex(): { total: number; levels: Record<string, number> } {
+export function getVocabIndex(): { total: number; levels: Record<string, number>; other: number; source: string } {
   return cached("vocab-index", () => readJson("vocabulary/index.json"));
 }

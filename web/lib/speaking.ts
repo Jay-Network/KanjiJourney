@@ -5,8 +5,24 @@ export type ExampleWord = Pick<Vocabulary, "kanjiForm" | "reading" | "meanings">
 // Verified Aozora tab. Books' owner will supply shelf/story links when live.
 export const BOOKS_URL = "https://books.jayismocking.com/?library=aozora";
 
+// Chosen by JDialogs (jdialogs:0, 12-13 spot-check) where the ranked pick is a weak first word,
+// is normally written in kana, or repeats another card's word.
+export const EXAMPLE_CHOICES: Readonly<Record<string, ExampleWord>> = {
+  京: { kanjiForm: "東京", reading: "とうきょう", meanings: ["Tokyo"] },
+  下: { kanjiForm: "下", reading: "した", meanings: ["below"] },
+  居: { kanjiForm: "居間", reading: "いま", meanings: ["living room"] },
+  落: { kanjiForm: "落とし物", reading: "おとしもの", meanings: ["lost property"] },
+  語: { kanjiForm: "英語", reading: "えいご", meanings: ["English (language)"] },
+  様: { kanjiForm: "お客様", reading: "おきゃくさま", meanings: ["guest"] },
+  子: { kanjiForm: "子供", reading: "こども", meanings: ["child"] },
+  人: { kanjiForm: "人", reading: "ひと", meanings: ["person"] },
+  分: { kanjiForm: "自分", reading: "じぶん", meanings: ["oneself"] },
+};
+
 export function exampleFor(kanji: Pick<Kanji, "literal" | "jlpt">, words: Vocabulary[],
   knownLevels: ReadonlyMap<string, number>): ExampleWord | undefined {
+  const chosen: ExampleWord | undefined = EXAMPLE_CHOICES[kanji.literal];
+  if (chosen) return chosen;
   // Vocabulary level labels vary in quality. Prefer familiar kanji before those labels.
   const familiar = (word: Vocabulary) => [...word.kanjiForm]
     .filter(c => /\p{Script=Han}/u.test(c))
