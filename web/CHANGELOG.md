@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.8.0 — 2026-12-13
+
+- Sign in with Google (Jay 12-13), the same popup sign-in as TutoringJay Books, through the JNM Auth Hub. No account is needed to play; the header shows Sign in, Account or Admin.
+- /admin, only for the site owner: a "Please test" list, the todos, and a link to talk with the app's agent (jworks-3d.com chat). Anyone else signed in sees that the page is for the owner. Saving test results, todos and albums across phones waits for three Auth Hub tables.
+
 ## 0.7.0 — 2026-12-13
 
 - Free hand (part 4, built by jworks-codex:0, finished and released by jworks:47): after a guided write with no corrections, a blank practice square unlocks. The browser fits the drawing to the kanji's size and place, then grades stroke count, order, direction and shape, with a score and concrete findings; a fixed tip shows at once. In-house model wording stays in shadow behind a code check until its blind record is live (jworks:20's free-agent rule); one call at a time, 120 an hour, 5 per visitor a minute, 8 s timeout.

@@ -2,6 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useAuth } from "./auth-provider";
+import { isOwner, signInConfigured } from "@/lib/auth";
+
+function AccountLink() {
+  const { user, loading } = useAuth();
+  if (loading || !signInConfigured()) return null;
+  const href = isOwner(user) ? "/admin" : "/sign-in";
+  const label = isOwner(user) ? "Admin" : user ? "Account" : "Sign in";
+  return <Link href={href} className="inline-flex min-h-11 items-center px-1 text-sm text-muted hover:text-ink">{label}</Link>;
+}
 
 export default function SiteHeader({ version }: { version: string }) {
   const [available, setAvailable] = useState(false);
@@ -57,6 +67,7 @@ export default function SiteHeader({ version }: { version: string }) {
           Kanji<span className="text-accent">Journey</span>
         </Link>
         <div className="flex shrink-0 items-center gap-2">
+          <AccountLink />
           <span className="text-xs text-muted" aria-label={`Version ${version}`}>v{version}</span>
           <button
             type="button"

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import SiteHeader from "@/components/site-header";
+import { AuthProvider } from "@/components/auth-provider";
 import "./globals.css";
 
 const version = readFileSync(path.join(process.cwd(), "VERSION"), "utf8").trim();
@@ -23,8 +24,10 @@ export default function RootLayout({
       className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col">
-        <SiteHeader version={version} />
-        {children}
+        <AuthProvider>
+          <SiteHeader version={version} />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );
