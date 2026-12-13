@@ -1,0 +1,5 @@
+#!/bin/sh
+# Refuse student names in the commit message (public repo, BUGS.md BUG-027).
+: "${PRIVATE_NAMES_FILE:=/media/takuma/Data_ubuntu/agent-text/jworks-47/private/student-names.txt}"
+export PRIVATE_NAMES_FILE
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check-private-names.py" --message "$1"

@@ -1,0 +1,27 @@
+name: Student names check
+
+# This repository is PUBLIC (BUGS.md BUG-027). Local git hooks (.githooks) refuse a student name
+# before a commit exists; this job is the backstop: daily over every file and the whole history,
+# and on pushes that are not [skip ci]. The names come only from the PRIVATE_NAMES secret.
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Refuse student names
+        env:
+          PRIVATE_NAMES: ${{ secrets.PRIVATE_NAMES }}
+        run: |
+          python3 scripts/check-private-names.py --tree
+          python3 scripts/check-private-names.py --history

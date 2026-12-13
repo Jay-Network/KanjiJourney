@@ -5,6 +5,16 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.72 (2026-12-13) — Privacy: student names refused in this public repo (jworks:47)
+
+### Added
+- `scripts/check-private-names.py` refuses any listed student name (`--staged`, `--message`, `--tree`, `--history`); names come only from `PRIVATE_NAMES` (CI secret) or `PRIVATE_NAMES_FILE` (local file outside the repo), and a hit prints file:line, never the name.
+- `.githooks/pre-commit` and `.githooks/commit-msg` run it before every commit (enable per checkout: `git config core.hooksPath .githooks`; set in the shared checkout).
+- `.github/workflows/privacy-names.yml`: daily, on push and on demand, over every file and the whole history.
+
+### Fixed
+- BUG-027 closed: a student's first name rewritten out of the history (main force-pushed once, 7d937ea -> c35c36c, same files and 207 commits; fresh clone: 0 hits).
+
 ## v1.4.71 (2026-12-13) — docs: play-through fixes verified, tester APK 1.4.70 (jworks:44)
 
 ### Docs

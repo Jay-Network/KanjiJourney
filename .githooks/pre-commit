@@ -1,0 +1,6 @@
+#!/bin/sh
+# Refuse student names in staged content (public repo, BUGS.md BUG-027).
+# Enabled per checkout with: git config core.hooksPath .githooks
+: "${PRIVATE_NAMES_FILE:=/media/takuma/Data_ubuntu/agent-text/jworks-47/private/student-names.txt}"
+export PRIVATE_NAMES_FILE
+exec python3 "$(git rev-parse --show-toplevel)/scripts/check-private-names.py" --staged
