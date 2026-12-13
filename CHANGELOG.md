@@ -5,6 +5,12 @@ Follows versioning standard: vMAJOR.MINOR.PATCH (v0=Alpha, v1=Beta, v2=Store)
 
 ---
 
+## v1.4.71 (2026-12-13) — docs: play-through fixes verified, tester APK 1.4.70 (jworks:44)
+
+### Docs
+- BUG-024 and BUG-028 to BUG-031 verified on the emulator and closed in BUGS.md (evidence in each line).
+- Tester APK 1.4.70: CI build of 8631fbf re-signed with the testers' debug key (CI signs each debug build with a different key, so CI builds cannot update each other or the testers' builds), at agent-text/jworks-44/apk/KanjiJourney-1.4.70-debug.apk.
+
 ## v1.4.70 (2026-12-12) — Returning guests go straight in, BUG-031 (jworks:44)
 
 ### Fixed
