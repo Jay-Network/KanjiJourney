@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.10.1 — 2026-12-14
+
+- Admin page also opens for jay@tutoringjay.com.
+- Please test, item 1: sign in with any of your Google accounts.
+
 ## 0.10.0 — 2026-12-13
 
 - /ipad: one short https page with one button that opens the KanjiJourney iPad app and adds the 187 kanji of Practice set A, for a student whose link arrives by text or email (a 1,916-character kanjijourney:// link is not tappable there). The link is built from data/practice-set-a.json in the same form as the simulator run that imported all 187. A plain line covers the app not being installed yet. Not indexed by search engines; no names.

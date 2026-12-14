@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.92 — 2026-12-14
+
+- Web 0.10.1: admin page also opens for jay@tutoringjay.com (Auth Hub owner list, 01:09 EST); test item 1 wording. Any change Jay can see raises the version the same minute it goes live (Jay 12-14).
+
 ## 1.4.91 — 2026-12-13
 
 - iOS and Android: "AI Handwriting Feedback" in Writing mode is now OFF by default. Switched on, it sends a picture of the handwriting and the target kanji to Google Gemini; for a children's app that is the player's (or parent's) choice, not the default (jayhub:131, 12-13). The switch is unchanged on the Writing screen.

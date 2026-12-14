@@ -6,7 +6,7 @@ export type Todo = { date: string; text: string; state: "in progress" | "waiting
 
 // A title is the key for saved answers: keep it stable once released.
 export const TEST_ITEMS: TestItem[] = [
-  { title: "Sign in on your phone", how: "Header: Sign in with Google (jay@jayismocking.com). You should land here, on this page." },
+  { title: "Sign in on your phone", how: "Header: Sign in with Google, with any of your Google accounts. You should land here, on this page." },
   { title: "Album on two phones", how: "Sign in on both phones. Catch or train a kanji on one, then open My Kanji Album on the other." },
   { title: "Say it, with your real microphone", how: "On a caught card tap Say & read, then Say it, and say the word. On the Z Flip and on an iPhone." },
   { title: "Free hand", how: "Write a caught kanji with Write and no red corrections; then Try free hand appears. Write it without guides and tap Done." },
