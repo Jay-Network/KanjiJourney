@@ -35,8 +35,10 @@ async function call(path: string, body?: unknown) {
     ...(body === undefined ? {} : { method: "POST", body: JSON.stringify(body) }),
   });
   if (res.status === 503) throw new ChatError("not_connected");
-  if (res.status === 404 || res.status === 401 || res.status === 403) throw new ChatError("signed_out");
-  if (!res.ok || !(res.headers.get("content-type") ?? "").includes("application/json")) throw new ChatError("failed");
+  // Only this site's own empty 404 means "not the owner"; an error from the chat service is a load failure.
+  const isJson = (res.headers.get("content-type") ?? "").includes("application/json");
+  if (res.status === 404 && !isJson) throw new ChatError("signed_out");
+  if (!res.ok || !isJson) throw new ChatError("failed");
   return res.json();
 }
 

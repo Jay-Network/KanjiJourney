@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.94 — 2026-12-14
+
+- Web 0.10.3: admin chat route fixes from jworks:17's review (Hub settings baked in at build, call/method allowlist, stricter owner check, forced JSON + nosniff).
+
 ## 1.4.93 — 2026-12-14
 
 - Web 0.10.2: chat with the app's agents inside the admin page (jworks:44 for jworks:17's dlg-51b26e0b; Jay 12-14 01:19).

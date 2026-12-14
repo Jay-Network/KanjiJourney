@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.10.3 — 2026-12-14
+
+- Admin chat route, fixes from jworks:17's independent review of 0.10.2 (dlg-683ff4a1): the Auth Hub URL and anon key are read as literal process.env names, so Next bakes them in at build (0.10.2 read them through an alias and would have answered 404 to everyone, Jay included; checked in the built server chunk). Only the four calls pass ("" GET, stream GET, reply POST, read-all POST); every other path or method, PUT/PATCH/DELETE/OPTIONS included, is an empty 404. The public owner address counts only when confirmed and signed in with Google; other owners only by kanji_is_owner(). A token that is not a JWT never reaches the Hub. Answers are always application/json with nosniff; only the after/limit query keys pass; size is checked before buffering. The panel tells an upstream error from "signed out". 68 tests.
+
 ## 0.10.2 — 2026-12-14
 
 - Admin: talk with the app's agents inside the app (Jay 12-14 01:19: "I need agents whom I can talk to inside the app"). The "Talk with the app's agent" link to jworks-3d.com is replaced by a chat panel on /admin: choose Website + iPad (jworks:47), Android (jworks:44) or both, write, Send; each agent's reply appears under your message (refreshes every 15 s). "Tell the agents what happened" on a failed test jumps to it.
