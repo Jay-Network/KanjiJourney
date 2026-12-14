@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.100 — 2026-12-14
+
+- Web build fix: package-lock.json line for @tybys/wasm-util back to 0.10.3 (a version-string replace in 0.11.0 hit it; npm ci refused), app lock version 0.11.1. Web stays 0.11.1 (0.11.0/0.11.1 were never live).
+
 ## 1.4.99 — 2026-12-14
 
 - Web 0.11.1: the admin chat is one conversation about the whole app; every message reaches both KanjiJourney agents (Jay 12-14 04:1x).
