@@ -73,7 +73,7 @@ export function upstreamSecretReader(path: string | undefined) {
 
 const HEADERS = { "Content-Type": "application/json", "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" };
 const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: HEADERS });
-export const notFound = () => new Response(null, { status: 404, headers: { "Cache-Control": "private, no-store" } });
+export const notFound = () => new Response(null, { status: 404, headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
 
 export async function forwardAgentChat(req: Request, path: string[], deps: {
   env?: Env; isOwner?: (token: string) => Promise<boolean>; fetchImpl?: typeof fetch;

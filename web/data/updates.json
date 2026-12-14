@@ -1,4 +1,7 @@
 [
+  { "version": "0.11.1", "date": "2026-12-14", "items": [
+    "Owner page: the chat is one conversation about the whole app; the Android and the iPad + website team both read every message."
+  ] },
   { "version": "0.11.0", "date": "2026-12-14", "items": [
     "New: What's new. Tap the version number at the top to see what changed in each version.",
     "Owner page: the sign-in check is stricter."

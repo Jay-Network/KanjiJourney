@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.99 — 2026-12-14
+
+- Web 0.11.1: the admin chat is one conversation about the whole app; every message reaches both KanjiJourney agents (Jay 12-14 04:1x).
+
 ## 1.4.98 — 2026-12-14
 
 - Web 0.11.0: public "What's new" page from the header version; stricter owner check on the Auth Hub (jayhub:110 004) versioned.

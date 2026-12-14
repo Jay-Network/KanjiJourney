@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.11.1 — 2026-12-14
+
+- Admin chat is one conversation about the whole app (Jay 12-14 04:1x: "Why does the KanjiJourney agent chat involve device specific agents only? I want to talk about the app in general of course. Both versions need to be synchronized"). No device choice: every message goes to both KanjiJourney agents (Android, iPad + website), who answer together and keep both versions in sync. Heading "Talk with the KanjiJourney team".
+- The empty 404 also carries X-Content-Type-Options: nosniff (jworks:17's re-review).
+
 ## 0.11.0 — 2026-12-14
 
 - Public "What's new" (Jay 12-14 07:01, via tutoringjay:0 dlg-47e1a6f8): tapping the version number in the header opens /updates, one entry per version, newest open, tap to expand. Player wording lives in data/updates.json; a test keeps it in step with this file version for version and refuses agent ids, tool names and internal words.

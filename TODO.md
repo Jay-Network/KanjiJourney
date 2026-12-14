@@ -10,7 +10,6 @@
   - [ ] Build verification + commit as v1.3.0
 
 ## Backlog
-- [backlog] Web admin chat follow-ups from jworks:17's re-review of ad58816 (12-14): add X-Content-Type-Options nosniff to the empty 404 at the next web release; note in that release's CHANGELOG that kanji_is_owner() 004 (jayhub:110, live 12-14 08:13Z) now requires a confirmed Google session [@solo] (2026-12-14)
 - Release APK size measurement — estimated ~40-45MB, blocked on keystore password (BUG-001)
 - Supabase pull sync for word transfer (cloud complement to deep link)
 - Supabase DB migration (CHECK constraints for new app names)
