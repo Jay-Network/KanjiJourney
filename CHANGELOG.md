@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.101 — 2026-12-14
+
+- docs/DESIGN.md: one look for KanjiJourney on phone, iPad and web (Jay 12-14: "They should always look the same. Merge. Take good parts from both."): the website's paper-and-ink colours, fonts and kanji faces with the app's game parts. Android (jworks:44) and website + iPad (jworks:47) follow it; Home first.
+
 ## 1.4.100 — 2026-12-14
 
 - Web build fix: package-lock.json line for @tybys/wasm-util back to 0.10.3 (a version-string replace in 0.11.0 hit it; npm ci refused), app lock version 0.11.1. Web stays 0.11.1 (0.11.0/0.11.1 were never live).
