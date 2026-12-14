@@ -1,5 +1,13 @@
 # KanjiJourney Changelog
 
+## 1.4.97 — 2026-12-14 — Android: no installs from inside the app; the fleet puts new builds on the phones (jworks:44, task #53)
+
+- Google Play Protect flagged the side-loaded, self-installing JayHealth build as harmful on Jay's Pixel (12-14 03:01), and KanjiJourney 1.4.95/1.4.96 used the same pattern. Neither of those builds was published or installed on a phone.
+- Removed: the self-installer (REQUEST_INSTALL_PACKAGES, UPDATE_PACKAGES_WITHOUT_USER_ACTION, the background worker, the install receivers).
+- jayhub:131's ruling 12-14 03:21: the fleet installs each published build over the phone's connection when the phone is idle (jayhub:32's push_installs.py), signed with the same key as the app already on his phones, so it installs over it and keeps his data. Google Play comes later.
+- Kept: "v1.4.97  ⟳ Update" at the right end of every top bar. It now only checks the fleet's update feed (read-only, tailnet): it fills in white when a newer build is waiting, and a tap says "You have the newest version" or "Version X is ready; it installs by itself the next time the phone is idle".
+- versionCode keeps following VERSION (1004097).
+
 ## 1.4.96 — 2026-12-14 — Android background updates land on phones that stay awake (jworks:44, task #53)
 
 - A newer build now installs in the background whenever KanjiJourney is not open (checked again just before the install), instead of only with the phone's screen off: Jay's Pixel and Z Flip stay awake on the charger, so the 1.4.95 rule would never have fired there (jayhub:32's finding; JayHealth 0.7.3 uses the same rule). If he opens the app while an update downloads, it waits for the next time.

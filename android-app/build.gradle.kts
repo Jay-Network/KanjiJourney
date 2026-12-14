@@ -54,11 +54,12 @@ android {
             "\"${localProperties.getProperty("GEMINI_API_KEY", "")}\""
         )
 
-        // Self-update feed (tailnet only; task #53). Override with -PupdateFeedUrl=... (tests) or UPDATE_FEED_URL in local.properties.
+
+        // Update feed (tailnet only, read-only check; the fleet installs new builds over adb). Override with -PupdateFeedUrl=...
         buildConfigField(
             "String",
             "UPDATE_FEED_URL",
-            "\"${(project.findProperty("updateFeedUrl") as String?) ?: localProperties.getProperty("UPDATE_FEED_URL", "https://jay-ubuntu.taildd112b.ts.net:8190/kanjijourney/latest.json")}\""
+            "\"${(project.findProperty("updateFeedUrl") as String?) ?: "https://jay-ubuntu.taildd112b.ts.net:8190/kanjijourney/latest.json"}\""
         )
 
         // Auth Supabase (TutoringJay project) for user authentication

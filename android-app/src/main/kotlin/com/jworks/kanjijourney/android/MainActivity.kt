@@ -22,8 +22,6 @@ import com.jworks.kanjijourney.android.ui.forceupgrade.ForceUpgradeScreen
 import com.jworks.kanjijourney.android.ui.navigation.KanjiJourneyNavHost
 import com.jworks.kanjijourney.android.ui.theme.KanjiJourneyTheme
 import com.jworks.kanjijourney.core.data.SyncOnEarnJCoinRepository
-import com.jworks.kanjijourney.android.update.AppUpdater
-import com.jworks.kanjijourney.android.update.UpdateWorker
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import androidx.lifecycle.lifecycleScope
@@ -42,9 +40,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        // Self-update (task #53): mark the app as in use and refresh the header's Update button
-        AppUpdater.appInFront = true
-        lifecycleScope.launch { AppUpdater.check() }
+        // Read-only look at the update feed so the header's Update button can show a waiting build (task #53)
+        lifecycleScope.launch { com.jworks.kanjijourney.android.update.UpdateCheck.check() }
         // First start of each new version: earns that ran out of retries in an older build get another
         // round before the sync, so they do not stay stuck on the phone forever (BUG-034)
         val prefs = getSharedPreferences("kanjijourney_prefs", MODE_PRIVATE)
@@ -57,13 +54,6 @@ class MainActivity : ComponentActivity() {
         } else {
             jCoinSync.syncSoon()
         }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        AppUpdater.appInFront = false
-        // A newer build installs a little after he leaves the app, once the screen is off
-        UpdateWorker.scheduleSoon(this)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
