@@ -60,6 +60,7 @@ import com.jworks.kanjijourney.android.ui.theme.focusRing
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.core.engine.GameState
 import com.jworks.kanjijourney.core.engine.Question
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -89,6 +90,7 @@ fun VocabularyScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Vocabulary") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) {

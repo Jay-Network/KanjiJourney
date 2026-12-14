@@ -59,6 +59,7 @@ import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.core.domain.model.Vocabulary
 import com.jworks.kanjijourney.core.engine.DiscoveredKanjiInfo
 import com.jworks.kanjijourney.core.engine.GameState
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,6 +87,7 @@ fun RecognitionScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Recognition") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) {

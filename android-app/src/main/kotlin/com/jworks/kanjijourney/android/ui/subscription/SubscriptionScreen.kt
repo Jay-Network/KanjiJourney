@@ -42,6 +42,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.jworks.kanjijourney.android.ui.theme.focusRing
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.android.ui.theme.StateColors
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,6 +56,7 @@ fun SubscriptionScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Subscription") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) {

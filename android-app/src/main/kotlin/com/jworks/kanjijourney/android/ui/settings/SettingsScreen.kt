@@ -57,6 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlin.math.roundToInt
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,6 +76,7 @@ fun SettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Settings") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) {

@@ -41,6 +41,7 @@ import com.jworks.kanjijourney.android.ui.theme.StateColors
 import com.jworks.kanjijourney.android.ui.theme.focusRing
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import java.util.concurrent.Executors
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -95,6 +96,7 @@ fun CameraChallengeScreen(
                             Text("\uD83D\uDCD3", fontSize = 20.sp)
                         }
                     }
+                    UpdateBadge()
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,

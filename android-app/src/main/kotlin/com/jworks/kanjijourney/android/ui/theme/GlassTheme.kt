@@ -175,6 +175,8 @@ fun GlassTopBar(
                 title()
             }
             Row(content = actions)
+            // Version + Update at the right end of every top bar (fleet rule; task #53)
+            com.jworks.kanjijourney.android.update.UpdateBadge(ink = GlassTextPrimary)
         }
     }
 }

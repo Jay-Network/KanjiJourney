@@ -18,9 +18,10 @@ android {
         applicationId = "com.jworks.kanjijourney"
         minSdk = 26
         targetSdk = 35
-        versionCode = 18
-        // Single source of truth: the repo-root VERSION file (BUG-016)
+        // Single source of truth: the repo-root VERSION file (BUG-016). versionCode follows it
+        // (1.4.92 -> 1004092) so a self-update always installs over the older build (task #53).
         versionName = rootProject.file("VERSION").readText().trim()
+        versionCode = versionName!!.split(".").map { it.toInt() }.let { it[0] * 1_000_000 + it[1] * 1_000 + it[2] }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -51,6 +52,13 @@ android {
             "String",
             "GEMINI_API_KEY",
             "\"${localProperties.getProperty("GEMINI_API_KEY", "")}\""
+        )
+
+        // Self-update feed (tailnet only; task #53). Override with -PupdateFeedUrl=... (tests) or UPDATE_FEED_URL in local.properties.
+        buildConfigField(
+            "String",
+            "UPDATE_FEED_URL",
+            "\"${(project.findProperty("updateFeedUrl") as String?) ?: localProperties.getProperty("UPDATE_FEED_URL", "https://jay-ubuntu.taildd112b.ts.net:8190/kanjijourney/latest.json")}\""
         )
 
         // Auth Supabase (TutoringJay project) for user authentication

@@ -50,6 +50,7 @@ import com.jworks.kanjijourney.android.ui.theme.StateColors
 import com.jworks.kanjijourney.android.ui.theme.focusRing
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.core.engine.GameState
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,6 +72,7 @@ fun RadicalBuilderScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Radical Builder") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }

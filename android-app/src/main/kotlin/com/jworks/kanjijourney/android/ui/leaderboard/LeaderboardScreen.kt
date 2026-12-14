@@ -53,6 +53,7 @@ import com.jworks.kanjijourney.android.ui.theme.GlassTextSecondary
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.core.domain.model.CoinTier
 import com.jworks.kanjijourney.core.domain.model.LeaderboardEntry
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 private val GoldAccent = Color(0xFFFFD700)
 private val SilverAccent = Color(0xFFC0C0C0)
@@ -80,6 +81,7 @@ fun LeaderboardScreen(
                     IconButton(onClick = { viewModel.refresh() }, modifier = Modifier.focusRingCircle()) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh", tint = GlassTextPrimary)
                     }
+                    UpdateBadge()
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = GlassBackground)
             )

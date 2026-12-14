@@ -68,6 +68,7 @@ import com.jworks.kanjijourney.core.domain.model.GameMode
 import com.jworks.kanjijourney.core.domain.model.KanaType
 import com.jworks.kanjijourney.core.engine.GameState
 import com.jworks.kanjijourney.core.engine.SessionStats
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,6 +97,7 @@ fun WritingScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Writing") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) {

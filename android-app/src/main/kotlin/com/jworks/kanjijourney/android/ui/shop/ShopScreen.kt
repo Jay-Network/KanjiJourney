@@ -65,6 +65,7 @@ import com.jworks.kanjijourney.android.ui.theme.StateColors
 import com.jworks.kanjijourney.core.domain.model.PurchaseResult
 import com.jworks.kanjijourney.core.domain.model.ShopCategory
 import com.jworks.kanjijourney.core.domain.model.ShopItem
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -83,6 +84,7 @@ fun ShopScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("J Coin Shop")

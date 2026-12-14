@@ -53,6 +53,7 @@ import com.jworks.kanjijourney.core.domain.model.ExampleSentence
 import com.jworks.kanjijourney.core.domain.model.GameMode
 import com.jworks.kanjijourney.core.domain.model.Kanji
 import com.jworks.kanjijourney.core.domain.model.Vocabulary
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -83,6 +84,7 @@ fun KanjiDetailScreen(
                             color = if (uiState.isInFlashcardDeck) StateColors.Gold else MaterialTheme.colorScheme.onPrimary
                         )
                     }
+                    UpdateBadge()
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,

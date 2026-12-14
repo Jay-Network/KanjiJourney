@@ -48,6 +48,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.jworks.kanjijourney.android.ui.theme.focusRing
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.android.ui.theme.StateColors
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 private val TestBlue = StateColors.Info
 private val TestBlueDark = StateColors.InfoDark
@@ -65,6 +66,7 @@ fun TestModeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Test Mode") },
                 navigationIcon = {
                     IconButton(

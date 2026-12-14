@@ -42,6 +42,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.jworks.kanjijourney.android.ui.components.RadicalImage
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.android.ui.theme.GameColors
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 private val RadicalColor = GameColors.Radical
 
@@ -58,6 +59,7 @@ fun RadicalDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text(uiState.radical?.let { "${it.literal} ${it.meaningJp ?: ""}" } ?: "Radical") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }

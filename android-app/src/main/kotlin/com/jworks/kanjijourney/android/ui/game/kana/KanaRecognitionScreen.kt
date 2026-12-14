@@ -52,6 +52,7 @@ import com.jworks.kanjijourney.android.ui.theme.focusRing
 import com.jworks.kanjijourney.android.ui.theme.focusRingCircle
 import com.jworks.kanjijourney.core.domain.model.KanaType
 import com.jworks.kanjijourney.core.engine.GameState
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 val HiraganaColor = GameColors.Hiragana
 val KatakanaColor = GameColors.Katakana
@@ -79,6 +80,7 @@ fun KanaRecognitionScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("$title Recognition") },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.focusRingCircle()) {

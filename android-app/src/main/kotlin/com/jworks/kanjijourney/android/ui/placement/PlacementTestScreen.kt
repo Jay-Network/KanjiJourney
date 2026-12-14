@@ -42,6 +42,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.jworks.kanjijourney.android.ui.theme.KanjiText
 import com.jworks.kanjijourney.android.ui.theme.StateColors
 import com.jworks.kanjijourney.android.ui.theme.focusRing
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 private fun formatTime(seconds: Int): String {
     val min = seconds / 60
@@ -60,6 +61,7 @@ fun PlacementTestScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Placement Test") },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,

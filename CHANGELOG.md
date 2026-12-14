@@ -1,5 +1,14 @@
 # KanjiJourney Changelog
 
+## 1.4.95 — 2026-12-14 — Android updates itself; version + Update button on every screen (jworks:44, task #53)
+
+- Jay 12-14 (Telegram via jayhub:131): "Make kanji journey and jayhealth on both z flip 7 and pixel automatically updated or updatable with an update button".
+- Every top bar ends with "v1.4.95  ⟳ Update" (fleet rule). The button fills in white when a newer build waits; a tap installs it at once with no Android dialog (the app closes for a moment; a "tap to open" notification follows when notifications are allowed).
+- In the background (every 3 hours, and 10 minutes after the app is left) a newer build installs only while the app is closed and the screen is off.
+- Feed: the fleet's tailnet-only self-update feed (jayhub:32, https://jay-ubuntu.taildd112b.ts.net:8190/kanjijourney/latest.json); the APK's sha256 is checked before install. Code in android-app/.../update/ (AppUpdater, UpdateWorker, InstallResultReceiver, UpdatedReceiver, UpdateBadge), shared with JayHealth.
+- versionCode now follows VERSION (1.4.95 -> 1004095; it was fixed at 18) so every update installs over the older build.
+- Needs once per phone: "install unknown apps" allowed for KanjiJourney (adb shell appops set com.jworks.kanjijourney REQUEST_INSTALL_PACKAGES allow).
+
 ## 1.4.94 — 2026-12-14
 
 - Web 0.10.3: admin chat route fixes from jworks:17's review (Hub settings baked in at build, call/method allowlist, stricter owner check, forced JSON + nosniff).

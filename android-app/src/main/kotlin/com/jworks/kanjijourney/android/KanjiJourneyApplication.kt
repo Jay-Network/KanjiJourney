@@ -35,6 +35,16 @@ class KanjiJourneyApplication : Application(), Configuration.Provider {
 
         // Schedule background learning data sync
         LearningSyncWorker.schedule(this)
+
+        // Self-update: the header's Update button and a check every 3 hours (task #53)
+        com.jworks.kanjijourney.android.update.AppUpdater.init(
+            com.jworks.kanjijourney.android.update.AppUpdater.Config(
+                feedUrl = BuildConfig.UPDATE_FEED_URL,
+                currentVersionCode = BuildConfig.VERSION_CODE.toLong(),
+                currentVersionName = BuildConfig.VERSION_NAME,
+            )
+        )
+        com.jworks.kanjijourney.android.update.UpdateWorker.schedule(this)
     }
 
     private fun initializeSupabase() {

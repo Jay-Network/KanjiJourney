@@ -57,6 +57,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.jworks.kanjijourney.core.domain.model.DevChatMessage
 import com.jworks.kanjijourney.core.domain.model.MessageCategory
 import com.jworks.kanjijourney.core.domain.model.MessageDirection
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -87,6 +88,7 @@ fun DevChatScreen(
     Scaffold(
         topBar = {
             TopAppBar(
+                actions = { UpdateBadge() },
                 title = { Text("Dev Chat") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {

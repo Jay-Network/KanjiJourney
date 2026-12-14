@@ -44,6 +44,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,6 +67,7 @@ fun AchievementsScreen(
                     IconButton(onClick = { viewModel.refresh() }, modifier = Modifier.focusRingCircle()) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh")
                     }
+                    UpdateBadge()
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,

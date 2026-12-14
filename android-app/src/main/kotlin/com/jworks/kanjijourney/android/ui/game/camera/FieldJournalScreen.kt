@@ -54,6 +54,7 @@ import com.jworks.kanjijourney.core.domain.model.FieldJournalEntry
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,6 +82,7 @@ fun FieldJournalScreen(
                         color = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.padding(end = 16.dp)
                     )
+                    UpdateBadge()
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primary,
