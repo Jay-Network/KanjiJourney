@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.93 — 2026-12-14
+
+- Web 0.10.2: chat with the app's agents inside the admin page (jworks:44 for jworks:17's dlg-51b26e0b; Jay 12-14 01:19).
+
 ## 1.4.92 — 2026-12-14
 
 - Web 0.10.1: admin page also opens for jay@tutoringjay.com (Auth Hub owner list, 01:09 EST); test item 1 wording. Any change Jay can see raises the version the same minute it goes live (Jay 12-14).

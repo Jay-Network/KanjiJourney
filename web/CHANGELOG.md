@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.10.2 — 2026-12-14
+
+- Admin: talk with the app's agents inside the app (Jay 12-14 01:19: "I need agents whom I can talk to inside the app"). The "Talk with the app's agent" link to jworks-3d.com is replaced by a chat panel on /admin: choose Website + iPad (jworks:47), Android (jworks:44) or both, write, Send; each agent's reply appears under your message (refreshes every 15 s). "Tell the agents what happened" on a failed test jumps to it.
+- Server route /api/admin/agent-chat checks the owner on the server (Auth Hub user + kanji_is_owner(), same rule as the page) and forwards to the private kanji-agent-chat service (jworks:17) with its key file, read per request and never sent to the browser. Anyone else gets an empty 404. Unset AGENT_CHAT_UPSTREAM_URL / AGENT_CHAT_UPSTREAM_SECRET_FILE: the panel says "Chat is not connected yet". 5 new tests (63 in all).
+
 ## 0.10.1 — 2026-12-14
 
 - Admin page also opens for jay@tutoringjay.com.

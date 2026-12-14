@@ -7,6 +7,8 @@ const supabaseUrl = (process.env.SUPABASE_URL ?? "").replace(/\/+$/, "");
 const nextConfig: NextConfig = {
   output: "standalone",
   experimental: { cpus: 2 },
+  // The admin chat route checks the owner against the same Auth Hub on the server (lib/agent-chat-server.ts).
+  env: { KANJI_AUTH_HUB_URL: supabaseUrl },
   outputFileTracingIncludes: { "/*": ["./data/**/*.json", "./VERSION"] },
   async rewrites() {
     if (!supabaseUrl) return [];

@@ -7,7 +7,6 @@ const ANON_KEY = process.env.NEXT_PUBLIC_AUTH_HUB_ANON_KEY ?? "";
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 
 export const OWNER_EMAIL = "jay@jayismocking.com"; // Jay, 2026-08-16: "admin is jay@jayismocking.com. nothing else."
-export const CHAT_URL = "https://jworks-3d.com/?chat=jworks:47"; // jworks:17's admin chat, opened on this app's agent
 
 export const signInConfigured = () => Boolean(ANON_KEY && GOOGLE_CLIENT_ID);
 export const googleClientId = () => GOOGLE_CLIENT_ID;

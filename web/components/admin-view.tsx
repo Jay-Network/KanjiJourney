@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "./auth-provider";
 import SignInPanel from "./sign-in-panel";
-import { CHAT_URL } from "@/lib/auth";
+import AgentChat from "./agent-chat";
 import { TEST_ITEMS, TODOS } from "@/lib/admin-board";
 import { addResult, addTodo, listResults, listTodos, setTodoStatus, type DbResult, type DbTodo } from "@/lib/cloud";
 
@@ -24,7 +24,7 @@ export default function AdminView() {
     const [t, r] = await Promise.all([listTodos(), listResults()]);
     setTodos(t);
     setResults(r);
-    if (!t || !r) setError("Saved todos and results could not load. The lists below still work through the chat.");
+    if (!t || !r) setError("Saved todos and results could not load. The chat above still works.");
   }, []);
   useEffect(() => {
     if (!owner) return;
@@ -33,7 +33,7 @@ export default function AdminView() {
       if (!active) return;
       setTodos(t);
       setResults(r);
-      if (!t || !r) setError("Saved todos and results could not load. The lists below still work through the chat.");
+      if (!t || !r) setError("Saved todos and results could not load. The chat above still works.");
     });
     return () => { active = false; };
   }, [owner]);
@@ -74,11 +74,7 @@ export default function AdminView() {
         <button type="button" onClick={() => void signOut()} className="min-h-11 text-sm text-muted hover:text-ink">Sign out</button>
       </div>
 
-      <a href={CHAT_URL} target="_blank" rel="noopener noreferrer"
-        className="mt-5 flex min-h-12 items-center justify-center rounded-sm bg-accent px-4 font-semibold text-paper">
-        Talk with the app&apos;s agent ↗
-      </a>
-      <p className="mt-2 text-center text-xs text-muted">Opens your admin chat with jworks:47 on jworks-3d.com.</p>
+      <AgentChat />
       {error && <p role="alert" className="mt-4 text-center text-sm text-accent">{error}</p>}
 
       <section className="mt-8" aria-labelledby="test-heading">
@@ -98,8 +94,8 @@ export default function AdminView() {
               {last && <p className={`mt-2 text-xs ${last.result === "works" ? "text-muted" : "text-accent"}`}>
                 Your last answer: {last.result === "works" ? "works" : "doesn't work"} · {when(last.created_at)}
               </p>}
-              {last?.result === "doesnt" && <a href={CHAT_URL} target="_blank" rel="noopener noreferrer"
-                className="mt-1 inline-flex min-h-11 items-center text-sm text-accent">Tell me what happened ↗</a>}
+              {last?.result === "doesnt" && <a href="#agent-chat"
+                className="mt-1 inline-flex min-h-11 items-center text-sm text-accent">Tell the agents what happened ↑</a>}
             </li>;
           })}
         </ol>
