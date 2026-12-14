@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.Build
-import android.os.PowerManager
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -109,14 +108,14 @@ object AppUpdater {
     }
 
     /**
-     * Background path ("never while he is using the phone"): installs only when no screen of this app is
-     * open and the phone's screen is off. Otherwise it downloads and leaves the badge tinted.
+     * Background path ("never while he is using it"): installs only while no screen of this app is open,
+     * checked again just before the commit. Not tied to the phone's screen: Jay's phones stay awake on the
+     * charger, so a screen-off rule would never fire there (jayhub:32, 12-14; JayHealth 0.7.3 does the same).
      */
     suspend fun updateInBackground(context: Context): Boolean = lock.withLock {
         val release = check() ?: return@withLock false
-        val power = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-        if (appInFront || power.isInteractive) {
-            Log.i(TAG, "update ${release.versionName} waits: app in front=$appInFront, screen on=${power.isInteractive}")
+        if (appInFront) {
+            Log.i(TAG, "update ${release.versionName} waits: the app is open")
             return@withLock false
         }
         downloadAndInstall(context.applicationContext, release, userStarted = false)
@@ -186,6 +185,13 @@ object AppUpdater {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_RELAUNCH, userStarted).commit()
             if (userStarted) withContext(Dispatchers.Main) {
                 android.widget.Toast.makeText(context, "Installing v${release.versionName}. The app closes for a moment; open it again.", android.widget.Toast.LENGTH_LONG).show()
+            }
+            if (!userStarted && appInFront) {
+                // He opened the app while the update downloaded: leave it for later.
+                session.abandon()
+                _state.value = State.Available(release)
+                Log.i(TAG, "update ${release.versionName} left for later: the app was opened")
+                return@withContext
             }
             Log.i(TAG, "committing ${release.versionName} (session $sessionId, user=$userStarted)")
             session.commit(pending.intentSender)

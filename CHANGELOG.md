@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.96 — 2026-12-14 — Android background updates land on phones that stay awake (jworks:44, task #53)
+
+- A newer build now installs in the background whenever KanjiJourney is not open (checked again just before the install), instead of only with the phone's screen off: Jay's Pixel and Z Flip stay awake on the charger, so the 1.4.95 rule would never have fired there (jayhub:32's finding; JayHealth 0.7.3 uses the same rule). If he opens the app while an update downloads, it waits for the next time.
+
 ## 1.4.95 — 2026-12-14 — Android updates itself; version + Update button on every screen (jworks:44, task #53)
 
 - Jay 12-14 (Telegram via jayhub:131): "Make kanji journey and jayhealth on both z flip 7 and pixel automatically updated or updatable with an update button".
