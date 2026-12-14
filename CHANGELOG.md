@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.98 — 2026-12-14
+
+- Web 0.11.0: public "What's new" page from the header version; stricter owner check on the Auth Hub (jayhub:110 004) versioned.
+
 ## 1.4.97 — 2026-12-14 — Android: no installs from inside the app; the fleet puts new builds on the phones (jworks:44, task #53)
 
 - Google Play Protect flagged the side-loaded, self-installing JayHealth build as harmful on Jay's Pixel (12-14 03:01), and KanjiJourney 1.4.95/1.4.96 used the same pattern. Neither of those builds was published or installed on a phone.

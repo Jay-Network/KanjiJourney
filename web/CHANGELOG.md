@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.11.0 — 2026-12-14
+
+- Public "What's new" (Jay 12-14 07:01, via tutoringjay:0 dlg-47e1a6f8): tapping the version number in the header opens /updates, one entry per version, newest open, tap to expand. Player wording lives in data/updates.json; a test keeps it in step with this file version for version and refuses agent ids, tool names and internal words.
+- Owner check is stricter (jayhub:110's 004 on the Auth Hub, live 08:13Z): kanji_is_owner() now reads the database's own user and requires a confirmed Google identity and a current Google session; it no longer trusts the email claim alone. Versioned here under Jay's 12-14 rule.
+
 ## 0.10.3 — 2026-12-14
 
 - Admin chat route, fixes from jworks:17's independent review of 0.10.2 (dlg-683ff4a1): the Auth Hub URL and anon key are read as literal process.env names, so Next bakes them in at build (0.10.2 read them through an alias and would have answered 404 to everyone, Jay included; checked in the built server chunk). Only the four calls pass ("" GET, stream GET, reply POST, read-all POST); every other path or method, PUT/PATCH/DELETE/OPTIONS included, is an empty 404. The public owner address counts only when confirmed and signed in with Google; other owners only by kanji_is_owner(). A token that is not a JWT never reaches the Hub. Answers are always application/json with nosniff; only the after/limit query keys pass; size is checked before buffering. The panel tells an upstream error from "signed out". 68 tests.

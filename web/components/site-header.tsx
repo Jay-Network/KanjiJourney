@@ -68,7 +68,8 @@ export default function SiteHeader({ version }: { version: string }) {
         </Link>
         <div className="flex shrink-0 items-center gap-2">
           <AccountLink />
-          <span className="text-xs text-muted" aria-label={`Version ${version}`}>v{version}</span>
+          <Link href="/updates" className="inline-flex min-h-11 items-center px-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline"
+            aria-label={`Version ${version}, see what's new`} title="What's new">v{version}</Link>
           <button
             type="button"
             onClick={update}

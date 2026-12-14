@@ -1,0 +1,62 @@
+[
+  { "version": "0.11.0", "date": "2026-12-14", "items": [
+    "New: What's new. Tap the version number at the top to see what changed in each version.",
+    "Owner page: the sign-in check is stricter."
+  ] },
+  { "version": "0.10.3", "date": "2026-12-14", "items": [
+    "Owner page: fixes to the new chat."
+  ] },
+  { "version": "0.10.2", "date": "2026-12-14", "items": [
+    "Owner page: talk with the people building the app, right inside the app."
+  ] },
+  { "version": "0.10.1", "date": "2026-12-14", "items": [
+    "Owner page: one more of the owner's accounts can open it.",
+    "Owner page: clearer sign-in step in the test list."
+  ] },
+  { "version": "0.10.0", "date": "2026-12-13", "items": [
+    "A one-tap page that opens your kanji in the KanjiJourney iPad app.",
+    "Owner page: works with more than one of the owner's accounts."
+  ] },
+  { "version": "0.9.0", "date": "2026-12-13", "items": [
+    "Signed in, your album follows you to every phone and tablet. Nothing is lost when two devices meet: each kanji keeps its highest level.",
+    "Owner page: test answers and todos are saved."
+  ] },
+  { "version": "0.8.1", "date": "2026-12-13", "items": [
+    "Word levels (N5 to N1) now come from a well-known JLPT word list. Levels are estimates: JLPT publishes no official list.",
+    "Better first words on kanji cards, checked in Japanese: 母 shows お母さん, 食 shows 食べる."
+  ] },
+  { "version": "0.8.0", "date": "2026-12-13", "items": [
+    "Sign in with Google if you like. No account is needed to play."
+  ] },
+  { "version": "0.7.0", "date": "2026-12-13", "items": [
+    "Free hand: after a clean write, try the kanji with no guides. You get a score and one tip.",
+    "Fixed: one full bar can no longer give two kanji."
+  ] },
+  { "version": "0.6.0", "date": "2026-12-13", "items": [
+    "Challenges: five quick questions on kanji you have. Every round fills the Next kanji bar.",
+    "A full bar draws a new kanji, a little harder than the ones you have, with a short card shuffle and a seal stamp."
+  ] },
+  { "version": "0.4.2", "date": "2026-12-13", "items": [
+    "Read a story: a caught kanji opens a Books story where it appears, at the right page."
+  ] },
+  { "version": "0.4.1", "date": "2026-12-13", "items": [
+    "Example words use kanji at your level or easier."
+  ] },
+  { "version": "0.4.0", "date": "2026-12-13", "items": [
+    "Say & read: hear the example word, then say it yourself.",
+    "Gentler growth messages instead of experience numbers."
+  ] },
+  { "version": "0.3.0", "date": "2026-12-13", "items": [
+    "Write your kanji with a finger: stroke order, direction and shape are checked.",
+    "A paper-and-ink notebook look on every page."
+  ] },
+  { "version": "0.2.1", "date": "2026-12-13", "items": [
+    "Clearer questions when two kanji share a meaning."
+  ] },
+  { "version": "0.2.0", "date": "2026-12-13", "items": [
+    "My Kanji Album: catch kanji and train them up to level 10."
+  ] },
+  { "version": "0.1.1", "date": "2026-12-12", "items": [
+    "KanjiJourney opens in your browser, with the version and an Update button at the top of every page."
+  ] }
+]
