@@ -22,7 +22,8 @@ class WritingViewModel: ObservableObject {
     // AI feedback
     @Published var aiFeedback: HandwritingFeedback? = nil
     @Published var aiLoading: Bool = false
-    @Published var aiEnabled: Bool = true
+    // Off by default: a child's handwriting goes to Google only if someone switches this on (jayhub:131, 12-13).
+    @Published var aiEnabled: Bool = false
     @Published var aiFeedbackLanguage: String = "en"
     @Published var aiReportSubmitted: Bool = false
     @Published var analyzedImageBase64: String? = nil

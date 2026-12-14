@@ -38,7 +38,7 @@ data class WritingUiState(
     val canvasSize: Float = 0f,
     val aiFeedback: HandwritingFeedback? = null,
     val aiLoading: Boolean = false,
-    val aiEnabled: Boolean = true,
+    val aiEnabled: Boolean = false, // off by default: handwriting goes to Google only if switched on (jayhub:131, 12-13)
     val aiFeedbackLanguage: String = "en",
     val writingDifficulty: WritingDifficulty = WritingDifficulty.GUIDED,
     val isAdmin: Boolean = false,
