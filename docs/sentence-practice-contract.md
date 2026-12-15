@@ -99,8 +99,12 @@ feedback, not an automatic replacement of the learner's sentence.
   and a bounded response. Runtime evidence must include model revision, actual
   latency, cancellation behavior and malformed-output behavior. Measure these
   before promising an interactive response time.
-- JDialogs owns the Japanese prompts, rubric and reviewed examples. Reuse its
-  existing N5 batch; request the relevant reviewed slice, not a duplicate batch.
+- JDialogs owns the Japanese prompts, rubric and reviewed examples. No existing
+  KanjiJourney sentence/N5 grading batch has been identified. The verified
+  earlier JDialogs review covers Brush stroke endings, not sentence grading.
+  Request one small sentence-specific rubric/fixture slice through its
+  coordinator; reuse relevant reviewed material only after its owner confirms
+  the source. Do not duplicate the separate reading-library batch.
 - Test valid alternatives, missing/misused target kanji, grammatical errors,
   coherent unusual sentences, ambiguity, and instructions embedded in learner
   text. Evaluate false corrections as well as missed errors. Keep semantic
@@ -113,8 +117,10 @@ feedback, not an automatic replacement of the learner's sentence.
 - VM/runtime owner: verify a reachable local adapter contract, response schema,
   cancellation and measured latency on synthetic text; return evidence without
   editing web/iPad files. No deployment or model-quality claim is implied.
-- Existing JDialogs owner: identify the rubric revision and reviewed examples
-  that cover the acceptance cases above. Do not duplicate its N5 production.
+- JDialogs coordinator (`jdialogs-codex:0`): identify one content owner and
+  return the rubric revision and reviewed examples covering the acceptance
+  cases above. The earlier N5-batch reference remains unverified, not a
+  prerequisite for preparing this bounded sentence-specific slice.
 
 The first consumer proof is the same reviewed fixture producing the same
 feedback and retry behavior on web and iPad, including the unavailable path.
