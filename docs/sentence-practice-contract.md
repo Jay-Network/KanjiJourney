@@ -1,6 +1,6 @@
 # Sentence Practice: First Integration Slice
 
-Status: proposed contract, not a shipped feature or a validated grader.
+Status: validators implemented; no endpoint/UI or validated grader yet.
 Baseline: web 0.12.1; app 1.4.103. No deployment is authorized by this document.
 
 ## Scope
@@ -27,12 +27,13 @@ Request:
 {
   "schemaVersion": 1,
   "requestId": "client-generated-uuid",
-  "kanjiId": "catalogue-id",
+  "kanjiId": 42,
   "sentence": "learner text"
 }
 ```
 
 - Resolve the target character from the trusted catalogue, not a client prompt.
+- `kanjiId` is a positive safe integer, matching the existing `Kanji.id` type.
 - Accept one nonempty sentence, at most 200 Unicode code points and 8 KiB total
   request bytes. A valid sentence may contain more than one clause.
 - Check target-character presence deterministically before model inference.
@@ -64,6 +65,20 @@ Response envelope:
 suggested revision. Never synthesize a failed grade from a timeout or invalid
 model output. An uncertain response must not display an overall success state.
 The schema is a structural boundary, not evidence of semantic grading quality.
+
+## Implemented Boundary
+
+`web/lib/sentence-feedback.ts` validates both encoded envelopes (8 KiB), exact
+keys, schema version, UUID request binding, numeric catalogue IDs and Unicode
+code-point limits. Feedback is capped at 600 code points and optional revisions
+at 200. Rubric/model revisions must match server-configured values (up to 120
+code points); model revision may be null only when unavailable. Any uncertain
+check requires uncertain overall status, and vice versa. Unavailable carries
+neither checks nor a suggested revision. Late replies for another request or
+an edited draft are rejected without mutating the draft.
+
+Tests use synthetic transport fixtures, not Japanese evaluation examples.
+No route imports this module yet; the web 0.12.1 release remains unchanged.
 
 ## Client States
 
