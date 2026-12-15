@@ -47,7 +47,7 @@ Response envelope:
 {
   "schemaVersion": 1,
   "requestId": "matching-request-uuid",
-  "status": "feedback",
+  "status": "uncertain",
   "checks": {
     "kanjiUse": "ok",
     "grammar": "uncertain",
