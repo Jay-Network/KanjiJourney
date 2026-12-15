@@ -1,4 +1,7 @@
 [
+  { "version": "0.12.2", "date": "2026-12-14", "items": [
+    "Owner page: improved delivery of private support messages and replies."
+  ] },
   { "version": "0.12.1", "date": "2026-12-14", "items": [
     "Brush practice unlocks when a kanji reaches level 2. Practice stroke endings with a stylus or Apple Pencil; a note appears for other input.",
     "Browse & Flashcards and Kana Reference stay under Reference, keeping games and your album up front."

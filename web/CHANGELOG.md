@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.12.2 — 2026-12-14
+
+- Version marker for the private admin-chat routing release, deployed separately by the hosting owner (chat handoff ec7ec93). Retains the Brush and quieter Home changes from 0.12.1. This entry is not proof that the service release is live.
+- Add inactive sentence input/feedback validators and synthetic boundary tests. No sentence-practice screen, endpoint, model grader, or grading-quality claim is enabled.
+
 ## 0.12.1 — 2026-12-14
 
 - Integrate the existing Brush calligraphy mode: unlock at kanji level 2, check stroke endings, and show a stylus note on unsupported input. Includes the quieter Home with Browse & Flashcards and Kana Reference under Reference.
