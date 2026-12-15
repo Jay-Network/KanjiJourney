@@ -50,6 +50,9 @@ Text on accent is `#FFFDF7`. Contrast: ink on paper 12.6:1, muted on paper 5.2:1
 
 ## Order of work
 
+- Home keeps games and collection prominent. Browse, flashcards and kana reference sit inside a
+  collapsed **Reference** disclosure, on web and iOS (Jay's admin request, 2026-12-14).
+
 1. Home on all three (Android Main tab, iPad Home, website home), shown to Jay side by side at 390 px.
 2. Then Study, Play, Collect, the round screens and results, in that order.
 3. Dark mode comes back later as a second set of the same tokens.

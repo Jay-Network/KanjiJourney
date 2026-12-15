@@ -7,6 +7,8 @@ import { gainXp, growthText, questionFor, rarity, RARITIES, readCollection, trai
 import styles from "./album.module.css";
 import WritingPractice from "./writing-practice";
 import FreehandPractice from "./freehand-practice";
+import CalligraphyPractice from "./calligraphy-practice";
+import { CALLIGRAPHY_LEVEL } from "@/lib/calligraphy";
 import { strokePaths } from "@/lib/writing";
 import SpeakingPractice from "./speaking-practice";
 import { BOOKS_URL } from "@/lib/speaking";
@@ -60,7 +62,7 @@ function AlbumSet({ set }: { set: Set }) {
   const [ready, setReady] = useState(false);
   const [saveError, setSaveError] = useState("");
   const [encounter, setEncounter] = useState<Encounter | null>(null);
-  const [writing, setWriting] = useState<{ kanji: AlbumKanji; free: boolean } | null>(null);
+  const [writing, setWriting] = useState<{ kanji: AlbumKanji; free: boolean; brush?: boolean } | null>(null);
   const [speaking, setSpeaking] = useState<AlbumKanji | null>(null);
   const [newCatch, setNewCatch] = useState<string | null>(null);
   const practiceRound = useRef(0);
@@ -281,6 +283,9 @@ function AlbumSet({ set }: { set: Set }) {
           </div>
           {item.guidedClean && strokePaths(k.strokeSvg).length === k.strokeCount && <button className={styles.readAction} type="button"
             onClick={() => setWriting({ kanji: k, free: true })} aria-label={`Free hand ${k.literal}`}>Free hand</button>}
+          {item.level >= CALLIGRAPHY_LEVEL && k.strokeTypes?.length === k.strokeCount && strokePaths(k.strokeSvg).length === k.strokeCount &&
+            <button className={styles.readAction} type="button" onClick={() => setWriting({ kanji: k, free: false, brush: true })}
+              aria-label={`Brush ${k.literal}`}>Brush 筆</button>}
           {k.exampleWord ? <button className={styles.readAction} type="button" onClick={() => setSpeaking(k)}
             aria-label={`Say and read ${k.literal}`}>Say &amp; read</button>
             : <a className={styles.readAction} href={BOOKS_URL} target="_blank" rel="noopener noreferrer"
@@ -290,7 +295,15 @@ function AlbumSet({ set }: { set: Set }) {
     </div>
     <p className={styles.note}>A little practice, one kanji at a time.</p>
     <dialog ref={writingDialog} className={styles.dialog} aria-labelledby="writing-title" onCancel={() => setWriting(null)} onClose={() => setWriting(null)}>
-      {writing && (writing.free ? <FreehandPractice key={`${writing.kanji.literal}-free`} kanji={writing.kanji}
+      {writing?.brush && <CalligraphyPractice key={`${writing.kanji.literal}-brush`} kanji={writing.kanji}
+        onClose={() => setWriting(null)} onComplete={grade => {
+          const literal = writing.kanji.literal, previousLevel = collection[literal].level;
+          if (grade.points > 0) saveStats(addPoints(statsRef.current, grade.points));
+          if (!grade.passed) return "";
+          const item = save(literal, undefined, 20);
+          return growthText(literal, previousLevel, item.level);
+        }} />}
+      {writing && !writing.brush && (writing.free ? <FreehandPractice key={`${writing.kanji.literal}-free`} kanji={writing.kanji}
         onClose={() => setWriting(null)} onGuided={() => setWriting({ ...writing, free: false })} onComplete={() => {
           const literal = writing.kanji.literal, previousLevel = collection[literal].level;
           const item = save(literal, undefined, 30);

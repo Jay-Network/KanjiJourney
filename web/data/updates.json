@@ -1,4 +1,11 @@
 [
+  { "version": "0.12.1", "date": "2026-12-14", "items": [
+    "Brush practice unlocks when a kanji reaches level 2. Practice stroke endings with a stylus or Apple Pencil; a note appears for other input.",
+    "Browse & Flashcards and Kana Reference stay under Reference, keeping games and your album up front."
+  ] },
+  { "version": "0.11.2", "date": "2026-12-14", "items": [
+    "A quieter home: Browse & Flashcards and Kana Reference now sit under Reference. Your games and album stay up front."
+  ] },
   { "version": "0.11.1", "date": "2026-12-14", "items": [
     "Owner page: the chat is one conversation about the whole app; the Android and the iPad + website team both read every message."
   ] },

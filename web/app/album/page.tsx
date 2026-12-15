@@ -5,6 +5,7 @@ import type { AlbumKanji } from "@/lib/collection";
 import type { JlptLevel } from "@/lib/types";
 import practiceSet from "@/data/practice-set-a.json";
 import extra from "@/data/kanji/extra.json";
+import strokeTypes from "@/data/kanji/stroke-types.json";
 
 export const metadata = { title: "My Kanji Album — KanjiJourney" };
 
@@ -19,6 +20,7 @@ export default function AlbumPage() {
     onReadings: k.onReadings, kunReadings: k.kunReadings,
     strokeSvg: k.strokeSvg,
     exampleWord: exampleFor(k, words, knownLevels),
+    strokeTypes: (strokeTypes as Record<string, string[]>)[k.literal],
   });
   const index = new Map(all.map(k => [k.literal, k]));
   return <Album sets={[

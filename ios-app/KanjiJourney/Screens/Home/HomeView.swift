@@ -347,6 +347,7 @@ private struct HomeViewContent: View {
 /// The actual HomeView body extracted to avoid the init problem.
 private struct HomeViewBody: View {
     @ObservedObject var viewModel: HomeViewModel
+    @State private var isReferenceExpanded = false
     let navigateTo: (NavRoute) -> Void
 
     var body: some View {
@@ -382,20 +383,9 @@ private struct HomeViewBody: View {
                 Spacer().frame(height: 12)
                 kanjiStudyModesSection(state: state)
                 Spacer().frame(height: 8)
-                flashcardCollectionRow(state: state)
+                collectionButton(state: state)
                 Spacer().frame(height: 16)
-                mainTabSelector(state: state)
-
-                if state.selectedMainTab == .kanji {
-                    Spacer().frame(height: 4)
-                    sortModeTabs(state: state)
-                    Spacer().frame(height: 4)
-                    filterTabs(state: state)
-                }
-
-                sectionTitle(state: state).padding(.top, 4)
-                Spacer().frame(height: 8)
-                contentGrid(state: state)
+                referenceSection(state: state)
                 Spacer().frame(height: 16)
             }
             .padding(16)
@@ -610,21 +600,41 @@ private struct HomeViewBody: View {
         }
     }
 
-    private func flashcardCollectionRow(state: HomeUiState) -> some View {
-        HStack(spacing: 8) {
-            Button(action: { navigateTo(.flashcards) }) {
-                GlassCard(borderColor: KanjiJourneyTheme.coinGold.opacity(0.28)) {
-                    Text(state.flashcardDeckCount > 0 ? "Flashcards (\(state.flashcardDeckCount))" : "Flashcards")
-                        .font(GlassTypography.labelLarge).foregroundColor(KanjiJourneyTheme.coinGold).frame(maxWidth: .infinity).frame(height: 48)
-                }
-            }
-            Button(action: { navigateTo(.collection) }) {
-                GlassCard(borderColor: Color(hex: 0x9C27B0).opacity(0.40)) {
-                    Text("Collection \(state.collectedKanjiCount)/\(state.totalKanjiInGrades)")
-                        .font(GlassTypography.labelLarge).foregroundColor(GlassColors.textPrimary).frame(maxWidth: .infinity).frame(height: 48)
-                }
+    private func collectionButton(state: HomeUiState) -> some View {
+        Button(action: { navigateTo(.collection) }) {
+            GlassCard(borderColor: Color(hex: 0x9C27B0).opacity(0.40)) {
+                Text("Collection \(state.collectedKanjiCount)/\(state.totalKanjiInGrades)")
+                    .font(GlassTypography.labelLarge).foregroundColor(GlassColors.textPrimary).frame(maxWidth: .infinity).frame(height: 48)
             }
         }
+    }
+
+    private func referenceSection(state: HomeUiState) -> some View {
+        DisclosureGroup(isExpanded: $isReferenceExpanded) {
+            VStack(alignment: .leading, spacing: 8) {
+                Button(action: { navigateTo(.flashcards) }) {
+                    GlassCard(borderColor: KanjiJourneyTheme.coinGold.opacity(0.28)) {
+                        Text(state.flashcardDeckCount > 0 ? "Flashcards (\(state.flashcardDeckCount))" : "Flashcards")
+                            .font(GlassTypography.labelLarge).foregroundColor(KanjiJourneyTheme.coinGold).frame(maxWidth: .infinity).frame(height: 48)
+                    }
+                }
+                mainTabSelector(state: state)
+                if state.selectedMainTab == .kanji {
+                    sortModeTabs(state: state)
+                    filterTabs(state: state)
+                }
+                sectionTitle(state: state)
+                contentGrid(state: state)
+            }
+            .padding(.top, 8)
+        } label: {
+            Label("Reference", systemImage: "book.closed")
+                .font(GlassTypography.labelLarge)
+                .foregroundColor(GlassColors.textSecondary)
+                .frame(minHeight: 44)
+        }
+        .tint(GlassBrand.current)
+        .accessibilityIdentifier("home-reference")
     }
 
     private func mainTabSelector(state: HomeUiState) -> some View {

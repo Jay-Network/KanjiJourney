@@ -36,3 +36,12 @@
 @keyframes demonstrate { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 @media (prefers-reduced-motion: reduce) { .shake, .correction { animation: none; } }
+/* Brush (calligraphy) mode */
+.penNote { margin: -8px 0 12px; padding: 8px 10px; border: 1px solid var(--accent); border-radius: 3px; font-size: 13px; line-height: 1.5; text-align: left; color: var(--ink); background: var(--card); }
+.board .brushGuide { stroke: var(--ink); stroke-opacity: .1; stroke-width: 5; }
+.brushInk line { stroke: var(--ink); }
+.endings { margin: 10px 0 4px; padding: 0; list-style: none; text-align: left; font-size: 14px; border-top: 1px solid var(--line); }
+.endings li { display: grid; grid-template-columns: 26px 70px 1fr; gap: 8px; align-items: center; min-height: 36px; border-bottom: 1px solid var(--line); }
+.endingNo { color: var(--muted); font-size: 12px; text-align: center; }
+.endingRight span:last-child { color: #315b3b; font-weight: 600; }
+.endingWrong span:last-child { color: var(--accent); }

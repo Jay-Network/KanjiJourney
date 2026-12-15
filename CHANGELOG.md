@@ -1,5 +1,13 @@
 # KanjiJourney Changelog
 
+## 1.4.103 — 2026-12-14
+
+- Web 0.12.1 integrates the existing Brush calligraphy mode with the Home declutter. Brush unlocks at kanji level 2 and checks stroke endings, with a stylus note for unsupported input. The native iPad change in this release is the Home declutter; native Brush is not included.
+
+## 1.4.102 — 2026-12-14
+
+- Home declutter (admin request 8): web 0.11.2 moves Browse & Flashcards and Kana Reference under a collapsed Reference section. iPad/iPhone Home puts its flashcards and kanji/kana/radical browser under the same disclosure, while keeping collection and practice actions visible.
+
 ## 1.4.101 — 2026-12-14
 
 - docs/DESIGN.md: one look for KanjiJourney on phone, iPad and web (Jay 12-14: "They should always look the same. Merge. Take good parts from both."): the website's paper-and-ink colours, fonts and kanji faces with the app's game parts. Android (jworks:44) and website + iPad (jworks:47) follow it; Home first.

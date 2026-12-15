@@ -2,9 +2,7 @@ import Link from "next/link";
 
 const activities = [
   { href: "/quiz?level=5", glyph: "漢", title: "Kanji Quiz", note: "Practice readings and meanings." },
-  { href: "/browse?level=5", glyph: "覧", title: "Browse & Flashcards", note: "Turn a card. See what you remember." },
   { href: "/vocabulary?level=5", glyph: "語", title: "Vocabulary", note: "Find a word and its reading." },
-  { href: "/kana", glyph: "あ", title: "Kana Reference", note: "Hiragana and katakana, side by side." },
   { href: "/radicals", glyph: "部", title: "Radicals", note: "Explore the parts that make a kanji." },
 ];
 
@@ -30,6 +28,13 @@ export default function Home() {
           <span className="text-muted" aria-hidden="true">→</span>
         </Link>)}
       </nav>
+      <details className="mt-6 border-b border-line text-sm">
+        <summary className="min-h-11 py-3 font-semibold text-muted">Reference</summary>
+        <nav aria-label="Reference" className="flex flex-col pb-3 pl-4">
+          <Link href="/browse?level=5" className="flex min-h-11 items-center py-2 hover:text-accent">Browse &amp; Flashcards</Link>
+          <Link href="/kana" className="flex min-h-11 items-center py-2 hover:text-accent">Kana Reference</Link>
+        </nav>
+      </details>
       <details className="mt-8 text-sm text-muted">
         <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="About KanjiJourney">i</summary>
         <p className="my-3">No account needed. Your progress is saved in this browser.</p>

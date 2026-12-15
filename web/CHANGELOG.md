@@ -1,5 +1,13 @@
 # KanjiJourney Web changelog
 
+## 0.12.1 — 2026-12-14
+
+- Integrate the existing Brush calligraphy mode: unlock at kanji level 2, check stroke endings, and show a stylus note on unsupported input. Includes the quieter Home with Browse & Flashcards and Kana Reference under Reference.
+
+## 0.11.2 — 2026-12-14
+
+- Home: move Browse & Flashcards and Kana Reference out of the main activity list into a collapsed Reference section. The existing pages and saved progress remain available.
+
 ## 0.11.1 — 2026-12-14
 
 - Admin chat is one conversation about the whole app (Jay 12-14 04:1x: "Why does the KanjiJourney agent chat involve device specific agents only? I want to talk about the app in general of course. Both versions need to be synchronized"). No device choice: every message goes to both KanjiJourney agents (Android, iPad + website), who answer together and keep both versions in sync. Heading "Talk with the KanjiJourney team".

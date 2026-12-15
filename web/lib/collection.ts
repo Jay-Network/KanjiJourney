@@ -1,7 +1,7 @@
 import type { Kanji } from "./types";
 import type { ExampleWord } from "./speaking";
 
-export type AlbumKanji = Kanji & { exampleWord?: ExampleWord };
+export type AlbumKanji = Kanji & { exampleWord?: ExampleWord; strokeTypes?: string[] };
 export type CollectedKanji = { level: number; xp: number; guidedClean?: true };
 export type Collection = Record<string, CollectedKanji>;
 export const RARITIES = {
