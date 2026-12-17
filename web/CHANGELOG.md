@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.24.0 — 2026-12-17
+
+- Placement test at /placement (Android's placement test on the web; the last item of the gap list for Jay's 12-15 "Can you update the web version?"): Hiragana, Katakana, then kanji N5 to N1 (the web sorts kanji by JLPT level, so these replace Android's school grades). Five four-choice questions a stage (kana: the reading; kanji: the meaning), 4 right passes, the first stage missed ends the test. The result names the level, lists each stage, and links to the Kanji Quiz one level above (kana only: N5). Saved in this browser (kanjijourney-placement-v1). Linked from the Kanji Quiz start ("Not sure which level? Find your level"). Rules in lib/placement.ts with tests.
+
 ## 0.23.0 — 2026-12-17
 
 - Review at /review (Android's spaced-review flashcards on the web; gap list for Jay's 12-15 "Can you update the web version?"): the kanji the player caught in the album come back on a schedule. Front: the kanji; tap: meaning, readings and a checked example sentence when the stock has one. Again (back today, at the end of the session), Good (one box up), Easy (two up); boxes wait 0, 1, 3, 7, 14, 30, 60 days. Due cards first (most overdue first), then up to 5 never-reviewed kanji a day, at most 15 a session. States in this browser (kanjijourney-review-v1). The Home level card shows "Review: N kanji today" or "All caught up"; review time counts as study time. Rules in lib/srs.ts with tests.

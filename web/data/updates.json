@@ -1,4 +1,8 @@
 [
+  { "version": "0.24.0", "date": "2026-12-17", "items": [
+    "New: Find your level. A short test from hiragana and katakana up to N1 kanji tells you where to start.",
+    "Open it from the Kanji Quiz: Not sure which level?"
+  ] },
   { "version": "0.23.0", "date": "2026-12-17", "items": [
     "New: Review. The kanji you caught come back just before you would forget them.",
     "Answer Again, Good or Easy: the better you know a kanji, the longer it waits. Find it on the level card on Home."

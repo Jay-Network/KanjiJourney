@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.116 — 2026-12-17
+
+- Web 0.24.0: placement test on the website (kana, then N5 to N1). With it the website has every item of the 12-16 gap list against Android 1.4.103. Android and iPad are unchanged in this release.
+
 ## 1.4.115 — 2026-12-17
 
 - Web 0.23.0: Review (spaced repetition of the kanji you caught) on the website. Android and iPad are unchanged in this release.

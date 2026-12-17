@@ -139,6 +139,7 @@ export default function QuizClient({
         </details>
 
         <LevelPicker current={level} />
+        <Link href="/placement" className="inline-flex min-h-11 items-center text-sm text-accent">Not sure which level? Find your level →</Link>
 
 
       </div>
