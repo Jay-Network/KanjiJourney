@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.104 — 2026-12-17
+
+- Web 0.13.0: Battle mode v1 on the website (Jay 12-16: "I need battle mode with decks"). Pick a deck of up to three of your own kanji, battle Sprout, Lantern or Storm; every strike is a kanji question (meaning, reading, or writing with the brush). No coins. Android and iPad are unchanged in this release.
+
 ## 1.4.103 — 2026-12-14
 
 - Web 0.12.1 integrates the existing Brush calligraphy mode with the Home declutter. Brush unlocks at kanji level 2 and checks stroke endings, with a stylus note for unsupported input. The native iPad change in this release is the Home declutter; native Brush is not included.

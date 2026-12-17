@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const activities = [
+  { href: "/battle", glyph: "", title: "Battle", note: "Build a deck and battle a rival." },
   { href: "/quiz?level=5", glyph: "漢", title: "Kanji Quiz", note: "Practice readings and meanings." },
   { href: "/vocabulary?level=5", glyph: "語", title: "Vocabulary", note: "Find a word and its reading." },
   { href: "/radicals", glyph: "部", title: "Radicals", note: "Explore the parts that make a kanji." },
@@ -23,7 +24,9 @@ export default function Home() {
       </Link>
       <nav aria-label="Practice activities">
         {activities.map(a => <Link key={a.href} href={a.href} className="group flex items-center gap-5 border-b border-line py-5">
-          <span className="font-kanji w-10 shrink-0 text-center text-3xl" aria-hidden="true">{a.glyph}</span>
+          {a.glyph ? <span className="font-kanji w-10 shrink-0 text-center text-3xl" aria-hidden="true">{a.glyph}</span>
+            : <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 35L25 15M31 35L15 15" /><path d="M23 13Q26 7 32 3Q31 11 27 17ZM17 13Q14 7 8 3Q9 11 13 17Z" fill="currentColor" /></svg>}
           <div className="flex-1"><h2 className="font-semibold group-hover:text-accent">{a.title}</h2><p className="mt-1 text-sm text-muted">{a.note}</p></div>
           <span className="text-muted" aria-hidden="true">→</span>
         </Link>)}

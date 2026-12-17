@@ -1,0 +1,89 @@
+/* Battle mode v1. Paper and ink (docs/DESIGN.md): card colour, 1 px lines, seal-red accent, no shadows. */
+.page { flex: 1; background: var(--paper); color: var(--ink); }
+.shell { max-width: 560px; margin: 0 auto; padding: 22px 16px 40px; }
+.heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.heading h1 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+.heading a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; color: var(--muted); font-size: 20px; }
+.lead { margin: 2px 0 14px; color: var(--muted); font-size: 14px; }
+.block { margin-top: 18px; }
+.block h2 { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+.block h2 span { font-weight: 400; color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 8px; margin-top: 8px; }
+.tabs button, .pick, .rival { min-height: 44px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); }
+.tabs button { padding: 6px 14px; font-size: 14px; }
+.tabs button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+.deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; max-height: 292px; overflow-y: auto; }
+.pick { display: flex; flex-direction: column; align-items: center; padding: 8px 4px 6px; }
+.pick[aria-pressed="true"] { border: 2px solid var(--accent); padding: 7px 3px 5px; }
+.pick[disabled] { opacity: .45; }
+.pickGlyph { font-family: var(--font-kanji); font-size: 38px; line-height: 1.15; }
+.pickMeta { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.pickIn { font-size: 11px; font-weight: 600; color: var(--accent); min-height: 17px; }
+.rivals { display: grid; gap: 8px; margin-top: 8px; }
+.rival { display: flex; align-items: center; gap: 12px; padding: 8px 12px; text-align: left; }
+.rival[aria-pressed="true"] { border: 2px solid var(--accent); padding: 7px 11px; }
+.rival strong { font-size: 16px; color: var(--ink); }
+.rival span { display: block; font-size: 13px; color: var(--muted); }
+.mark { width: 34px; height: 34px; flex: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.go { display: block; width: 100%; min-height: 52px; margin-top: 18px; padding: 10px 12px; border-radius: 3px; background: var(--accent); color: var(--card); font-size: 17px; font-weight: 600; }
+.go:disabled { opacity: .45; }
+.plain { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+.empty { margin-top: 18px; padding: 18px 16px; border: 1px solid var(--line); background: var(--card); text-align: center; }
+.empty p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+.info { margin-top: 16px; font-size: 12px; color: var(--muted); }
+.info p { margin: 6px 0; line-height: 1.6; }
+
+/* The fight */
+.side { border: 1px solid var(--line); background: var(--card); padding: 10px 12px; }
+.sideTop { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); }
+.sideTop strong { color: var(--ink); font-size: 14px; }
+.team { display: inline-flex; gap: 6px; font-family: var(--font-kanji); font-size: 17px; color: var(--ink); }
+.team .out { color: var(--line); text-decoration: line-through; }
+.team .now { border-bottom: 2px solid var(--accent); }
+.fighter { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+.glyph { position: relative; display: inline-block; font-family: var(--font-kanji); font-size: 58px; line-height: 1.1; min-width: 70px; text-align: center; }
+.face { position: absolute; width: 26px; height: 17px; right: -8px; bottom: 2px; fill: var(--ink); transform: rotate(-6deg); }
+.face path { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; }
+.stats { flex: 1; min-width: 0; }
+.stats p { font-size: 12px; color: var(--muted); }
+.hp { display: block; appearance: none; width: 100%; height: 8px; margin: 5px 0 3px; border: 1px solid var(--ink); border-radius: 0; overflow: hidden; background: var(--paper); }
+.hp::-webkit-progress-bar { background: var(--paper); }
+.hp::-webkit-progress-value { background: var(--accent); transition: width .35s ease-out; }
+.hp::-moz-progress-bar { background: var(--accent); }
+.mine .hp::-webkit-progress-value { background: var(--ink); }
+.mine .hp::-moz-progress-bar { background: var(--ink); }
+.vs { text-align: center; font-size: 12px; color: var(--muted); margin: 5px 0; }
+.panel { margin-top: 12px; }
+.panel h2 { font-size: 16px; font-weight: 600; text-align: center; margin-bottom: 8px; }
+.moves { display: grid; gap: 8px; }
+.move { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: 3px; background: var(--card); text-align: left; }
+.move strong { display: block; font-size: 15px; color: var(--ink); }
+.move span { font-size: 12px; color: var(--muted); }
+.move b { flex: none; font-size: 13px; color: var(--accent); }
+.move:disabled { border-color: var(--line); opacity: .5; }
+.brush { border: 2px solid var(--accent); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choices button { min-height: 52px; padding: 8px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); font-size: 15px; }
+.japanese button { font-family: var(--font-kanji); font-size: 19px; }
+.padControls { display: flex; gap: 8px; margin-top: 8px; }
+.padControls button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.padControls button:disabled { opacity: .45; }
+.padControls .strike { background: var(--accent); border-color: var(--accent); color: var(--card); font-weight: 600; flex: 1.4; }
+.log { border: 1px solid var(--line); background: var(--card); padding: 10px 12px; }
+.log p { font-size: 15px; line-height: 1.7; }
+.log .good { font-weight: 600; }
+.log .bad { color: var(--accent); font-weight: 600; }
+.result { margin-top: 18px; padding: 22px 16px; border: 1px solid var(--ink); background: var(--card); text-align: center; }
+.result h2 { font-size: 26px; font-weight: 600; }
+.result > p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.grown { margin: 14px 0 2px; padding: 0; list-style: none; border-top: 1px solid var(--line); text-align: left; }
+.grown li { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.grown span { font-family: var(--font-kanji); font-size: 24px; width: 34px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .hp::-webkit-progress-value { transition: none; } }
+.pad { max-width: 264px; margin: 0 auto; }
+.count { margin-top: 6px; text-align: center; font-size: 12px; color: var(--muted); }
+.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.panel h2:focus, .result h2:focus { outline: none; }
+/* Start stays in reach however long the deck list is. */
+.startBar { position: sticky; bottom: 0; margin-top: 10px; padding: 8px 0 12px; background: var(--paper); }
+.startBar .go { margin-top: 0; }

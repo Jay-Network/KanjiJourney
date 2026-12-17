@@ -9,6 +9,7 @@
 
 - **Version**: v1.4.71 (Android tester APK 1.4.70, versionCode 18: CI build of 8631fbf re-signed with the testers' debug key, agent-text/jworks-44/apk/KanjiJourney-1.4.70-debug.apk; Jay's Z Flip has 1.4.53 since 12-12; versionName comes from the VERSION file, BUG-016).
 - **Platforms**: Android (Kotlin) + iOS/iPad (SwiftUI via KMP + SKIE)
+- **Website** (`web/`, kanji.tutoringjay.com): web 0.13.0 adds Battle mode v1 at /battle (deck of up to 3 of your own kanji vs Sprout, Lantern or Storm; every strike is a kanji question; no coins). Friends and real-player battles are v2. Next web releases: quiz writing bonus, level/XP/streak card, Learning Path (gap list 12-16).
 - **CI Build**: android-build.yml — verified green as of 2026-07-23 (all 3 jobs: debug, unit tests, release AAB w/ keystore)
 - **Branch**: main
 - **Stage**: Beta, sideload-only: new builds reach Jay's Pixel and Z Flip from the fleet's update feed over adb when the phone is idle (jayhub:32, 12-14). A Play Console developer account exists (jworks:42 registered 4 packages 12-09; 1_jworks/A_ai/6_Apps/docs/PLAY-REGISTRATION-CHECKLIST.md); KanjiJourney is on no Play track yet. Tester count: **UNVERIFIED — do not treat any number as fact until confirmed by the TutoringJay-portal owner.** The prior "4 students" figure is dated 2026-03-30 and became load-bearing on a 2026-07-27 J-Coin hostname cutover before anyone could confirm it; flagged to Jay, tracked as jworks:44 task #19.

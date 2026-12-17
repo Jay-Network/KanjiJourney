@@ -1,5 +1,14 @@
 # KanjiJourney Web changelog
 
+## 0.13.0 — 2026-12-17
+
+- New: Battle mode v1 at /battle, with an entry on Home (Jay 12-16: "I need battle mode with decks"; 12-14: "practice battling with AI at different levels, by picking kanjis as their team"). The player picks a deck of up to three kanji from their own album (N5 or Practice set A; the strongest are offered first) and one of three original rivals: Sprout (easy), Lantern (medium), Storm (hard).
+- Every strike is a kanji question. Meaning strike and Reading strike ask about the rival's kanji and land once on each; Brush strike is writing your own kanji stroke by stroke on its outline, for double power, and never runs out. A wrong answer misses and shows the right one.
+- For a player who cannot draw (keyboard, screen reader): the Brush screen offers a reading question about their own kanji instead, at half the brush's power, so every battle can be finished.
+- Level and rarity shape health and power (same rarity and level rules as the album). After a battle every deck kanji grows: 15 XP for a win, 5 for a loss, saved to the album and synced like any other practice. No coins.
+- Rules are in lib/battle.ts with unit tests; lib/quiz-bonus.ts (stroke-order and free-writing grading for the coming quiz bonus) is included with tests but no quiz screen uses it yet.
+- Not in v1: friends and battles between real players.
+
 ## 0.12.2 — 2026-12-14
 
 - Version marker for the private admin-chat routing release, deployed separately by the hosting owner (chat handoff ec7ec93). Retains the Brush and quieter Home changes from 0.12.1. This entry is not proof that the service release is live.

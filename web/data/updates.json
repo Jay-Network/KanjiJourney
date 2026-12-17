@@ -1,4 +1,9 @@
 [
+  { "version": "0.13.0", "date": "2026-12-17", "items": [
+    "New: Battle. Pick up to three of your own kanji as a deck and battle a rival: Sprout, Lantern or Storm.",
+    "Every strike is a kanji question: say the meaning, choose a reading, or write your kanji with the brush for double power.",
+    "Higher-level and rarer kanji are stronger, and every kanji in your deck grows after a battle."
+  ] },
   { "version": "0.12.2", "date": "2026-12-14", "items": [
     "Owner page: improved delivery of private support messages and replies."
   ] },
