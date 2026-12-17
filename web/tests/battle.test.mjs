@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { DECK_SIZE, RIVALS, MOVES, BATTLE_XP, strength, fighter, suggestDeck, validDeck, rivalTeam, newBattle,
-  canUse, playerStrike, rivalStrike, growDeck } = require('../.test-build/battle.js');
+  canUse, playerStrike, rivalStrike, rivalWrites, rivalWantsBrush, rivalBrush, growDeck } = require('../.test-build/battle.js');
 const { difficultyOrder } = require('../.test-build/challenge.js');
 
 const n5 = JSON.parse(readFileSync(new URL('../data/kanji/n5.json', import.meta.url)));
@@ -78,34 +78,42 @@ test('a right answer hits for power x the move; a wrong answer misses', () => {
   assert.ok(MOVES.write.multiplier > MOVES.reading.multiplier && MOVES.reading.multiplier > MOVES.meaning.multiplier);
 });
 
-test('a landed choice strike is spent on that rival kanji; a miss is not; the brush never runs out', () => {
+test('meaning and reading strikes can be used every turn; the Brush strike once per battle, landed or not', () => {
   let battle = start();
   assert.ok(canUse(battle, 'meaning') && canUse(battle, 'reading') && canUse(battle, 'write'));
-  battle = playerStrike(battle, 'meaning', false).battle;
-  assert.ok(canUse(battle, 'meaning'), 'a miss can be tried again');
   battle = playerStrike(battle, 'meaning', true).battle;
-  assert.equal(canUse(battle, 'meaning'), false);
-  const again = playerStrike(battle, 'meaning', true);
-  assert.equal(again.damage, 0, 'a spent strike does nothing');
-  battle = playerStrike(battle, 'write', true).battle;
-  assert.ok(canUse(battle, 'write'));
+  assert.ok(canUse(battle, 'meaning'), 'a landed meaning strike can be used again');
+  battle = playerStrike(battle, 'write', false).battle;
+  assert.equal(canUse(battle, 'write'), false, 'a blocked brush is still used up');
+  assert.equal(playerStrike(battle, 'write', true).damage, 0, 'a second brush does nothing');
+  let other = playerStrike(start(), 'write', true);
+  assert.equal(other.damage, Math.round(other.battle.player[0].power * 2));
+  assert.equal(canUse(other.battle, 'write'), false);
+  assert.ok(canUse(other.battle, 'reading'));
 });
 
-test('recall needs no drawing, never runs out, and is half as strong as the brush', () => {
-  let battle = start();
-  const power = battle.player[0].power;
-  assert.equal(MOVES.recall.multiplier * 2, MOVES.write.multiplier);
-  const hit = playerStrike(battle, 'recall', true);
-  assert.equal(hit.damage, power);
-  battle = hit.battle;
-  assert.ok(canUse(battle, 'recall'), 'a landed recall can be used again');
-  assert.deepEqual(battle.spent, []);
-  assert.equal(playerStrike(battle, 'recall', false).damage, 0);
-  // With both choice strikes spent and no brush, the battle can still be finished.
-  battle = playerStrike(playerStrike(battle, 'meaning', true).battle, 'reading', true).battle;
-  let guard = 0;
-  while (!battle.over && guard++ < 60) battle = playerStrike(battle, 'recall', true).battle;
-  assert.equal(battle.over, 'won');
+test('the rival writes the player kanji as well as its accuracy says; stronger rivals write better', () => {
+  assert.equal(rivalWrites(sprout, () => 0), true);
+  assert.equal(rivalWrites(sprout, () => .99), false);
+  assert.equal(rivalWrites(sprout, () => sprout.accuracy), false);
+  const rate = r => { const random = seeded(4); let n = 0; for (let i = 0; i < 2000; i++) if (rivalWrites(r, random)) n++; return n / 2000; };
+  assert.ok(rate(storm) > rate(lantern) && rate(lantern) > rate(sprout));
+});
+
+test('the rival keeps its Brush strike until its kanji is at half health, then uses it once; writing it right blocks it', () => {
+  let battle = start([1, 1, 1]);
+  assert.equal(rivalWantsBrush(battle), false, 'full health: not yet');
+  while (battle.rival[0].hp * 2 > battle.rival[0].maxHp) battle = playerStrike(battle, 'meaning', true).battle;
+  assert.equal(rivalWantsBrush(battle), true);
+  const blocked = rivalBrush(battle, true);
+  assert.equal(blocked.damage, 0);
+  assert.equal(blocked.battle.player[0].hp, battle.player[0].hp);
+  assert.equal(blocked.battle.turn, battle.turn + 1);
+  assert.equal(rivalWantsBrush(blocked.battle), false, 'only once');
+  assert.equal(rivalBrush(blocked.battle, false).damage, 0, 'a second one does nothing');
+  const hit = rivalBrush(battle, false);
+  assert.equal(hit.damage, battle.rival[0].power * 2);
+  assert.equal(hit.battle.player[0].hp, Math.max(0, battle.player[0].hp - hit.damage));
 });
 
 test('a fainted rival kanji brings the next one and every strike back; the last one wins the battle', () => {
@@ -113,16 +121,13 @@ test('a fainted rival kanji brings the next one and every strike back; the last 
   let guard = 0;
   while (!battle.over && guard++ < 50) {
     const before = battle.ri;
-    const strike = playerStrike(battle, 'write', true);
+    const strike = playerStrike(battle, 'reading', true);
     battle = strike.battle;
-    if (strike.fainted && !battle.over) {
-      assert.equal(battle.ri, before + 1);
-      assert.deepEqual(battle.spent, []);
-    }
+    if (strike.fainted && !battle.over) assert.equal(battle.ri, before + 1);
   }
   assert.equal(battle.over, 'won');
   assert.ok(battle.rival.every(f => f.hp === 0));
-  assert.equal(playerStrike(battle, 'write', true).damage, 0, 'nothing happens after the end');
+  assert.equal(playerStrike(battle, 'reading', true).damage, 0, 'nothing happens after the end');
 });
 
 test('the rival hits as often as its accuracy; the last fainted deck kanji loses the battle', () => {
@@ -138,20 +143,20 @@ test('the rival hits as often as its accuracy; the last fainted deck kanji loses
   assert.ok(battle.player.every(f => f.hp === 0));
 });
 
-test('whole battles end: a careful writer beats Sprout with level-1 kanji; never answering loses', () => {
+test('whole battles end: a player who answers right beats Sprout with level-1 kanji; never answering loses', () => {
   let wins = 0;
   for (let seed = 1; seed <= 40; seed++) {
     const random = seeded(seed);
     let battle = start(), turns = 0;
     while (!battle.over && turns++ < 200) {
-      battle = playerStrike(battle, 'write', true).battle;
+      battle = playerStrike(battle, canUse(battle, 'write') ? 'write' : 'reading', true).battle;
       if (!battle.over) battle = rivalStrike(battle, sprout, random).battle;
     }
     assert.ok(battle.over, 'the battle ends');
     assert.ok(turns <= 12, `a short fight (${turns} turns)`);
     if (battle.over === 'won') wins++;
   }
-  assert.ok(wins >= 36, `Sprout is beatable by writing well: ${wins}/40`);
+  assert.ok(wins >= 36, `Sprout is beatable by answering well: ${wins}/40`);
   let battle = start(), turns = 0;
   const random = seeded(3);
   while (!battle.over && turns++ < 500) {
@@ -161,14 +166,13 @@ test('whole battles end: a careful writer beats Sprout with level-1 kanji; never
   assert.equal(battle.over, 'lost');
 });
 
-test('level-1 kanji that only answer choice questions cannot finish Storm: writing and growing are needed', () => {
+test('level-1 kanji cannot finish Storm even answering every question right: growing is needed', () => {
   let losses = 0;
   for (let seed = 1; seed <= 30; seed++) {
     const random = seeded(seed);
     let battle = start([1, 1, 1], storm), turns = 0;
     while (!battle.over && turns++ < 300) {
-      const move = canUse(battle, 'reading') ? 'reading' : canUse(battle, 'meaning') ? 'meaning' : 'write';
-      battle = playerStrike(battle, move, move !== 'write').battle;
+      battle = playerStrike(battle, canUse(battle, 'write') ? 'write' : 'reading', true).battle;
       if (!battle.over) battle = rivalStrike(battle, storm, random).battle;
     }
     if (battle.over === 'lost') losses++;

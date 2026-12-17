@@ -1,4 +1,9 @@
 [
+  { "version": "0.17.0", "date": "2026-12-17", "items": [
+    "Battle: the Brush strike now makes your rival write your kanji. If it can't, you hit for double power. Once per battle.",
+    "Your rival has a Brush strike too: write its kanji to block it.",
+    "Meaning and reading strikes can be used every turn, with a new question each time."
+  ] },
   { "version": "0.16.1", "date": "2026-12-17", "items": [
     "Home: My Kanji Album shows how far you are in each set, N5 and Practice set A."
   ] },

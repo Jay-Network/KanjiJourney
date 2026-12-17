@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { questionFor, rarity, readCollection, type AlbumKanji, type Collection, type Question } from "@/lib/collection";
-import { BATTLE_XP, DECK_SIZE, MOVES, RIVALS, canUse, growDeck, newBattle, playerStrike, rivalStrike, rivalTeam,
+import { BATTLE_XP, DECK_SIZE, MOVES, RIVALS, canUse, growDeck, newBattle, playerStrike, rivalBrush, rivalStrike, rivalTeam,
+  rivalWantsBrush, rivalWrites,
   strength, suggestDeck, validDeck, type Battle as Fight, type Fighter, type MoveKind, type Rival, type RivalId } from "@/lib/battle";
-import { gradeOrder } from "@/lib/quiz-bonus";
+import { gradeFree } from "@/lib/quiz-bonus";
 import { samplePath, strokePaths, type Point } from "@/lib/writing";
 import { queueAlbumSync, syncAlbum, SYNCED_EVENT } from "@/lib/cloud";
 import type { AlbumSet } from "@/lib/album-sets";
@@ -17,7 +18,8 @@ import styles from "./battle.module.css";
 // screen: pick a deck from your own kanji, pick a rival, then every strike is a kanji question. No coins.
 
 type Line = { text: string; tone?: "good" | "bad" };
-type Step = { at: "move" } | { at: "ask"; move: "meaning" | "reading" | "recall"; question: Question } | { at: "write" }
+type Step = { at: "move" } | { at: "ask"; move: "meaning" | "reading"; question: Question }
+  | { at: "defend"; lines: Line[] }
   | { at: "log"; lines: Line[] };
 type Game = { rival: Rival; deck: string[]; fight: Fight; step: Step };
 type Outcome = { result: "won" | "lost"; rival: Rival; deck: string[]; turns: number; lines: Line[];
@@ -108,7 +110,7 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
   }, [key, set.kanji]);
 
   const byLiteral = useMemo(() => new Map(set.kanji.map(k => [k.literal, k])), [set.kanji]);
-  // The brush strike needs stroke data, so a kanji without it stays out of decks (rivals may still bring it).
+  // Brush strikes need stroke data (each side writes the other's kanji), so kanji without it stay out of both teams.
   const usable = useMemo(() => set.kanji.filter(k => { const n = strokePaths(k.strokeSvg).length; return n > 0 && n <= 30; }), [set.kanji]);
   const owned = useMemo(() => usable.filter(k => collection[k.literal])
     .map(k => ({ kanji: k, level: collection[k.literal].level, kind: rarity(k), ...strength(collection[k.literal].level, rarity(k)) }))
@@ -130,7 +132,7 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
 
   function start() {
     if (!validDeck(chosen, usable, collection)) return;
-    const team = rivalTeam(set.kanji, rival, chosen);
+    const team = rivalTeam(usable, rival, chosen);
     if (!team.length) return;
     setOutcome(null);
     setSaid("");
@@ -147,11 +149,17 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
 
   function choose(move: MoveKind) {
     if (!game || !canUse(game.fight, move)) return;
-    if (move === "write") { setStrokes([]); setGame({ ...game, step: { at: "write" } }); return; }
-    // Meaning and reading strikes ask about the rival's kanji; recall asks for a reading of your own.
-    const about = byLiteral.get(move === "recall" ? game.fight.player[game.fight.pi].literal : game.fight.rival[game.fight.ri].literal)!;
+    const me = game.fight.player[game.fight.pi];
+    if (move === "write") {
+      // The rival has to write the player's kanji; stronger rivals write better. A miss lets the strike land.
+      const wrote = rivalWrites(game.rival);
+      resolve("write", !wrote, `${game.rival.name} wrote ${me.literal} correctly. Your Brush strike is blocked.`, Infinity,
+        wrote ? undefined : `${game.rival.name} could not write ${me.literal}!`);
+      return;
+    }
+    const about = byLiteral.get(game.fight.rival[game.fight.ri].literal)!;
     if (!askable(about, move)) return;
-    setGame({ ...game, step: { at: "ask", move, question: questionFor(about, set.kanji, move === "meaning" ? "meaning" : "reading") } });
+    setGame({ ...game, step: { at: "ask", move, question: questionFor(about, set.kanji, move) } });
   }
 
   function finish(current: Game, fight: Fight, lines: Line[]) {
@@ -168,31 +176,62 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
     if (fight.over === "won" && next) setRivalId(next.id);
   }
 
-  /** `at` is the tap's own time stamp: a second tap that lands where a strike button just was is not an answer. */
-  function resolve(move: MoveKind, right: boolean, miss: string, at: number) {
+  /** After the rival's move: record what happened, then the next turn or the end. */
+  function settle(current: Game, fight: Fight, lines: Line[]) {
+    setSaid(lines.map(l => l.text).join(" "));
+    if (fight.over) { finish(current, fight, lines); return; }
+    setGame({ ...current, fight, step: { at: "log", lines } });
+  }
+
+  const downLine = (who: string, gone: string, fight: Fight, mine: boolean): Line => ({ text: fight.over
+    ? `${gone} is down. That was ${mine ? "your" : `${who}'s`} last kanji.`
+    : `${gone} is down. ${mine ? "You send" : `${who} sends`} ${mine ? fight.player[fight.pi].literal : fight.rival[fight.ri].literal}.` });
+
+  /**
+   * The player's strike, then the rival's answer. `at` is the tap's own time stamp: a second tap that lands where a
+   * strike button just was is not an answer. `lead` is a line said before the hit (the rival's failed writing).
+   */
+  function resolve(move: MoveKind, right: boolean, miss: string, at: number, lead?: string) {
     if (!game || answered.current || at - shownAt.current < 350) return;
     answered.current = true;
     const who = game.rival.name;
     const me = game.fight.player[game.fight.pi], target = game.fight.rival[game.fight.ri];
     const mine = playerStrike(game.fight, move, right);
     let fight = mine.battle;
-    const lines: Line[] = [right
-      ? { text: `${MOVES[move].label}! ${me.literal} hits ${target.literal} for ${mine.damage}.`, tone: "good" }
-      : { text: miss, tone: "bad" }];
-    if (mine.fainted) lines.push({ text: fight.over ? `${target.literal} is down. That was ${who}'s last kanji.`
-      : `${target.literal} is down. ${who} sends ${fight.rival[fight.ri].literal}.` });
+    const lines: Line[] = [...(lead ? [{ text: lead }] : []), right
+      ? { text: `${MOVES[move].label}! ${me.literal} hits ${target.literal} for ${mine.damage}.`, tone: "good" as const }
+      : { text: miss, tone: "bad" as const }];
+    if (mine.fainted) lines.push(downLine(who, target.literal, fight, false));
+    if (!fight.over && rivalWantsBrush(fight)) {
+      // The rival's one Brush strike: the player must write the rival's kanji to block it.
+      lines.push({ text: `${who}'s Brush strike! Write ${fight.rival[fight.ri].literal} to block it.`, tone: "bad" });
+      setStrokes([]);
+      setSaid(lines.map(l => l.text).join(" "));
+      setGame({ ...game, fight, step: { at: "defend", lines } });
+      return;
+    }
     if (!fight.over) {
       const attacker = fight.rival[fight.ri], defender = fight.player[fight.pi];
       const theirs = rivalStrike(fight, game.rival);
       fight = theirs.battle;
       lines.push({ text: theirs.damage ? `${who}'s ${attacker.literal} hits ${defender.literal} for ${theirs.damage}.`
         : `${who}'s ${attacker.literal} misses.` });
-      if (theirs.fainted) lines.push({ text: fight.over ? `${defender.literal} is down. That was your last kanji.`
-        : `${defender.literal} is down. You send ${fight.player[fight.pi].literal}.` });
+      if (theirs.fainted) lines.push(downLine(who, defender.literal, fight, true));
     }
-    setSaid(lines.map(l => l.text).join(" "));
-    if (fight.over) { finish(game, fight, lines); return; }
-    setGame({ ...game, fight, step: { at: "log", lines } });
+    settle(game, fight, lines);
+  }
+
+  /** The player's answer to the rival's Brush strike: written right blocks it; otherwise double damage. */
+  function defend(blocked: boolean, at: number) {
+    if (!game || game.step.at !== "defend" || answered.current || at - shownAt.current < 350) return;
+    answered.current = true;
+    const who = game.rival.name, attacker = game.fight.rival[game.fight.ri], defender = game.fight.player[game.fight.pi];
+    const theirs = rivalBrush(game.fight, blocked);
+    const lines: Line[] = [...game.step.lines, blocked
+      ? { text: `You wrote ${attacker.literal}. The Brush strike is blocked.`, tone: "good" }
+      : { text: `${who}'s Brush strike hits ${defender.literal} for ${theirs.damage}.`, tone: "bad" }];
+    if (theirs.fainted) lines.push(downLine(who, defender.literal, theirs.battle, true));
+    settle(game, theirs.battle, lines);
   }
 
   if (!ready) return null;
@@ -202,9 +241,8 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
   if (game) {
     const { fight, step } = game;
     const me = fight.player[fight.pi], target = fight.rival[fight.ri];
-    const paths = strokePaths(byLiteral.get(me.literal)!.strokeSvg);
+    const rivalPaths = strokePaths(byLiteral.get(target.literal)!.strokeSvg);
     const another = <button type="button" className={styles.plain} onClick={() => setGame({ ...game, step: { at: "move" } })}>Choose another strike</button>;
-    const asked = step.at === "ask" && step.move === "recall" ? me : target;
     return <>
       {live}
       <Side title={game.rival.name} team={fight.rival} index={fight.ri} />
@@ -216,14 +254,14 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
           <div className={styles.moves}>
             {MOVE_ORDER.map(move => {
               const spent = !canUse(fight, move);
-              const open = !spent && (move === "write" || askable(byLiteral.get(target.literal)!, move));
+              const open = !spent && askable(byLiteral.get(target.literal)!, move);
               return <button type="button" key={move} className={`${styles.move} ${move === "write" ? styles.brush : ""}`}
                 disabled={!open} onClick={() => choose(move)}>
                 <span><strong>{MOVES[move].label}</strong>{open
-                  ? move === "write" ? <>Write your <span lang="ja">{me.literal}</span>, stroke by stroke.</>
+                  ? move === "write" ? <>{game.rival.name} must write your <span lang="ja">{me.literal}</span>. Once per battle.</>
                     : move === "reading" ? <>Choose a reading of <span lang="ja">{target.literal}</span>.</>
                     : <>Say what <span lang="ja">{target.literal}</span> means.</>
-                  : spent ? <>Already landed on <span lang="ja">{target.literal}</span>.</> : <>Not ready for this kanji.</>}</span>
+                  : spent ? <>Used in this battle.</> : <>Not ready for this kanji.</>}</span>
                 <b>{Math.round(me.power * MOVES[move].multiplier)} damage</b>
               </button>;
             })}
@@ -232,31 +270,30 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
         </>}
         {step.at === "ask" && <>
           <h2 ref={focus} tabIndex={-1}>{step.move === "meaning"
-            ? <>What does <span lang="ja">{asked.literal}</span> mean?</>
-            : <>Choose a reading of <span lang="ja">{asked.literal}</span>.</>}</h2>
+            ? <>What does <span lang="ja">{target.literal}</span> mean?</>
+            : <>Choose a reading of <span lang="ja">{target.literal}</span>.</>}</h2>
           <div className={`${styles.choices} ${step.move === "meaning" ? "" : styles.japanese}`}>
             {step.question.choices.map(choice => <button type="button" key={choice} lang={step.move === "meaning" ? undefined : "ja"}
               onClick={event => resolve(step.move, choice === step.question.answer, step.move === "meaning"
-                ? `Not quite. ${asked.literal} means “${step.question.answer}”.`
-                : `Not quite. ${asked.literal} can be read ${step.question.answer}.`, event.timeStamp)}>{choice}</button>)}
+                ? `Not quite. ${target.literal} means “${step.question.answer}”.`
+                : `Not quite. ${target.literal} can be read ${step.question.answer}.`, event.timeStamp)}>{choice}</button>)}
           </div>
           {another}
         </>}
-        {step.at === "write" && <>
-          <h2 ref={focus} tabIndex={-1}>Write <span lang="ja">{me.literal}</span> to strike</h2>
-          <div className={styles.pad}>
-            <WritingPad paths={paths} strokes={strokes} onChange={setStrokes} label={`Write ${me.literal} here, stroke by stroke`} />
+        {step.at === "defend" && <>
+          <h2 ref={focus} tabIndex={-1}>Write <span lang="ja">{target.literal}</span> to block</h2>
+          <Lines lines={step.lines} />
+          <div className={`${styles.pad} ${styles.padSmall}`}>
+            <WritingPad strokes={strokes} onChange={setStrokes} label={`Write ${target.literal} here to block the Brush strike`} />
           </div>
-          <p className={styles.count}>{strokes.length} of {paths.length} strokes</p>
+          <p className={styles.count}>{strokes.length} {strokes.length === 1 ? "stroke" : "strokes"}</p>
           <div className={styles.padControls}>
             <button type="button" onClick={() => setStrokes(strokes.slice(0, -1))} disabled={!strokes.length}>Undo</button>
             <button type="button" onClick={() => setStrokes([])} disabled={!strokes.length}>Clear</button>
             <button type="button" className={styles.strike} disabled={!strokes.length}
-              onClick={event => resolve("write", gradeOrder(strokes, paths.map(samplePath)),
-                `The brush strike missed. Follow the outline of ${me.literal}, each stroke in its order.`, event.timeStamp)}>Strike</button>
+              onClick={event => defend(gradeFree(strokes, rivalPaths.map(samplePath)), event.timeStamp)}>Block</button>
           </div>
-          <button type="button" className={styles.plain} onClick={() => choose("recall")}>Can’t draw? Answer a reading instead</button>
-          {another}
+          <button type="button" className={styles.plain} onClick={event => defend(false, event.timeStamp)}>Can’t draw? Take the hit</button>
         </>}
         {step.at === "log" && <>
           <h2 ref={focus} tabIndex={-1} className={styles.quiet}>What happened</h2>
@@ -328,8 +365,8 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
     </div>
     <details className={styles.info}>
       <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="How battles work">i</summary>
-      <p>Every strike is a kanji question. A right answer hits; a wrong one misses.</p>
-      <p>Brush strike: write your own kanji for double power. Reading and meaning strikes land once on each rival kanji.</p>
+      <p>Meaning and reading strikes are kanji questions about your rival&apos;s kanji. A right answer hits; a wrong one misses.</p>
+      <p>Brush strike, once per battle: your rival must write your kanji. If it can&apos;t, you hit for double power. Your rival has one too: write its kanji to block it.</p>
       <p>Higher-level and rarer kanji have more health and power. After a battle every kanji in your deck grows: more for a win.</p>
       <p>A few kanji have no stroke data yet and stay out of decks.</p>
     </details>

@@ -33,16 +33,15 @@ export const RIVALS: Rival[] = [
   { id: "storm", name: "Storm", note: "Hard · Strong kanji, few misses.", level: 6, accuracy: .85 },
 ];
 
-export type MoveKind = "meaning" | "reading" | "write" | "recall";
+export type MoveKind = "meaning" | "reading" | "write";
 export const MOVES: Record<MoveKind, { label: string; note: string; multiplier: number }> = {
   meaning: { label: "Meaning strike", note: "Say what the rival's kanji means.", multiplier: 1 },
   reading: { label: "Reading strike", note: "Choose a reading of the rival's kanji.", multiplier: 1.25 },
-  write: { label: "Brush strike", note: "Write your own kanji, stroke by stroke. Double power.", multiplier: 2 },
-  // The brush needs a pointer. Recall is its stand-in for a player who cannot draw: half the brush's power.
-  recall: { label: "Recall strike", note: "No drawing: choose a reading of your own kanji.", multiplier: 1 },
+  // Jay 12-17 04:31: "Brush strike in the battle mode should ask the opponent to write your kanji. Not writing
+  // your own. Also it should only happen once." So the opponent writes the attacker's kanji: a miss lets the strike
+  // land for double power, a right writing blocks it. Each side has one per battle.
+  write: { label: "Brush strike", note: "Your rival must write your kanji. Once per battle. Double power.", multiplier: 2 },
 };
-/** Strikes about the rival's kanji land once on each; the brush and its stand-in never run out. */
-const ONCE: MoveKind[] = ["meaning", "reading"];
 
 /** The strongest kanji the player has in this set: the deck offered first, so one tap starts a battle. */
 export function suggestDeck(set: AlbumKanji[], collection: Collection): string[] {
@@ -79,19 +78,24 @@ export function rivalTeam(set: AlbumKanji[], rival: Rival, deck: string[], rando
 
 export type Battle = {
   player: Fighter[]; rival: Fighter[]; pi: number; ri: number; turn: number;
-  /** Choice strikes already landed on the rival's current kanji: each can hit it only once. */
-  spent: MoveKind[]; over?: "won" | "lost";
+  /** Each side's one Brush strike per battle. */
+  brushUsed: { player: boolean; rival: boolean }; over?: "won" | "lost";
 };
 
 export function newBattle(deck: AlbumKanji[], collection: Collection, rival: Fighter[]): Battle {
-  return { player: deck.map(k => fighter(k, collection[k.literal]?.level ?? 1)), rival, pi: 0, ri: 0, turn: 1, spent: [] };
+  return { player: deck.map(k => fighter(k, collection[k.literal]?.level ?? 1)), rival, pi: 0, ri: 0, turn: 1,
+    brushUsed: { player: false, rival: false } };
 }
 
-export const canUse = (battle: Battle, move: MoveKind) => !battle.over && (!ONCE.includes(move) || !battle.spent.includes(move));
+/** Meaning and reading strikes can be used every turn (a new question each time); the Brush strike once per battle. */
+export const canUse = (battle: Battle, move: MoveKind) => !battle.over && (move !== "write" || !battle.brushUsed.player);
 
 export type Strike = { battle: Battle; damage: number; fainted: boolean };
 
-/** The player's strike: a right answer hits for power x the move's multiplier, a wrong one misses. */
+/**
+ * The player's strike: a right answer hits for power x the move's multiplier, a wrong one misses. For the Brush
+ * strike, `right` means the rival failed to write the player's kanji, so the strike lands.
+ */
 export function playerStrike(battle: Battle, move: MoveKind, right: boolean): Strike {
   if (battle.over || !canUse(battle, move)) return { battle, damage: 0, fainted: false };
   const attacker = battle.player[battle.pi], target = battle.rival[battle.ri];
@@ -104,9 +108,33 @@ export function playerStrike(battle: Battle, move: MoveKind, right: boolean): St
     damage, fainted,
     battle: {
       ...battle, rival, ri: fainted && !last ? battle.ri + 1 : battle.ri,
-      // A landed choice strike is spent on this kanji; a new rival kanji opens every strike again.
-      spent: fainted ? [] : right && ONCE.includes(move) ? [...battle.spent, move] : battle.spent,
+      brushUsed: move === "write" ? { ...battle.brushUsed, player: true } : battle.brushUsed,
       ...(last ? { over: "won" as const } : {}),
+    },
+  };
+}
+
+/** Does the rival write the player's kanji correctly when the player uses the Brush strike? Stronger rivals write better. */
+export const rivalWrites = (rival: Rival, random: () => number = Math.random) => random() < rival.accuracy;
+
+/** The rival keeps its Brush strike until its current kanji is down to half health, then uses it once. */
+export const rivalWantsBrush = (battle: Battle) =>
+  !battle.over && !battle.brushUsed.rival && battle.rival[battle.ri].hp * 2 <= battle.rival[battle.ri].maxHp;
+
+/** The rival's Brush strike: the player must write the rival's kanji. Written right: blocked. Otherwise double power. */
+export function rivalBrush(battle: Battle, blocked: boolean): Strike {
+  if (battle.over || battle.brushUsed.rival) return { battle, damage: 0, fainted: false };
+  const attacker = battle.rival[battle.ri], target = battle.player[battle.pi];
+  const damage = blocked ? 0 : Math.round(attacker.power * MOVES.write.multiplier);
+  const hp = Math.max(0, target.hp - damage);
+  const player = battle.player.map((f, i) => i === battle.pi ? { ...f, hp } : f);
+  const fainted = hp === 0;
+  const last = fainted && battle.pi === player.length - 1;
+  return {
+    damage, fainted,
+    battle: {
+      ...battle, player, turn: battle.turn + 1, pi: fainted && !last ? battle.pi + 1 : battle.pi,
+      brushUsed: { ...battle.brushUsed, rival: true }, ...(last ? { over: "lost" as const } : {}),
     },
   };
 }

@@ -1,5 +1,12 @@
 # KanjiJourney Web changelog
 
+## 0.17.0 — 2026-12-17
+
+- Battle, Jay 12-17 04:31 (via tutoringjay:0): "Brush strike in the battle mode should ask the opponent to write your kanji. Not writing your own. Also it should only happen once." The Brush strike now asks the rival to write the player's kanji: stronger rivals write better (Sprout 45%, Lantern 65%, Storm 85% of the time); if the rival fails, the strike lands for double power. Each side has one Brush strike per battle. The rival uses its own once its kanji is at half health: the player writes the rival's kanji from memory of the card, no outline (the site's free-hand check, pass at 80), to block it; "Can't draw? Take the hit" keeps a player without a pointer moving.
+- Meaning and reading strikes can now be used every turn, with a new question each time (the brush no longer being unlimited, they keep every battle finishable). The no-drawing "Recall strike" is gone: the player's Brush strike needs no drawing now.
+- Both teams use only kanji with stroke data, since each side may have to write the other's kanji.
+- Next (same order): battle turns become making sentences on the spot against a timer, checked live by Gemma.
+
 ## 0.16.1 — 2026-12-17
 
 - Home: the album row shows a progress bar per set (N5, Practice set A: kanji caught of the set), the web's version of the Android Learning Path, without adding rows to Home (Jay 12-14: keep the main panel uncluttered). Android's kana path cards are not copied: the web has no kana game yet, only the Kana Reference under Reference.

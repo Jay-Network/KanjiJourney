@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.109 — 2026-12-17
+
+- Web 0.17.0: Battle's Brush strike makes the opponent write your kanji, once per battle per side (Jay 12-17). Android and iPad are unchanged in this release.
+
 ## 1.4.108 — 2026-12-17
 
 - Web 0.16.1: the website Home's album row shows progress in each set (N5, Practice set A). Android and iPad are unchanged in this release.
