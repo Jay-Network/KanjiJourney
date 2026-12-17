@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { gainXp, growthText, questionFor, rarity, RARITIES, readCollection, train, xpForLevel,
   type AlbumKanji, type Collection, type Question } from "@/lib/collection";
 import styles from "./album.module.css";
+import { LevelBadge, rarityStyle } from "./kanji-mark";
 import WritingPractice from "./writing-practice";
 import FreehandPractice from "./freehand-practice";
 import CalligraphyPractice from "./calligraphy-practice";
@@ -37,9 +38,9 @@ function ExampleLine({ sentences }: { sentences: ExampleSentence[] }) {
   </button>;
 }
 
-function Face({ kanji, large = false }: { kanji: string; large?: boolean }) {
+function Face({ kanji, large = false, badge }: { kanji: string; large?: boolean; badge?: React.ReactNode }) {
   return <span className={`${styles.glyph} ${large ? styles.large : ""}`}>
-    {kanji}<svg className={styles.face} viewBox="0 0 28 18" aria-hidden="true"><circle cx="6" cy="5" r="1.8" /><circle cx="21" cy="5" r="1.8" /><path d="M7 11q7 7 14-1" /></svg>
+    {badge}{kanji}<svg className={styles.face} viewBox="0 0 28 18" aria-hidden="true"><circle cx="6" cy="5" r="1.8" /><circle cx="21" cy="5" r="1.8" /><path d="M7 11q7 7 14-1" /></svg>
   </span>;
 }
 
@@ -294,13 +295,14 @@ function AlbumSet({ set }: { set: Set }) {
         if (!item) return <div key={k.literal} className={`${styles.card} ${styles.empty}`} aria-label={`Uncaught, ${k.strokeCount} strokes`}><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M1 1h78v78H1zM40 1v78M1 40h78" /></svg><small>{k.strokeCount} {k.strokeCount === 1 ? "stroke" : "strokes"}</small></div>;
         const tier = rarity(k);
         return <article id={`card-${k.literal}`} key={k.literal}
+          style={rarityStyle(tier)}
           className={`${styles.card} ${item.level === 10 ? styles.mastered : ""} ${newCatch === k.literal ? styles.newCard : ""}`}
           aria-label={`${k.literal}, ${k.meanings[0]}, level ${item.level}`}>
           {item.level === 10 && <span className={styles.ribbon}>MASTERED</span>}
-          <span className={styles.rarity}>{tier}</span><Face kanji={k.literal} />
+          <Face kanji={k.literal} badge={<LevelBadge level={item.level} rarity={tier} />} />
           <span className={styles.name}>{k.meanings[0]}</span>
           {k.sentences?.length ? <ExampleLine sentences={k.sentences} /> : null}
-          <span className={styles.level}><span>Lv {item.level}</span><progress value={item.level === 10 ? 1 : item.xp / xpForLevel(item.level)} max={1} aria-label={`Level ${item.level} progress`} /></span>
+          <span className={styles.level}><progress value={item.level === 10 ? 1 : item.xp / xpForLevel(item.level)} max={1} aria-label={`Level ${item.level} progress`} /></span>
           <div className={styles.actions}>
             <button type="button" onClick={() => practice(k)} aria-label={`Train ${k.literal}, ${k.meanings[0]}, level ${item.level}`}>Train</button>
             {strokePaths(k.strokeSvg).length === k.strokeCount && <button type="button" onClick={() => setWriting({ kanji: k, free: false })} aria-label={`Write ${k.literal}`}>Write</button>}
@@ -392,13 +394,13 @@ function AlbumSet({ set }: { set: Set }) {
           <span className={`${styles.drawCard} ${styles.drawCardFront}`}>
             <span className={styles.drawBack}><svg viewBox="0 0 80 80"><path d="M1 1h78v78H1zM40 1v78M1 40h78" /></svg></span>
             {/* Rendered only at the reveal: WebKit can show a card's back face through a 3D turn. */}
-            {draw.revealed && <span className={styles.drawFace}><Face kanji={draw.kanji.literal} large /></span>}
+            {draw.revealed && <span className={styles.drawFace}><Face kanji={draw.kanji.literal} large badge={<LevelBadge level={1} rarity={rarity(draw.kanji)} />} /></span>}
           </span>
           <span className={styles.seal} />
         </div>
         {draw.revealed ? <div aria-live="polite">
           <p className={styles.feedback}>{draw.kanji.literal} · {draw.kanji.meanings[0]}</p>
-          <p className={styles.reward}>{rarity(draw.kanji)} · Level 1</p>
+          <p className={styles.reward} style={{ color: "var(--rarity)", ...rarityStyle(rarity(draw.kanji)) }}>{rarity(draw.kanji)}</p>
           <button type="button" className={styles.meet} onClick={closeDraw}>See it in my album →</button>
         </div> : <p className={styles.hint} aria-live="polite">Shuffling the cards…</p>}
       </div>}
@@ -408,11 +410,11 @@ function AlbumSet({ set }: { set: Set }) {
         <button type="button" className={styles.close} aria-label="Back to album" onClick={closeEncounter}>×</button>
         <h2 id="encounter-title" tabIndex={-1}>{encounter.result ? "A little stronger!" : "Time to train"}</h2>
         <div className={styles.stage}>
-          <Face kanji={encounter.kanji.literal} large />
+          <Face kanji={encounter.kanji.literal} large badge={<LevelBadge level={collection[encounter.kanji.literal]?.level ?? 1} rarity={rarity(encounter.kanji)} />} />
         </div>
         {encounter.result ? <div aria-live="polite">
           <p className={styles.feedback}>{encounter.feedback}</p>
-          <p className={styles.reward}>{rarity(encounter.kanji)} · Level {collection[encounter.kanji.literal]?.level ?? 1}</p>
+          <p className={styles.reward} style={{ color: "var(--rarity)", ...rarityStyle(rarity(encounter.kanji)) }}>{rarity(encounter.kanji)}</p>
           <button type="button" className={styles.meet} onClick={closeEncounter}>Back to my album</button>
         </div> : <>
           <h3 aria-live="polite">{question.prompt}</h3>

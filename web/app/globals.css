@@ -42,3 +42,9 @@ a.text-sm { display: inline-flex; align-items: center; }
 .level-bar::-webkit-progress-bar { background: var(--paper); }
 .level-bar::-webkit-progress-value { background: var(--accent); }
 .level-bar::-moz-progress-bar { background: var(--accent); }
+
+/* Kanji level badge (components/kanji-mark.tsx; Jay 12-17, docs/DESIGN.md "Kanji tiles"): the level as a number in a
+   circle at the top right of the kanji, filled with its rarity colour. Never the word "Level". */
+.lv-badge { position: absolute; top: -8px; right: -10px; z-index: 1; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--rarity); color: #fff; font: 700 11px/20px var(--font-sans); text-align: center; box-shadow: 0 0 0 2px var(--card); }
+.lv-badge[data-rarity="Legendary"] { color: var(--ink); }

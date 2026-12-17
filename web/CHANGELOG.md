@@ -1,5 +1,16 @@
 # KanjiJourney Web changelog
 
+## 0.25.0 — 2026-12-17
+
+- Jay 12-17 ~11:58-12:03 while playing Battle (via tutoringjay:0 dlg-27218ac7; his words and the rules in docs/DESIGN.md "Kanji tiles and Battle"):
+  - Sentence strikes use the RIVAL's current kanji (prompt, cue and grader), never the player's own.
+  - Each team's kanji stand side by side in one row (rival above, player below), the active one ringed, fainted ones faded, a health bar under each.
+  - Simple attack animation: the attacker jumps toward the kanji it hits, the one hit shakes, its bar drops; the rival's answer follows; off with reduced motion.
+  - Level badge: a number in a circle at the top right of every owned kanji (album cards, battle, deck picker, review, draw), filled with the rarity colour; never the word "Level".
+  - Rarity colour on every kanji: gray, green, blue, purple, gold (RARITIES).
+  - No HP, power, damage or XP numbers for a kanji: bars under the kanji (health, growth, strength). Strike lines say who hit whom, not how much.
+  - Less text in battle (short strike notes, no turn counter) and fixed heights for the team rows and the action panel, so nothing jumps between turns.
+
 ## 0.24.1 — 2026-12-17
 
 - Sentence stock: batch N5-01 complete, 30 of 30 checked by jdialogs:0 (3 each for 日 一 国 人 年 大 十 二 本 中), replacing the 21-row first import (tutoringjay:0 12-17 08:37). data/example-sentences.json rebuilt from that batch with scripts/import-sentences.mjs.

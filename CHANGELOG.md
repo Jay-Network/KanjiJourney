@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.118 — 2026-12-17
+
+- Web 0.25.0: Jay's 12-17 kanji tile and battle rules (level badge, rarity colours, bars not numbers, decks side by side, attack animation, sentences with the rival's kanji, less text, no jumping layout), written into docs/DESIGN.md for every platform. Android and iPad follow at their next release.
+
 ## 1.4.117 — 2026-12-17
 
 - Web 0.24.1: the complete first sentence batch (30 checked sentences, 10 N5 kanji) on album cards and in Review. Android and iPad are unchanged in this release.

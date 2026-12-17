@@ -1,4 +1,10 @@
 [
+  { "version": "0.25.0", "date": "2026-12-17", "items": [
+    "Battle: make your sentence with your rival's kanji. Your own kanji are the ones that attack.",
+    "Your deck and your rival's stand side by side, and you see which kanji hits which.",
+    "Every kanji shows its level as a small number at its top right and wears its rarity colour: gray, green, blue, purple or gold.",
+    "Bars instead of numbers for health and growth, and much less text in battle."
+  ] },
   { "version": "0.24.1", "date": "2026-12-17", "items": [
     "More example sentences: three for each of ten N5 kanji, 日 一 国 人 年 大 十 二 本 中."
   ] },

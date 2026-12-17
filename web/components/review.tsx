@@ -7,10 +7,12 @@ import { queueAlbumSync } from "@/lib/cloud";
 import { localDay } from "@/lib/player";
 import { readSrs, review, SRS_KEY, todaysCards, type Grade, type SrsLog } from "@/lib/srs";
 import type { ExampleSentence } from "@/lib/example-sentences";
+import type { Rarity } from "@/lib/collection";
+import { LevelBadge, rarityStyle } from "./kanji-mark";
 
-export type ReviewKanji = { literal: string; meaning: string; readings: string; sentence?: ExampleSentence };
+export type ReviewKanji = { literal: string; meaning: string; readings: string; rarity: Rarity; sentence?: ExampleSentence };
 
-type Session = { queue: string[]; done: number; total: number; flipped: boolean; log: SrsLog };
+type Session = { queue: string[]; done: number; total: number; flipped: boolean; log: SrsLog; levels: Record<string, number> };
 
 /** Today's review of the kanji you caught: front shows the kanji, back its meaning, readings and a sentence. */
 export default function Review({ kanji }: { kanji: ReviewKanji[] }) {
@@ -21,12 +23,15 @@ export default function Review({ kanji }: { kanji: ReviewKanji[] }) {
   useEffect(() => {
     const load = () => {
       try {
-        const caught = Object.values(blobFromStorage(localStorage).sets).flatMap(s => Object.keys(s.collection)).filter(k => byLiteral.has(k));
+        const sets = Object.values(blobFromStorage(localStorage).sets);
+        const levels: Record<string, number> = {};
+        for (const s of sets) for (const [k, item] of Object.entries(s.collection)) levels[k] = Math.max(levels[k] ?? 1, item.level);
+        const caught = Object.keys(levels).filter(k => byLiteral.has(k));
         const log = readSrs(localStorage.getItem(SRS_KEY));
         const { due, fresh } = todaysCards([...new Set(caught)], log, localDay());
         const queue = [...due, ...fresh];
         if (!caught.length) setEmpty("none"); else if (!queue.length) setEmpty("done");
-        else setSession({ queue, done: 0, total: queue.length, flipped: false, log });
+        else setSession({ queue, done: 0, total: queue.length, flipped: false, log, levels });
       } catch { setEmpty("none"); }
     };
     load();
@@ -39,7 +44,7 @@ export default function Review({ kanji }: { kanji: ReviewKanji[] }) {
     try { localStorage.setItem(SRS_KEY, JSON.stringify(log)); queueAlbumSync(); } catch { /* this visit still works */ }
     // "Again" comes back at the end of today's session.
     const queue = grade === "again" ? [...rest, literal] : rest;
-    setSession({ queue, done: session.done + (grade === "again" ? 0 : 1), total: session.total, flipped: false, log });
+    setSession({ ...session, queue, done: session.done + (grade === "again" ? 0 : 1), flipped: false, log });
   }
 
   if (empty === "none") return <Box title="Nothing to review yet" text="Catch a kanji in your album; it comes back here to review the next day." />;
@@ -55,7 +60,10 @@ export default function Review({ kanji }: { kanji: ReviewKanji[] }) {
     <progress className="level-bar mt-2 block h-1.5 w-full" max={session.total} value={session.done} aria-label="Review progress" />
     <button type="button" onClick={() => setSession({ ...session, flipped: true })} disabled={session.flipped}
       className="mt-4 block min-h-[260px] w-full border border-ink bg-card p-6 text-center" aria-label={session.flipped ? undefined : `Show the meaning of ${k.literal}`}>
-      <span className="font-kanji block text-8xl leading-tight" lang="ja">{k.literal}</span>
+      <span className="relative mx-auto flex h-32 w-32 items-center justify-center rounded border-2 border-[var(--rarity)]" style={rarityStyle(k.rarity)}>
+        <span className="font-kanji text-8xl leading-none" lang="ja">{k.literal}</span>
+        <LevelBadge level={session.levels[k.literal] ?? 1} rarity={k.rarity} />
+      </span>
       {session.flipped ? <span className="mt-3 block">
         <span className="block text-xl font-semibold">{k.meaning}</span>
         <span className="mt-1 block text-sm text-muted" lang="ja">{k.readings}</span>

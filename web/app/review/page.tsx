@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Review, { type ReviewKanji } from "@/components/review";
 import { albumSets } from "@/lib/album-sets";
+import { rarity } from "@/lib/collection";
 
 export const metadata = { title: "Review — KanjiJourney" };
 
 export default function ReviewPage() {
   // Every kanji of the two album sets; the screen keeps only the ones this player caught.
   const kanji: ReviewKanji[] = [...new Map(albumSets().flatMap(s => s.kanji).map(k => [k.literal, {
-    literal: k.literal, meaning: k.meanings.slice(0, 2).join(", "),
+    literal: k.literal, meaning: k.meanings.slice(0, 2).join(", "), rarity: rarity(k),
     readings: [...k.onReadings.slice(0, 2), ...k.kunReadings.slice(0, 2)].map(r => r.replace(/[.-]/g, "")).join(" · "),
     ...(k.sentences?.[0] ? { sentence: k.sentences[0] } : {}),
   }])).values()];

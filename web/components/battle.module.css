@@ -94,3 +94,38 @@
 .clock span { min-width: 36px; font-variant-numeric: tabular-nums; }
 .sentence { display: block; width: 100%; min-height: 52px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--ink);
   border-radius: 3px; background: var(--card); font-family: var(--font-kanji); font-size: 20px; }
+
+/* Kanji tiles (Jay 12-17 ~11:58-12:00, docs/DESIGN.md): the deck side by side, a level badge, the rarity colour,
+   a bar under each kanji and no numbers; fixed heights so nothing jumps between turns. */
+.side { height: 132px; padding: 8px 10px; display: flex; flex-direction: column; }
+.sideName { font-size: 13px; color: var(--muted); font-weight: 600; }
+.row { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.unit { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity .3s; }
+.tile { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px;
+  border: 2px solid var(--rarity, var(--line)); border-radius: 4px; background: var(--card); }
+.tile .glyph { font-size: 42px; min-width: 0; line-height: 1; }
+.unit .hp { width: 64px; height: 6px; margin: 0; }
+.unit.now .tile { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
+.unit.out { opacity: .3; }
+.panel { min-height: 420px; }
+.power { appearance: none; display: block; width: 56px; height: 5px; margin-top: 6px; border: 1px solid var(--line); background: var(--paper); overflow: hidden; }
+.power::-webkit-progress-bar { background: var(--paper); }
+.power::-webkit-progress-value { background: var(--rarity, var(--ink)); }
+.power::-moz-progress-bar { background: var(--rarity, var(--ink)); }
+.pick .tile { width: 56px; height: 56px; }
+.pick .pickGlyph { font-size: 34px; line-height: 1; }
+.pickIn { font-size: 14px; min-height: 18px; margin-top: 2px; }
+.grown li { gap: 14px; padding: 8px 0; }
+.grown .tile { width: 48px; height: 48px; flex: none; }
+.grown .tile .glyph { font-size: 30px; }
+.grow { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.grow .hp { width: 100%; }
+@keyframes lungeUp { 0%, 100% { transform: none; } 40% { transform: translateY(-30px) scale(1.08); } }
+@keyframes lungeDown { 0%, 100% { transform: none; } 40% { transform: translateY(30px) scale(1.08); } }
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.lungeUp { animation: lungeUp .5s ease-out; position: relative; z-index: 1; }
+.lungeDown { animation: lungeDown .5s ease-out .8s both; position: relative; z-index: 1; }
+.shake { animation: shake .4s ease .25s; }
+.shakeLate { animation: shake .4s ease 1.05s; }
+.mine .lungeDown { animation-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .lungeUp, .lungeDown, .shake, .shakeLate { animation: none; } }
