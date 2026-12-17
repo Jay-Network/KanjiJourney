@@ -1,4 +1,8 @@
 [
+  { "version": "0.16.0", "date": "2026-12-17", "items": [
+    "New on Home: your level, XP and title, with a bar to the next level.",
+    "Your day streak and how many kanji you have collected. Every quiz, album practice and battle counts as a day played."
+  ] },
   { "version": "0.15.0", "date": "2026-12-17", "items": [
     "Owner page: add students, edit their name, group and note, put them in order inside each group, and archive or restore them."
   ] },

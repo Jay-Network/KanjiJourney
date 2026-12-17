@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.107 — 2026-12-17
+
+- Web 0.16.0: a level card on the website Home (level, XP, title, day streak, kanji collected; no coins), using the Android level rules. Android and iPad are unchanged in this release.
+
 ## 1.4.106 — 2026-12-17
 
 - Web 0.15.0: Students on the owner's admin page: add, edit, group and order, archive and restore (Jay 12-16). Android and iPad are unchanged in this release.

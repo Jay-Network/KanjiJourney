@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LevelCard from "@/components/level-card";
 
 const activities = [
   { href: "/battle", glyph: "", title: "Battle", note: "Build a deck and battle a rival." },
@@ -14,6 +15,7 @@ export default function Home() {
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Your kanji notebook.</h1>
         <p className="mt-3 max-w-sm text-muted">Meet a kanji. Learn its shape.<br />Make it part of your day.</p>
       </header>
+      <LevelCard />
       <Link href="/album" className="mb-10 flex items-center justify-between gap-5 border-y border-ink py-6">
         <div>
           <h2 className="text-xl font-semibold">My Kanji Album <span className="text-accent">→</span></h2>

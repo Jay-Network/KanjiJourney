@@ -1,13 +1,13 @@
 {
   "name": "kanjijourney-web",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsc lib/writing.ts lib/collection.ts lib/speaking.ts lib/stories.ts lib/challenge.ts lib/album-sync.ts lib/calligraphy.ts lib/freehand.ts lib/writing-tips.ts lib/tip-server.ts lib/tip-model.ts lib/tip-records.ts lib/agent-chat-server.ts lib/sentence-feedback.ts lib/quiz-bonus.ts lib/battle.ts lib/students.ts --outDir .test-build --module commonjs --target es2020 --skipLibCheck && node --test tests/*.test.mjs"
+    "test": "tsc lib/writing.ts lib/collection.ts lib/speaking.ts lib/stories.ts lib/challenge.ts lib/album-sync.ts lib/calligraphy.ts lib/freehand.ts lib/writing-tips.ts lib/tip-server.ts lib/tip-model.ts lib/tip-records.ts lib/agent-chat-server.ts lib/sentence-feedback.ts lib/quiz-bonus.ts lib/battle.ts lib/students.ts lib/player.ts --outDir .test-build --module commonjs --target es2020 --skipLibCheck && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",

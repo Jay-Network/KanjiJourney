@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
+import { markPlayed } from "./player";
 
 const STORAGE_KEY = "kj-demo-progress";
 
@@ -75,6 +76,7 @@ export function saveProgress(progress: Progress): void {
 }
 
 export function recordQuizResult(correct: number, total: number, kanjiIds: number[]): Progress {
+  markPlayed();
   const prev = loadProgress();
   const today = new Date().toISOString().slice(0, 10);
   const isConsecutiveDay =

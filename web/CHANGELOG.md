@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.16.0 — 2026-12-17
+
+- Home: a level card like the Android Home's, without coins (Jay 12-11: no J Coin as reward bait). Player level, XP and title use the Android rules (XP for a level = level x level x 50; titles Newcomer to Master from shared-core LevelProgression). On the web a player's XP is everything their kanji have grown in the album (training, writing, battles), across both sets. Shows XP to the next level, the day streak and the number of kanji collected.
+- Day streak: every saved practice (album, challenge, battle) and every finished quiz marks today in this browser (kanjijourney-days-v1); a streak that ended yesterday still counts until today is over. Rules in lib/player.ts with tests. The day list stays in this browser for now (not part of the album sync).
+
 ## 0.15.0 — 2026-12-17
 
 - Owner page: a Students section (Jay 12-16: "on the admin dashboard of all my websites and apps, I should be able to add new students, edit their info, and organize them"). Add a student by name and Google email (an existing account with that email is reused), edit name, group and note, move a student up or down inside their group, archive and restore (there is no delete). Shows each student's sign-in state. Data and checks live on the JNM Auth Hub (jayhub:110's migration 005: students_admin_list / _add / _update, owner-only through kanji_is_owner()), called with the owner's own sign-in; the site forwards only those three functions (next.config.ts). Pure rules in lib/students.ts with tests; no student names in this repo.

@@ -1,5 +1,6 @@
 import { authClient } from "./auth";
 import { blobFromStorage, mergeBlobs, readBlob, writeBlobToStorage } from "./album-sync";
+import { markPlayed } from "./player";
 import { failure, type Student, type StudentDraft, type StudentPatch } from "./students";
 
 // The three Auth Hub tables (jayhub-mac:110's 001_kanji_tables.sql, live 12-13). Row-level security does the
@@ -45,6 +46,8 @@ export function syncAlbum(): Promise<void> {
 let timer: ReturnType<typeof setTimeout> | undefined;
 /** After a save: send the album a moment later, once, however many saves came in between. */
 export function queueAlbumSync() {
+  // Every saved practice (album, challenge, battle) also marks today as a day played, for the streak.
+  markPlayed();
   clearTimeout(timer);
   timer = setTimeout(() => void syncAlbum(), 2000);
 }
