@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.20.0 — 2026-12-17
+
+- Build a kanji at /radicals/build (Android's Radical Builder on the web; gap list for Jay's 12-15 "Can you update the web version?"): a kanji's meaning and reading are shown, the player picks its parts from 8 choices (its own parts plus decoys), the kanji appears when every part is found. Five N5/N4 kanji a round, only kanji with 2 or 3 known parts (data/relationships/kanji-radical.json), never one that lists itself as a part. Wrong picks are marked and counted. Linked from the Radicals page; the Home row now reads "Build kanji from their parts." Rules in lib/radical-builder.ts with tests.
+
 ## 0.19.0 — 2026-12-17
 
 - Achievements at /achievements, linked from the Home level card ("Achievements 4 of 19"): the Android app's list (AchievementsViewModel: XP 100/500/1,000/5,000, levels 5/10/20, kanji mastered 10/50/100, days in a row 3/7/30/100, sessions 10/50/100, perfect 1/5), counted from what this browser keeps: album XP and levels (a kanji at Level 5 counts as mastered), days played (longest run) and the Kanji Quiz record (finished quizzes; a new perfect-quiz count starts now). Progress only: no coins, nothing to claim. Android's 500 and 1,000 mastered-kanji goals are left out (the web sets hold 267 kanji). Rules in lib/achievements.ts with tests.

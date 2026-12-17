@@ -21,6 +21,9 @@ export default function RadicalsPage() {
           <p className="mt-2 text-muted">
             {radicals.length} radicals by stroke count
           </p>
+          <Link href="/radicals/build" className="mt-4 inline-flex min-h-11 items-center rounded-sm bg-accent px-5 font-semibold text-paper">
+            Build a kanji from its parts →
+          </Link>
         </header>
         <RadicalsClient radicals={radicals} />
       </div>

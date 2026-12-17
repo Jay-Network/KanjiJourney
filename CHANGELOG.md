@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.112 — 2026-12-17
+
+- Web 0.20.0: Build a kanji (the radical builder) on the website. Android and iPad are unchanged in this release.
+
 ## 1.4.111 — 2026-12-17
 
 - Web 0.19.0: Achievements on the website, the Android list counted from the browser's album, days and quizzes. Android and iPad are unchanged in this release. (The Android sign-in screen's version + Update pair, cd53111, is committed and ships with the next Android release.)

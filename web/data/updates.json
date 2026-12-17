@@ -1,4 +1,8 @@
 [
+  { "version": "0.20.0", "date": "2026-12-17", "items": [
+    "New: Build a kanji. You get a kanji's meaning and reading; pick the parts it is made of. Five kanji a round.",
+    "Find it under Radicals on Home."
+  ] },
   { "version": "0.19.0", "date": "2026-12-17", "items": [
     "New: Achievements. 19 goals for XP, levels, kanji mastered, days in a row and perfect quizzes, each with its progress.",
     "Open them from the level card on Home."

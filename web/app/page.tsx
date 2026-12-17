@@ -13,7 +13,7 @@ const activities = [
   { href: "/battle", glyph: "", title: "Battle", note: "Build a deck and battle a rival." },
   { href: "/quiz?level=5", glyph: "漢", title: "Kanji Quiz", note: "Practice readings and meanings." },
   { href: "/vocabulary?level=5", glyph: "語", title: "Vocabulary", note: "Find a word and its reading." },
-  { href: "/radicals", glyph: "部", title: "Radicals", note: "Explore the parts that make a kanji." },
+  { href: "/radicals", glyph: "部", title: "Radicals", note: "Build kanji from their parts." },
 ];
 
 export default function Home() {
