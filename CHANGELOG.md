@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.117 — 2026-12-17
+
+- Web 0.24.1: the complete first sentence batch (30 checked sentences, 10 N5 kanji) on album cards and in Review. Android and iPad are unchanged in this release.
+
 ## 1.4.116 — 2026-12-17
 
 - Web 0.24.0: placement test on the website (kana, then N5 to N1). With it the website has every item of the 12-16 gap list against Android 1.4.103. Android and iPad are unchanged in this release.

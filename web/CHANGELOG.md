@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.24.1 — 2026-12-17
+
+- Sentence stock: batch N5-01 complete, 30 of 30 checked by jdialogs:0 (3 each for 日 一 国 人 年 大 十 二 本 中), replacing the 21-row first import (tutoringjay:0 12-17 08:37). data/example-sentences.json rebuilt from that batch with scripts/import-sentences.mjs.
+
 ## 0.24.0 — 2026-12-17
 
 - Placement test at /placement (Android's placement test on the web; the last item of the gap list for Jay's 12-15 "Can you update the web version?"): Hiragana, Katakana, then kanji N5 to N1 (the web sorts kanji by JLPT level, so these replace Android's school grades). Five four-choice questions a stage (kana: the reading; kanji: the meaning), 4 right passes, the first stage missed ends the test. The result names the level, lists each stage, and links to the Kanji Quiz one level above (kana only: N5). Saved in this browser (kanjijourney-placement-v1). Linked from the Kanji Quiz start ("Not sure which level? Find your level"). Rules in lib/placement.ts with tests.

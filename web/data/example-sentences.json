@@ -1,4 +1,24 @@
 {
+ "一": [
+  {
+   "sentence": "一つください。",
+   "reading": "ひとつください。",
+   "english": "Please give me one.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "一つ食べます。",
+   "reading": "ひとつたべます。",
+   "english": "I will eat one.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "一月一日に行きます。",
+   "reading": "いちがつついたちにいきます。",
+   "english": "I will go on January 1st.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
  "中": [
   {
    "sentence": "中国へ行きます。",
@@ -30,6 +50,12 @@
    "sentence": "二つあります。",
    "reading": "ふたつあります。",
    "english": "There are two.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "二月はさむいです。",
+   "reading": "にがつはさむいです。",
+   "english": "February is cold.",
    "checkedBy": "jdialogs:0"
   }
  ],
@@ -65,6 +91,12 @@
    "reading": "じゅうにんいます。",
    "english": "There are ten people.",
    "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "今は十時です。",
+   "reading": "いまはじゅうじです。",
+   "english": "It is ten o'clock now.",
+   "checkedBy": "jdialogs:0"
   }
  ],
  "国": [
@@ -78,6 +110,12 @@
    "sentence": "あの人は外国人です。",
    "reading": "あのひとはがいこくじんです。",
    "english": "That person is a foreigner.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "中国は大きいです。",
+   "reading": "ちゅうごくはおおきいです。",
+   "english": "China is big.",
    "checkedBy": "jdialogs:0"
   }
  ],
@@ -113,6 +151,12 @@
    "reading": "いちねんはじゅうにかげつです。",
    "english": "One year is twelve months.",
    "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "来年は日本へ行きます。",
+   "reading": "らいねんはにほんへいきます。",
+   "english": "I will go to Japan next year.",
+   "checkedBy": "jdialogs:0"
   }
  ],
  "日": [
@@ -127,6 +171,12 @@
    "reading": "あしたはいいひです",
    "english": "Tomorrow is a good day.",
    "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "日本に行きます。",
+   "reading": "にほんにいきます。",
+   "english": "I am going to Japan.",
+   "checkedBy": "jdialogs:0"
   }
  ],
  "本": [
@@ -140,6 +190,12 @@
    "sentence": "日本は大きいです。",
    "reading": "にほんはおおきいです",
    "english": "Japan is big.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "日本は東にあります。",
+   "reading": "にほんはひがしにあります。",
+   "english": "Japan is in the east.",
    "checkedBy": "jdialogs:0"
   }
  ]
