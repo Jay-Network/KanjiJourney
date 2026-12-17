@@ -1,4 +1,8 @@
 [
+  { "version": "0.21.0", "date": "2026-12-17", "items": [
+    "See how much you studied: today and the last 7 days, on Home.",
+    "Milestones: every achievement you earn, longer day streaks among them, makes your next album draw a rarer kanji."
+  ] },
   { "version": "0.20.0", "date": "2026-12-17", "items": [
     "New: Build a kanji. You get a kanji's meaning and reading; pick the parts it is made of. Five kanji a round.",
     "Find it under Radicals on Home."

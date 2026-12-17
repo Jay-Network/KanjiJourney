@@ -16,12 +16,15 @@ import { addPoints, afterDraw, barState, buildRound, emptyStats, finishRound, pi
   recordAnswer, ROUND_SIZE, type ChallengeQuestion, type ChallengeStats } from "@/lib/challenge";
 import { useAuth } from "./auth-provider";
 import { queueAlbumSync, syncAlbum, SYNCED_EVENT } from "@/lib/cloud";
+import { MILESTONE_KEY, owedDraws, pickRare, readUsed } from "@/lib/milestones";
+import { measureAll } from "@/lib/achievements";
+import { readMeasures } from "@/lib/measures";
 
 type Set = { id: string; name: string; kanji: AlbumKanji[] };
 type Encounter = { kanji: AlbumKanji; questions: Question[]; step: number;
   result?: "trained"; feedback?: string };
 type Challenge = { questions: ChallengeQuestion[]; step: number; right: number; picked?: string; done?: boolean };
-type Draw = { kanji: AlbumKanji; revealed: boolean };
+type Draw = { kanji: AlbumKanji; revealed: boolean; milestone?: boolean };
 
 function Face({ kanji, large = false }: { kanji: string; large?: boolean }) {
   return <span className={`${styles.glyph} ${large ? styles.large : ""}`}>
@@ -210,18 +213,27 @@ function AlbumSet({ set }: { set: Set }) {
   function startDraw() {
     if (drawing.current) return;
     if (!barState(statsRef.current, Object.keys(collection).length).full) return;
-    const kanji = pickNext(set.kanji, collection);
+    // A milestone reached (an achievement earned, day streaks among them) turns this draw into a rarer one (Jay 12-14).
+    let owed = 0;
+    try { owed = owedDraws(measureAll(readMeasures()).filter(a => a.done).length, readUsed(localStorage.getItem(MILESTONE_KEY))); }
+    catch { /* the usual draw */ }
+    const rare = owed > 0 ? pickRare(set.kanji, collection) : undefined;
+    const kanji = rare ?? pickNext(set.kanji, collection);
     if (!kanji) return;
     drawing.current = true;
     setChallenge(null);
-    setDraw({ kanji, revealed: false });
+    setDraw({ kanji, revealed: false, milestone: Boolean(rare) });
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     // A few seconds of waiting before the reveal builds the expectation Jay asked for.
     window.setTimeout(() => {
       save(kanji.literal);
       saveStats(afterDraw(statsRef.current));
+      if (rare) {
+        try { localStorage.setItem(MILESTONE_KEY, JSON.stringify({ used: readUsed(localStorage.getItem(MILESTONE_KEY)) + 1 })); }
+        catch { /* counted again next time */ }
+      }
       drawing.current = false;
-      setDraw({ kanji, revealed: true });
+      setDraw({ kanji, revealed: true, milestone: Boolean(rare) });
     }, reduce ? 800 : 3200);
   }
 
@@ -360,7 +372,8 @@ function AlbumSet({ set }: { set: Set }) {
       onCancel={event => { if (!draw?.revealed) event.preventDefault(); else closeDraw(); }} onClose={() => setDraw(null)}>
       {draw && <div className={styles.encounter}>
         {draw.revealed && <button type="button" className={styles.close} aria-label="Back to album" onClick={closeDraw}>×</button>}
-        <h2 id="draw-title" tabIndex={-1}>{draw.revealed ? "A new kanji joins you" : "Drawing…"}</h2>
+        <h2 id="draw-title" tabIndex={-1}>{draw.revealed ? draw.milestone ? "Milestone draw: a rarer kanji joins you" : "A new kanji joins you"
+          : draw.milestone ? "Milestone reached! Drawing a rarer kanji…" : "Drawing…"}</h2>
         <div className={`${styles.drawStage} ${draw.revealed ? styles.drawRevealed : ""}`} aria-hidden={!draw.revealed}>
           <span className={`${styles.drawCard} ${styles.drawCardA}`} />
           <span className={`${styles.drawCard} ${styles.drawCardB}`} />

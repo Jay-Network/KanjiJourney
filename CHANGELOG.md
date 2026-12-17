@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.113 — 2026-12-17
+
+- Web 0.21.0: study time on Home, and milestones (achievements, day streaks among them) make the next album draw a rarer kanji (Jay 12-14). Android and iPad are unchanged in this release.
+
 ## 1.4.112 — 2026-12-17
 
 - Web 0.20.0: Build a kanji (the radical builder) on the website. Android and iPad are unchanged in this release.

@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.21.0 — 2026-12-17
+
+- Jay 12-14 09:21 (relayed by tutoringjay:0 12-17): "We should reward the player for longer daily streaks. Also show them how much they studied, and give milestones so they can draw more rare kanji when a milestone reached."
+- Study time: the Home level card shows "Studied today" and "last 7 days". Counted in this browser (kanjijourney-study-v1) in 15-second steps, only on a practice page (album, quiz, battle, radicals, vocabulary, browse, kana), with the tab in front and a touch or key in the last minute (components/study-clock.tsx in the layout).
+- Milestone draws: every achievement earned (day streaks of 3, 7, 30 and 100 among them) is a milestone, and each one makes one album draw pick from the rarest kanji not caught yet in that set; the draw says "Milestone reached! Drawing a rarer kanji". When only Common kanji are left, the usual draw decides and the milestone stays for later. Used milestones are counted in kanjijourney-milestones-v1. No coins. Rules in lib/milestones.ts and lib/study-time.ts with tests.
+
 ## 0.20.0 — 2026-12-17
 
 - Build a kanji at /radicals/build (Android's Radical Builder on the web; gap list for Jay's 12-15 "Can you update the web version?"): a kanji's meaning and reading are shown, the player picks its parts from 8 choices (its own parts plus decoys), the kanji appears when every part is found. Five N5/N4 kanji a round, only kanji with 2 or 3 known parts (data/relationships/kanji-radical.json), never one that lists itself as a part. Wrong picks are marked and counted. Linked from the Radicals page; the Home row now reads "Build kanji from their parts." Rules in lib/radical-builder.ts with tests.

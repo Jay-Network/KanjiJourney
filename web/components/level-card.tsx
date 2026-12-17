@@ -7,14 +7,16 @@ import { SYNCED_EVENT } from "@/lib/cloud";
 import { DAYS_KEY, levelProgress, localDay, nextTitle, readDays, streak, title, totalXp } from "@/lib/player";
 import { measureAll } from "@/lib/achievements";
 import { readMeasures } from "@/lib/measures";
+import { formatStudy, readStudy, STUDY_KEY, studySummary } from "@/lib/study-time";
 
-type Card = { xp: number; kanji: number; streak: number; earned?: number; of?: number };
+type Card = { xp: number; kanji: number; streak: number; earned?: number; of?: number; today?: number; week?: number };
 
 function read(): Card {
   const blob = blobFromStorage(localStorage);
   const collections = Object.values(blob.sets).map(s => s.collection);
   return { xp: totalXp(collections), kanji: collections.reduce((n, c) => n + Object.keys(c).length, 0),
-    streak: streak(readDays(localStorage.getItem(DAYS_KEY)), localDay()), ...earned() };
+    streak: streak(readDays(localStorage.getItem(DAYS_KEY)), localDay()), ...earned(),
+    ...studySummary(readStudy(localStorage.getItem(STUDY_KEY)), localDay()) };
 }
 
 function earned() {
@@ -33,7 +35,7 @@ export default function LevelCard() {
     return () => { window.removeEventListener("storage", load); window.removeEventListener(SYNCED_EVENT, load); };
   }, []);
   // Same height before and after it reads the browser, so Home does not jump.
-  if (!card) return <div className="mb-8 h-[193px] border border-line bg-card" aria-hidden="true" />;
+  if (!card) return <div className="mb-8 h-[217px] border border-line bg-card" aria-hidden="true" />;
   const p = levelProgress(card.xp), next = nextTitle(p.level);
   return <section className="mb-8 border border-line bg-card px-5 py-4" aria-label="Your level">
     <div className="flex items-baseline justify-between gap-3">
@@ -42,6 +44,7 @@ export default function LevelCard() {
     </div>
     <progress className="level-bar mt-2 block h-2 w-full" max={1} value={p.share} aria-label={`${p.toNext} XP to level ${p.level + 1}`} />
     <p className="mt-1 text-xs text-muted">{p.toNext.toLocaleString("en-US")} XP to Level {p.level + 1}{next ? next.at === p.level + 1 ? `: ${next.name}` : ` · ${next.name} at Level ${next.at}` : ""}</p>
+    <p className="mt-2 text-xs text-muted">Studied today: <strong className="text-ink">{formatStudy(card.today ?? 0)}</strong> · last 7 days: <strong className="text-ink">{formatStudy(card.week ?? 0)}</strong></p>
     <div className="mt-3 grid grid-cols-2 divide-x divide-line border-t border-line pt-3 text-center">
       <div><p className="text-2xl font-semibold">{card.streak}</p><p className="text-xs text-muted">{card.streak === 1 ? "Day streak" : "Days in a row"}</p></div>
       <Link href="/album" className="block"><p className="text-2xl font-semibold">{card.kanji}</p><p className="text-xs text-muted">Kanji collected</p></Link>
