@@ -13,6 +13,8 @@ interface Progress {
   bestStreak: number;
   lastPlayed: string | null;
   kanjiSeen: number[];
+  /** Quizzes with every answer right (achievements). */
+  perfectQuizzes: number;
 }
 
 function getDefault(): Progress {
@@ -24,6 +26,7 @@ function getDefault(): Progress {
     bestStreak: 0,
     lastPlayed: null,
     kanjiSeen: [],
+    perfectQuizzes: 0,
   };
 }
 
@@ -92,6 +95,7 @@ export function recordQuizResult(correct: number, total: number, kanjiIds: numbe
     bestStreak: Math.max(prev.bestStreak, isConsecutiveDay ? prev.streak + 1 : 1),
     lastPlayed: today,
     kanjiSeen: [...new Set([...prev.kanjiSeen, ...kanjiIds])],
+    perfectQuizzes: (prev.perfectQuizzes || 0) + (total > 0 && correct === total ? 1 : 0),
   };
   saveProgress(updated);
   return updated;

@@ -5,14 +5,21 @@ import { useEffect, useState } from "react";
 import { blobFromStorage } from "@/lib/album-sync";
 import { SYNCED_EVENT } from "@/lib/cloud";
 import { DAYS_KEY, levelProgress, localDay, nextTitle, readDays, streak, title, totalXp } from "@/lib/player";
+import { measureAll } from "@/lib/achievements";
+import { readMeasures } from "@/lib/measures";
 
-type Card = { xp: number; kanji: number; streak: number };
+type Card = { xp: number; kanji: number; streak: number; earned?: number; of?: number };
 
 function read(): Card {
   const blob = blobFromStorage(localStorage);
   const collections = Object.values(blob.sets).map(s => s.collection);
   return { xp: totalXp(collections), kanji: collections.reduce((n, c) => n + Object.keys(c).length, 0),
-    streak: streak(readDays(localStorage.getItem(DAYS_KEY)), localDay()) };
+    streak: streak(readDays(localStorage.getItem(DAYS_KEY)), localDay()), ...earned() };
+}
+
+function earned() {
+  const list = measureAll(readMeasures());
+  return { earned: list.filter(a => a.done).length, of: list.length };
 }
 
 /** Level, XP and day streak on Home, the Android Home's card without coins (Jay 12-11). */
@@ -26,7 +33,7 @@ export default function LevelCard() {
     return () => { window.removeEventListener("storage", load); window.removeEventListener(SYNCED_EVENT, load); };
   }, []);
   // Same height before and after it reads the browser, so Home does not jump.
-  if (!card) return <div className="mb-8 h-[148px] border border-line bg-card" aria-hidden="true" />;
+  if (!card) return <div className="mb-8 h-[193px] border border-line bg-card" aria-hidden="true" />;
   const p = levelProgress(card.xp), next = nextTitle(p.level);
   return <section className="mb-8 border border-line bg-card px-5 py-4" aria-label="Your level">
     <div className="flex items-baseline justify-between gap-3">
@@ -39,5 +46,8 @@ export default function LevelCard() {
       <div><p className="text-2xl font-semibold">{card.streak}</p><p className="text-xs text-muted">{card.streak === 1 ? "Day streak" : "Days in a row"}</p></div>
       <Link href="/album" className="block"><p className="text-2xl font-semibold">{card.kanji}</p><p className="text-xs text-muted">Kanji collected</p></Link>
     </div>
+    {card.of ? <Link href="/achievements" className="mt-3 flex min-h-11 items-center justify-between border-t border-line pt-2 text-sm">
+      <span className="font-semibold">Achievements</span><span className="text-muted">{card.earned} of {card.of} <span className="text-accent">→</span></span>
+    </Link> : null}
   </section>;
 }

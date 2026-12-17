@@ -71,6 +71,20 @@ export function streak(days: string[], today: string): number {
   return count;
 }
 
+/** The longest run of days in a row ever played. */
+export function longestStreak(days: string[]): number {
+  const set = new Set(days);
+  let best = 0;
+  for (const day of set) {
+    const [y, m, d] = day.split("-").map(Number);
+    if (set.has(localDay(new Date(y, m - 1, d - 1)))) continue;   // not the start of a run
+    let run = 0, cur = day;
+    while (set.has(cur)) { run++; const [a, b, c] = cur.split("-").map(Number); cur = localDay(new Date(a, b - 1, c + 1)); }
+    best = Math.max(best, run);
+  }
+  return best;
+}
+
 /** Called after every saved practice; quiet if the browser cannot store. */
 export function markPlayed(storage: Pick<Storage, "getItem" | "setItem"> | undefined = typeof window === "undefined" ? undefined : window.localStorage) {
   if (!storage) return;

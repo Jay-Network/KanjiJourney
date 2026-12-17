@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.19.0 — 2026-12-17
+
+- Achievements at /achievements, linked from the Home level card ("Achievements 4 of 19"): the Android app's list (AchievementsViewModel: XP 100/500/1,000/5,000, levels 5/10/20, kanji mastered 10/50/100, days in a row 3/7/30/100, sessions 10/50/100, perfect 1/5), counted from what this browser keeps: album XP and levels (a kanji at Level 5 counts as mastered), days played (longest run) and the Kanji Quiz record (finished quizzes; a new perfect-quiz count starts now). Progress only: no coins, nothing to claim. Android's 500 and 1,000 mastered-kanji goals are left out (the web sets hold 267 kanji). Rules in lib/achievements.ts with tests.
+
 ## 0.18.0 — 2026-12-17
 
 - Battle turns are sentences (Jay 12-17 04:31: "I want battle mode to be about making sentences on the spot within time limit. Not answering boring quizzes. ... I need sentences evaluated live by Gemma during a battle mode too"). The Sentence strike replaces the meaning and reading questions: type a Japanese sentence that uses your current kanji within 45 seconds (its meaning and readings are shown as a cue). Time out = a miss.

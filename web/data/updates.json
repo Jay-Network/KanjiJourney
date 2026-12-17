@@ -1,4 +1,8 @@
 [
+  { "version": "0.19.0", "date": "2026-12-17", "items": [
+    "New: Achievements. 19 goals for XP, levels, kanji mastered, days in a row and perfect quizzes, each with its progress.",
+    "Open them from the level card on Home."
+  ] },
   { "version": "0.18.0", "date": "2026-12-17", "items": [
     "Battle is about making sentences now: write a Japanese sentence with your kanji before the clock runs out.",
     "Each sentence is checked live. A correct sentence hits, a more natural one hits harder, and a wrong one shows a better way to say it.",

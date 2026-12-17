@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.111 — 2026-12-17
+
+- Web 0.19.0: Achievements on the website, the Android list counted from the browser's album, days and quizzes. Android and iPad are unchanged in this release. (The Android sign-in screen's version + Update pair, cd53111, is committed and ships with the next Android release.)
+
 ## 1.4.110 — 2026-12-17
 
 - Web 0.18.0: Battle turns are Japanese sentences on a 45-second clock, checked live by Gemma (Jay 12-17). Android and iPad are unchanged in this release.
