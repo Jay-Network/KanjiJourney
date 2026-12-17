@@ -33,10 +33,11 @@ export const RIVALS: Rival[] = [
   { id: "storm", name: "Storm", note: "Hard · Strong kanji, few misses.", level: 6, accuracy: .85 },
 ];
 
-export type MoveKind = "meaning" | "reading" | "write";
+export type MoveKind = "sentence" | "write";
 export const MOVES: Record<MoveKind, { label: string; note: string; multiplier: number }> = {
-  meaning: { label: "Meaning strike", note: "Say what the rival's kanji means.", multiplier: 1 },
-  reading: { label: "Reading strike", note: "Choose a reading of the rival's kanji.", multiplier: 1.25 },
+  // Jay 12-17 04:31: "I want battle mode to be about making sentences on the spot within time limit. Not answering
+  // boring quizzes." A sentence with your kanji, checked live (lib/sentence-battle.ts): 1.25x, up to 2x when natural.
+  sentence: { label: "Sentence strike", note: "Make a sentence with your kanji before time runs out.", multiplier: 1.25 },
   // Jay 12-17 04:31: "Brush strike in the battle mode should ask the opponent to write your kanji. Not writing
   // your own. Also it should only happen once." So the opponent writes the attacker's kanji: a miss lets the strike
   // land for double power, a right writing blocks it. Each side has one per battle.
@@ -87,19 +88,19 @@ export function newBattle(deck: AlbumKanji[], collection: Collection, rival: Fig
     brushUsed: { player: false, rival: false } };
 }
 
-/** Meaning and reading strikes can be used every turn (a new question each time); the Brush strike once per battle. */
+/** The Sentence strike can be used every turn; the Brush strike once per battle. */
 export const canUse = (battle: Battle, move: MoveKind) => !battle.over && (move !== "write" || !battle.brushUsed.player);
 
 export type Strike = { battle: Battle; damage: number; fainted: boolean };
 
 /**
- * The player's strike: a right answer hits for power x the move's multiplier, a wrong one misses. For the Brush
+ * The player's strike: a right answer hits for power x the multiplier (a natural sentence earns more), a wrong one misses. For the Brush
  * strike, `right` means the rival failed to write the player's kanji, so the strike lands.
  */
-export function playerStrike(battle: Battle, move: MoveKind, right: boolean): Strike {
+export function playerStrike(battle: Battle, move: MoveKind, right: boolean, multiplier = MOVES[move].multiplier): Strike {
   if (battle.over || !canUse(battle, move)) return { battle, damage: 0, fainted: false };
   const attacker = battle.player[battle.pi], target = battle.rival[battle.ri];
-  const damage = right ? Math.round(attacker.power * MOVES[move].multiplier) : 0;
+  const damage = right ? Math.round(attacker.power * multiplier) : 0;
   const hp = Math.max(0, target.hp - damage);
   const rival = battle.rival.map((f, i) => i === battle.ri ? { ...f, hp } : f);
   const fainted = hp === 0;

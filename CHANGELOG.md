@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.110 — 2026-12-17
+
+- Web 0.18.0: Battle turns are Japanese sentences on a 45-second clock, checked live by Gemma (Jay 12-17). Android and iPad are unchanged in this release.
+
 ## 1.4.109 — 2026-12-17
 
 - Web 0.17.0: Battle's Brush strike makes the opponent write your kanji, once per battle per side (Jay 12-17). Android and iPad are unchanged in this release.

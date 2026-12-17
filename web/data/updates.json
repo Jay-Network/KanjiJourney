@@ -1,4 +1,9 @@
 [
+  { "version": "0.18.0", "date": "2026-12-17", "items": [
+    "Battle is about making sentences now: write a Japanese sentence with your kanji before the clock runs out.",
+    "Each sentence is checked live. A correct sentence hits, a more natural one hits harder, and a wrong one shows a better way to say it.",
+    "If a sentence can't be checked in time, the battle says so, and a sentence that uses your kanji counts as a basic hit."
+  ] },
   { "version": "0.17.0", "date": "2026-12-17", "items": [
     "Battle: the Brush strike now makes your rival write your kanji. If it can't, you hit for double power. Once per battle.",
     "Your rival has a Brush strike too: write its kanji to block it.",

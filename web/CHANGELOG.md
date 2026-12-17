@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.18.0 — 2026-12-17
+
+- Battle turns are sentences (Jay 12-17 04:31: "I want battle mode to be about making sentences on the spot within time limit. Not answering boring quizzes. ... I need sentences evaluated live by Gemma during a battle mode too"). The Sentence strike replaces the meaning and reading questions: type a Japanese sentence that uses your current kanji within 45 seconds (its meaning and readings are shown as a cue). Time out = a miss.
+- Grading is one swappable step (lib/sentence-battle.ts, lib/sentence-grader-server.ts): code checks first (uses the kanji, Japanese script only, a whole sentence, under 60 characters), then Gemma through this site's server: POST /api/battle/grade -> jworks:154's grader (KANJI_GRADER_URL, default http://172.19.0.1:11452 on n8n_web; only the kanji and the sentence are sent). A correct sentence hits for 1.25x, up to 2x when Gemma rates it natural; a wrong one misses and shows Gemma's meaning and a better way. When the grader is cold, down or slower than 6 s, the turn says "Gemma could not check this one live" and a sentence that passed the code checks counts as a basic hit: no made-up grade. A battle start calls /api/battle/warm (a cold model takes about a minute). 20 grades per client per minute.
+- The Brush strikes from 0.17.0 stay. While blocking the rival's Brush strike, only the hit and the call show above the pad, so Block stays in reach.
+
 ## 0.17.0 — 2026-12-17
 
 - Battle, Jay 12-17 04:31 (via tutoringjay:0): "Brush strike in the battle mode should ask the opponent to write your kanji. Not writing your own. Also it should only happen once." The Brush strike now asks the rival to write the player's kanji: stronger rivals write better (Sprout 45%, Lantern 65%, Storm 85% of the time); if the rival fails, the strike lands for double power. Each side has one Brush strike per battle. The rival uses its own once its kanji is at half health: the player writes the rival's kanji from memory of the card, no outline (the site's free-hand check, pass at 80), to block it; "Can't draw? Take the hit" keeps a player without a pointer moving.

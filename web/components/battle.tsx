@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { questionFor, rarity, readCollection, type AlbumKanji, type Collection, type Question } from "@/lib/collection";
+import { rarity, readCollection, type Collection } from "@/lib/collection";
+import { checkSentence, sentenceStrike, SENTENCE_MAX, SENTENCE_SECONDS, sentenceMultiplier, type GradeAnswer } from "@/lib/sentence-battle";
 import { BATTLE_XP, DECK_SIZE, MOVES, RIVALS, canUse, growDeck, newBattle, playerStrike, rivalBrush, rivalStrike, rivalTeam,
   rivalWantsBrush, rivalWrites,
   strength, suggestDeck, validDeck, type Battle as Fight, type Fighter, type MoveKind, type Rival, type RivalId } from "@/lib/battle";
@@ -18,14 +19,14 @@ import styles from "./battle.module.css";
 // screen: pick a deck from your own kanji, pick a rival, then every strike is a kanji question. No coins.
 
 type Line = { text: string; tone?: "good" | "bad" };
-type Step = { at: "move" } | { at: "ask"; move: "meaning" | "reading"; question: Question }
+type Step = { at: "move" } | { at: "sentence"; until: number } | { at: "grading" }
   | { at: "defend"; lines: Line[] }
   | { at: "log"; lines: Line[] };
 type Game = { rival: Rival; deck: string[]; fight: Fight; step: Step };
 type Outcome = { result: "won" | "lost"; rival: Rival; deck: string[]; turns: number; lines: Line[];
   before: Collection; after: Collection; saved: boolean };
 
-const MOVE_ORDER: MoveKind[] = ["write", "reading", "meaning"];
+const MOVE_ORDER: MoveKind[] = ["sentence", "write"];
 
 // Original line marks for the three rivals.
 const MARKS: Record<RivalId, string> = {
@@ -73,9 +74,18 @@ function Side({ title, team, index, mine = false }: { title: string; team: Fight
   </section>;
 }
 
-/** Can this strike ask its question about this kanji? (Every kanji in today's sets can; this guards new data.) */
-const askable = (k: AlbumKanji, move: MoveKind) => move === "write" ||
-  (move === "meaning" ? k.meanings.length > 0 : k.onReadings.length + k.kunReadings.length > 0);
+/** Asks this site's server, which asks Gemma. Any failure is "unavailable", never a guessed grade. */
+async function askGrade(kanji: string, sentence: string): Promise<GradeAnswer> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch("/api/battle/grade", { method: "POST", signal: controller.signal,
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kanji, sentence }) });
+    const v = await res.json() as GradeAnswer;
+    return res.ok && v?.state === "graded" ? v : { state: "unavailable" };
+  } catch { return { state: "unavailable" }; }
+  finally { clearTimeout(timer); }
+}
 
 function Lines({ lines }: { lines: Line[] }) {
   return <div className={styles.log}>
@@ -92,6 +102,8 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
   const [game, setGame] = useState<Game | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [strokes, setStrokes] = useState<Point[][]>([]);
+  const [draft, setDraft] = useState("");
+  const [left, setLeft] = useState(SENTENCE_SECONDS);
   const [said, setSaid] = useState("");
   const focus = useRef<HTMLHeadingElement>(null);
   const answered = useRef(false);
@@ -136,6 +148,8 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
     if (!team.length) return;
     setOutcome(null);
     setSaid("");
+    // A cold Gemma takes about a minute: start it with the battle. Fire and forget.
+    void fetch("/api/battle/warm", { method: "POST" }).catch(() => {});
     setStrokes([]);
     setGame({ rival, deck: chosen, fight: newBattle(chosen.map(l => byLiteral.get(l)!), collection, team), step: { at: "move" } });
     onFighting(true);
@@ -147,7 +161,7 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
     onFighting(false);
   }
 
-  function choose(move: MoveKind) {
+  function choose(move: MoveKind, at: number) {
     if (!game || !canUse(game.fight, move)) return;
     const me = game.fight.player[game.fight.pi];
     if (move === "write") {
@@ -157,10 +171,24 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
         wrote ? undefined : `${game.rival.name} could not write ${me.literal}!`);
       return;
     }
-    const about = byLiteral.get(game.fight.rival[game.fight.ri].literal)!;
-    if (!askable(about, move)) return;
-    setGame({ ...game, step: { at: "ask", move, question: questionFor(about, set.kanji, move) } });
+    setDraft("");
+    setLeft(SENTENCE_SECONDS);
+    setGame({ ...game, step: { at: "sentence", until: at + SENTENCE_SECONDS * 1000 } });
   }
+
+  /** The sentence goes through the code checks here, then to Gemma; the strike follows the answer. */
+  async function submitSentence(at: number) {
+    if (!game || game.step.at !== "sentence" || answered.current || at - shownAt.current < 350) return;
+    const me = game.fight.player[game.fight.pi];
+    const check = checkSentence(me.literal, draft);
+    if (!check.ok) { resolve("sentence", false, (check as { reason: string }).reason, at); return; }
+    const sentence = (check as { sentence: string }).sentence;
+    const current = game;
+    setGame({ ...game, step: { at: "grading" } });
+    const strike = sentenceStrike(me.literal, await askGrade(me.literal, sentence));
+    resolveFrom(current, "sentence", strike.right, "Not quite.", { multiplier: strike.multiplier, notes: [`“${sentence}”`, ...strike.notes] });
+  }
+
 
   function finish(current: Game, fight: Fight, lines: Line[]) {
     let before = collection;
@@ -193,14 +221,21 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
    */
   function resolve(move: MoveKind, right: boolean, miss: string, at: number, lead?: string) {
     if (!game || answered.current || at - shownAt.current < 350) return;
+    resolveFrom(game, move, right, miss, { lead });
+  }
+
+  function resolveFrom(game: Game, move: MoveKind, right: boolean, miss: string,
+    extra: { lead?: string; multiplier?: number; notes?: string[] } = {}) {
+    if (answered.current && extra.multiplier === undefined) return;
     answered.current = true;
+    const { lead, multiplier, notes = [] } = extra;
     const who = game.rival.name;
     const me = game.fight.player[game.fight.pi], target = game.fight.rival[game.fight.ri];
-    const mine = playerStrike(game.fight, move, right);
+    const mine = playerStrike(game.fight, move, right, multiplier);
     let fight = mine.battle;
-    const lines: Line[] = [...(lead ? [{ text: lead }] : []), right
+    const lines: Line[] = [...(lead ? [{ text: lead }] : []), ...notes.slice(0, 1).map(text => ({ text })), right
       ? { text: `${MOVES[move].label}! ${me.literal} hits ${target.literal} for ${mine.damage}.`, tone: "good" as const }
-      : { text: miss, tone: "bad" as const }];
+      : { text: miss, tone: "bad" as const }, ...notes.slice(1).map(text => ({ text }))];
     if (mine.fainted) lines.push(downLine(who, target.literal, fight, false));
     if (!fight.over && rivalWantsBrush(fight)) {
       // The rival's one Brush strike: the player must write the rival's kanji to block it.
@@ -234,6 +269,17 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
     settle(game, theirs.battle, lines);
   }
 
+  // The clock for a sentence: it runs from the tap that chose the strike; at zero the strike misses.
+  const until = game?.step.at === "sentence" ? game.step.until : 0;
+  useEffect(() => {
+    if (!until) return;
+    const tick = setInterval(() => setLeft(Math.max(0, Math.ceil((until - performance.now()) / 1000))), 250);
+    return () => clearInterval(tick);
+  }, [until]);
+  useEffect(() => {
+    if (until && left === 0 && game?.step.at === "sentence" && !answered.current) resolve("sentence", false, "Time's up.", Infinity);
+  });
+
   if (!ready) return null;
   // Always mounted through the fight and the result, so a screen reader hears each turn.
   const live = <p key="said" className={styles.quiet} aria-live="polite">{said}</p>;
@@ -242,6 +288,9 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
     const { fight, step } = game;
     const me = fight.player[fight.pi], target = fight.rival[fight.ri];
     const rivalPaths = strokePaths(byLiteral.get(target.literal)!.strokeSvg);
+    const mineKanji = byLiteral.get(me.literal)!;
+    const mine = { literal: me.literal, meanings: mineKanji.meanings,
+      readings: [...mineKanji.onReadings.slice(0, 1), ...mineKanji.kunReadings.slice(0, 1)].join(" · ") };
     const another = <button type="button" className={styles.plain} onClick={() => setGame({ ...game, step: { at: "move" } })}>Choose another strike</button>;
     return <>
       {live}
@@ -254,35 +303,41 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
           <div className={styles.moves}>
             {MOVE_ORDER.map(move => {
               const spent = !canUse(fight, move);
-              const open = !spent && askable(byLiteral.get(target.literal)!, move);
+              const open = !spent;
               return <button type="button" key={move} className={`${styles.move} ${move === "write" ? styles.brush : ""}`}
-                disabled={!open} onClick={() => choose(move)}>
+                disabled={!open} onClick={event => choose(move, event.timeStamp)}>
                 <span><strong>{MOVES[move].label}</strong>{open
                   ? move === "write" ? <>{game.rival.name} must write your <span lang="ja">{me.literal}</span>. Once per battle.</>
-                    : move === "reading" ? <>Choose a reading of <span lang="ja">{target.literal}</span>.</>
-                    : <>Say what <span lang="ja">{target.literal}</span> means.</>
-                  : spent ? <>Used in this battle.</> : <>Not ready for this kanji.</>}</span>
-                <b>{Math.round(me.power * MOVES[move].multiplier)} damage</b>
+                    : <>Make a sentence with your <span lang="ja">{me.literal}</span> in {SENTENCE_SECONDS} seconds.</>
+                  : <>Used in this battle.</>}</span>
+                <b>{move === "sentence" ? `${Math.round(me.power * sentenceMultiplier(0))}-${Math.round(me.power * sentenceMultiplier(3))}`
+                  : Math.round(me.power * MOVES[move].multiplier)} damage</b>
               </button>;
             })}
           </div>
           <button type="button" className={styles.plain} onClick={leave}>Leave this battle</button>
         </>}
-        {step.at === "ask" && <>
-          <h2 ref={focus} tabIndex={-1}>{step.move === "meaning"
-            ? <>What does <span lang="ja">{target.literal}</span> mean?</>
-            : <>Choose a reading of <span lang="ja">{target.literal}</span>.</>}</h2>
-          <div className={`${styles.choices} ${step.move === "meaning" ? "" : styles.japanese}`}>
-            {step.question.choices.map(choice => <button type="button" key={choice} lang={step.move === "meaning" ? undefined : "ja"}
-              onClick={event => resolve(step.move, choice === step.question.answer, step.move === "meaning"
-                ? `Not quite. ${target.literal} means “${step.question.answer}”.`
-                : `Not quite. ${target.literal} can be read ${step.question.answer}.`, event.timeStamp)}>{choice}</button>)}
-          </div>
+        {step.at === "sentence" && <form onSubmit={event => { event.preventDefault(); void submitSentence(event.timeStamp); }}>
+          <h2 ref={focus} tabIndex={-1}>Make a sentence with <span lang="ja">{me.literal}</span></h2>
+          <p className={styles.cue}><span lang="ja">{mine.literal}</span> {mine.meanings.slice(0, 2).join(", ")}
+            {mine.readings && <> · <span lang="ja">{mine.readings}</span></>}</p>
+          <div className={styles.clock} aria-live="off"><span>{left} s</span>
+            <progress className={styles.hp} max={SENTENCE_SECONDS} value={left} aria-label={`${left} seconds left`} /></div>
+          <label className={styles.quiet} htmlFor="battle-sentence">Your sentence</label>
+          <input id="battle-sentence" className={styles.sentence} lang="ja" value={draft} maxLength={SENTENCE_MAX}
+            autoComplete="off" autoCorrect="off" enterKeyHint="send" placeholder="Type a Japanese sentence"
+            onChange={event => setDraft(event.target.value)} />
+          <button type="submit" className={styles.go} disabled={!draft.trim()}>Strike</button>
           {another}
+        </form>}
+        {step.at === "grading" && <>
+          <h2 ref={focus} tabIndex={-1}>Checking your sentence…</h2>
+          <p className={styles.cue}>One moment.</p>
         </>}
         {step.at === "defend" && <>
           <h2 ref={focus} tabIndex={-1}>Write <span lang="ja">{target.literal}</span> to block</h2>
-          <Lines lines={step.lines} />
+          {/* Only the hit and the call here, so the pad stays in reach; the whole turn shows after the block. */}
+          <Lines lines={step.lines.filter(l => l.tone)} />
           <div className={`${styles.pad} ${styles.padSmall}`}>
             <WritingPad strokes={strokes} onChange={setStrokes} label={`Write ${target.literal} here to block the Brush strike`} />
           </div>
@@ -365,7 +420,7 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
     </div>
     <details className={styles.info}>
       <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="How battles work">i</summary>
-      <p>Meaning and reading strikes are kanji questions about your rival&apos;s kanji. A right answer hits; a wrong one misses.</p>
+      <p>Sentence strike: write a Japanese sentence that uses your kanji before the clock runs out. It is checked live: a correct sentence hits, a more natural one hits harder. If it can&apos;t be checked in time, a sentence that uses your kanji counts as a basic hit, and the battle says so.</p>
       <p>Brush strike, once per battle: your rival must write your kanji. If it can&apos;t, you hit for double power. Your rival has one too: write its kanji to block it.</p>
       <p>Higher-level and rarer kanji have more health and power. After a battle every kanji in your deck grows: more for a win.</p>
       <p>A few kanji have no stroke data yet and stay out of decks.</p>
