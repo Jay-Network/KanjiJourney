@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.106 — 2026-12-17
+
+- Web 0.15.0: Students on the owner's admin page: add, edit, group and order, archive and restore (Jay 12-16). Android and iPad are unchanged in this release.
+
 ## 1.4.105 — 2026-12-17
 
 - Web 0.14.0: the website's Kanji Quiz ends with two writing questions, stroke order (25 points) and writing from memory (40 points), as Jay asked in the admin chat 12-14. Android and iPad are unchanged in this release.

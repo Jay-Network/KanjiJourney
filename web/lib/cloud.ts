@@ -1,5 +1,6 @@
 import { authClient } from "./auth";
 import { blobFromStorage, mergeBlobs, readBlob, writeBlobToStorage } from "./album-sync";
+import { failure, type Student, type StudentDraft, type StudentPatch } from "./students";
 
 // The three Auth Hub tables (jayhub-mac:110's 001_kanji_tables.sql, live 12-13). Row-level security does the
 // gating: a player reads and writes only their own album; todos and test results answer only to the owner's email.
@@ -79,3 +80,20 @@ export async function addResult(item: string, result: DbResult["result"]): Promi
   if (!s) return false;
   return !(await s.client.from("kanji_test_results").insert({ item: item.slice(0, 100), result })).error;
 }
+
+/** Students (owner only). Each call answers the hub's rows, or what to tell the owner. */
+type StudentsAnswer = { students: Student[] } | { error: string };
+async function studentsCall(fn: string, args?: Record<string, unknown>): Promise<StudentsAnswer> {
+  const s = await session();
+  if (!s) return { error: failure({ code: "42501" }) };
+  try {
+    const { data, error } = await s.client.rpc(fn, args);
+    return error ? { error: failure(error) } : { students: (data ?? []) as Student[] };
+  } catch { return { error: failure(null) }; }
+}
+export const listStudents = () => studentsCall("students_admin_list");
+export const addStudent = (d: StudentDraft) => studentsCall("students_admin_add",
+  { p_email: d.email.trim(), p_display_name: d.name.trim(), p_group: d.group.trim(), p_note: d.note.trim() });
+export const updateStudent = (userId: string, p: StudentPatch) => studentsCall("students_admin_update", {
+  p_user_id: userId, p_display_name: p.display_name ?? null, p_group: p.student_group ?? null,
+  p_note: p.note ?? null, p_status: p.status ?? null, p_sort_order: p.sort_order ?? null });

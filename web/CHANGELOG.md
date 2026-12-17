@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.15.0 — 2026-12-17
+
+- Owner page: a Students section (Jay 12-16: "on the admin dashboard of all my websites and apps, I should be able to add new students, edit their info, and organize them"). Add a student by name and Google email (an existing account with that email is reused), edit name, group and note, move a student up or down inside their group, archive and restore (there is no delete). Shows each student's sign-in state. Data and checks live on the JNM Auth Hub (jayhub:110's migration 005: students_admin_list / _add / _update, owner-only through kanji_is_owner()), called with the owner's own sign-in; the site forwards only those three functions (next.config.ts). Pure rules in lib/students.ts with tests; no student names in this repo.
+
 ## 0.14.0 — 2026-12-17
 
 - Kanji Quiz writing bonus (Jay, admin chat 12-14: "Can we have higher score questions at the end of each quiz that involve writing? One is guessing the stroke order, another is writing free form"). After the ten choice questions come two writing questions about two different kanji from that quiz: "Write the strokes in order" (trace it on an unnumbered outline, each stroke in its order and direction; 25 points) and "Write from memory" (a blank square with its meaning and reading; 40 points; the kanji with fewer strokes). Choice questions stay 10 points: the most is 165. Same words and points as the Android quiz.

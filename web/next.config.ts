@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
       { source: "/rest/v1/:table(kanji_progress|kanji_todos|kanji_test_results)",
         destination: `${supabaseUrl}/rest/v1/:table` },
       { source: "/rest/v1/rpc/kanji_is_owner", destination: `${supabaseUrl}/rest/v1/rpc/kanji_is_owner` },
+      // Students on the owner's admin page (jayhub:110's 005): owner-only on the hub, called with the owner's own sign-in.
+      { source: "/rest/v1/rpc/:fn(students_admin_list|students_admin_add|students_admin_update)",
+        destination: `${supabaseUrl}/rest/v1/rpc/:fn` },
     ];
   },
   async headers() {

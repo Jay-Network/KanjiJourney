@@ -1,4 +1,7 @@
 [
+  { "version": "0.15.0", "date": "2026-12-17", "items": [
+    "Owner page: add students, edit their name, group and note, put them in order inside each group, and archive or restore them."
+  ] },
   { "version": "0.14.0", "date": "2026-12-17", "items": [
     "New in the Kanji Quiz: two writing questions at the end, for more points.",
     "Write the strokes in order (25 points): trace a kanji from the quiz on its outline, stroke by stroke.",
