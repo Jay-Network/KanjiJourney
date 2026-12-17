@@ -47,6 +47,9 @@ import com.jworks.kanjijourney.android.ui.theme.GlassTextPrimary
 import com.jworks.kanjijourney.android.ui.theme.GlassTextSecondary
 import com.jworks.kanjijourney.android.ui.theme.GlassTextMuted
 import com.jworks.kanjijourney.android.ui.theme.GlassTopBar
+import com.jworks.kanjijourney.android.ui.theme.CardPaper
+import com.jworks.kanjijourney.android.ui.theme.Line
+import com.jworks.kanjijourney.android.ui.theme.Wash
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -153,14 +156,14 @@ private fun GameCard(
     val shape = RoundedCornerShape(16.dp)
     val cardGradient = Brush.linearGradient(
         colors = if (isPlayable)
-            listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.05f))
+            listOf(CardPaper, CardPaper)
         else
-            listOf(Color.White.copy(alpha = 0.05f), Color.White.copy(alpha = 0.02f))
+            listOf(Wash, Wash)
     )
     val borderColor = if (isPlayable)
         accentColor.copy(alpha = 0.35f)
     else
-        Color.White.copy(alpha = 0.08f)
+        Line
 
     Box(
         modifier = Modifier
@@ -216,7 +219,7 @@ private fun GameCard(
                     color = GlassTextMuted,
                     modifier = Modifier
                         .background(
-                            color = Color.White.copy(alpha = 0.08f),
+                            color = Wash,
                             shape = RoundedCornerShape(8.dp)
                         )
                         .padding(horizontal = 8.dp, vertical = 4.dp)

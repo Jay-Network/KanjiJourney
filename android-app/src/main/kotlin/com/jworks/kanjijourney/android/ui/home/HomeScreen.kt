@@ -59,6 +59,7 @@ import com.jworks.kanjijourney.android.ui.theme.GlassTopBar
 import com.jworks.kanjijourney.core.domain.model.GradeMastery
 import com.jworks.kanjijourney.core.domain.model.MasteryLevel
 import com.jworks.kanjijourney.core.domain.model.UserLevel
+import com.jworks.kanjijourney.android.ui.theme.Wash
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,7 +112,7 @@ fun HomeScreen(
                                 },
                                 modifier = Modifier
                                     .background(
-                                        color = Color.White.copy(alpha = 0.10f),
+                                        color = Wash,
                                         shape = RoundedCornerShape(8.dp)
                                     )
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
@@ -135,7 +136,7 @@ fun HomeScreen(
                             color = StateColors.Gold,
                             modifier = Modifier
                                 .background(
-                                    color = Color.White.copy(alpha = 0.10f),
+                                    color = Wash,
                                     shape = RoundedCornerShape(8.dp)
                                 )
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
@@ -221,7 +222,7 @@ fun HomeScreen(
                             .height(6.dp)
                             .clip(RoundedCornerShape(8.dp)),
                         color = GameColors.Writing,
-                        trackColor = Color.White.copy(alpha = 0.08f)
+                        trackColor = Wash
                     )
                     if (uiState.nextTierName != null && uiState.nextTierLevel != null) {
                         Spacer(modifier = Modifier.height(4.dp))
@@ -524,7 +525,7 @@ private fun LearningPathCard(
                 progress = { progress.coerceIn(0f, 1f) },
                 modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(8.dp)),
                 color = color,
-                trackColor = Color.White.copy(alpha = 0.08f)
+                trackColor = Wash
             )
             Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.labelSmall,
                 color = color, fontSize = 12.sp)

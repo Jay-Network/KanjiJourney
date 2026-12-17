@@ -59,7 +59,7 @@ fun MainScaffold(
     val currentRoute = navBackStackEntry?.destination?.route
 
     val selectedColor = GlassBrand.current
-    val unselectedColor = Color.White.copy(alpha = 0.50f)
+    val unselectedColor = GlassTextSecondary
 
     Scaffold(
         containerColor = GlassBackground,

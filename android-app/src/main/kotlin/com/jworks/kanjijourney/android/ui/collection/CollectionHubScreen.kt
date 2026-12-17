@@ -63,6 +63,9 @@ import com.jworks.kanjijourney.core.domain.model.CollectedItem
 import com.jworks.kanjijourney.core.domain.model.Kanji
 import com.jworks.kanjijourney.core.domain.model.KanaType
 import com.jworks.kanjijourney.core.domain.model.Radical
+import com.jworks.kanjijourney.android.ui.theme.CardPaper
+import com.jworks.kanjijourney.android.ui.theme.Line
+import com.jworks.kanjijourney.android.ui.theme.Wash
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -463,9 +466,9 @@ private fun KanjiGridItem(
     val borderColor = collectedItem?.let { Color(it.rarity.colorValue) }
     val cardGradient = Brush.linearGradient(
         colors = if (isCollected)
-            listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.05f))
+            listOf(CardPaper, CardPaper)
         else
-            listOf(Color.White.copy(alpha = 0.04f), Color.White.copy(alpha = 0.02f))
+            listOf(Wash, Wash)
     )
 
     Box(
@@ -477,7 +480,7 @@ private fun KanjiGridItem(
                 if (borderColor != null)
                     Modifier.border(2.dp, borderColor, shape)
                 else
-                    Modifier.border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+                    Modifier.border(1.dp, Line, shape)
             )
             .then(
                 if (isCollected) Modifier.clickable(onClick = onClick)
@@ -536,9 +539,9 @@ private fun RadicalGridItem(
     val borderColor = collectedItem?.let { Color(it.rarity.colorValue) }
     val cardGradient = Brush.linearGradient(
         colors = if (isCollected)
-            listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.05f))
+            listOf(CardPaper, CardPaper)
         else
-            listOf(Color.White.copy(alpha = 0.04f), Color.White.copy(alpha = 0.02f))
+            listOf(Wash, Wash)
     )
 
     Box(
@@ -550,7 +553,7 @@ private fun RadicalGridItem(
                 if (borderColor != null)
                     Modifier.border(2.dp, borderColor, shape)
                 else
-                    Modifier.border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+                    Modifier.border(1.dp, Line, shape)
             )
             .then(
                 if (isCollected) Modifier.clickable { onClick() }
@@ -594,9 +597,9 @@ private fun KanaGridItem(
     val borderColor = collectedItem?.let { Color(it.rarity.colorValue) }
     val cardGradient = Brush.linearGradient(
         colors = if (isCollected)
-            listOf(Color.White.copy(alpha = 0.12f), Color.White.copy(alpha = 0.05f))
+            listOf(CardPaper, CardPaper)
         else
-            listOf(Color.White.copy(alpha = 0.04f), Color.White.copy(alpha = 0.02f))
+            listOf(Wash, Wash)
     )
 
     Box(
@@ -608,7 +611,7 @@ private fun KanaGridItem(
                 if (borderColor != null)
                     Modifier.border(2.dp, borderColor, shape)
                 else
-                    Modifier.border(1.dp, Color.White.copy(alpha = 0.06f), shape)
+                    Modifier.border(1.dp, Line, shape)
             )
             .then(
                 if (isCollected) Modifier.clickable { onClick() }

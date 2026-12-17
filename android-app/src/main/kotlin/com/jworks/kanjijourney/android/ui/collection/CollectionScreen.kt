@@ -49,6 +49,7 @@ import com.jworks.kanjijourney.android.ui.theme.GlassTextMuted
 import com.jworks.kanjijourney.android.ui.theme.GlassTextPrimary
 import com.jworks.kanjijourney.android.ui.theme.GlassTextSecondary
 import com.jworks.kanjijourney.android.ui.theme.GlassTopBar
+import com.jworks.kanjijourney.android.ui.theme.Wash
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -178,7 +179,7 @@ fun CollectionScreen(
                 ) {
                     LinearProgressIndicator(
                         color = GlassBrand.current,
-                        trackColor = Color.White.copy(alpha = 0.08f)
+                        trackColor = Wash
                     )
                 }
             } else if (uiState.filteredItems.isEmpty()) {

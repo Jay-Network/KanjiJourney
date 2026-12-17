@@ -32,7 +32,7 @@ import com.jworks.kanjijourney.android.R
 // ── Brand colors (per-app, used sparingly: borders, icon tints, glows) ──
 
 object GlassBrand {
-    val KanjiJourney = Color(0xFFFF6B35)   // warm orange
+    val KanjiJourney = Color(0xFFB53B2D)   // seal red: the one accent (docs/DESIGN.md, Jay 12-14 "one look")
     val KanjiLens = Color(0xFF0D9488)    // teal
     val EigoQuest = Color(0xFF4A90D9)    // blue
     val EigoLens = Color(0xFF4F46E5)     // indigo
@@ -52,28 +52,40 @@ val DmSansFamily = FontFamily(
 
 // ── Glass color palette ────────────────────────────────────────────
 
-val GlassBackground = Color(0xFF050508)
-val GlassSurfaceLight = Color(0xFF12121E)
-val GlassSurfaceDark = Color(0xFF08080F)
-val GlassBorder = GlassBrand.current.copy(alpha = 0.28f)
-val GlassBorderHover = GlassBrand.current.copy(alpha = 0.45f)
-val GlassTextPrimary = Color.White
-val GlassTextSecondary = Color.White.copy(alpha = 0.65f)
-val GlassTextMuted = Color.White.copy(alpha = 0.4f)
+// One look on phone, iPad and web (docs/DESIGN.md): the website's paper and ink. The old "Glass" names stay so
+// every screen follows without a rename; their values are the shared tokens now.
+val Paper = Color(0xFFF7F4EC)
+val CardPaper = Color(0xFFFFFDF7)
+val Ink = Color(0xFF292D29)
+val Muted = Color(0xFF696B61)
+val Line = Color(0xFFD5D0C3)
+val Wash = Color(0xFFEEE9DE)
+val Accent = Color(0xFFB53B2D)
+val AccentDeep = Color(0xFF8F2D23)
+val CoinGold = Color(0xFFB8860B)
+
+val GlassBackground = Paper
+val GlassSurfaceLight = CardPaper
+val GlassSurfaceDark = Wash
+val GlassBorder = Line
+val GlassBorderHover = Muted
+val GlassTextPrimary = Ink
+val GlassTextSecondary = Muted
+val GlassTextMuted = Muted.copy(alpha = 0.75f)
 
 val GlassCardGradient: Brush
     get() = Brush.linearGradient(
         colors = listOf(
-            Color.White.copy(alpha = 0.10f),
-            Color.White.copy(alpha = 0.04f)
+            CardPaper,
+            CardPaper
         )
     )
 
 val GlassCardDisabledGradient: Brush
     get() = Brush.linearGradient(
         colors = listOf(
-            Color.White.copy(alpha = 0.05f),
-            Color.White.copy(alpha = 0.02f)
+            Wash,
+            Wash
         )
     )
 
@@ -99,7 +111,7 @@ fun GlassCard(
 @Composable
 fun GlassChip(
     selected: Boolean,
-    selectedColor: Color = Color(0xFFFF6B35),
+    selectedColor: Color = Accent,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
@@ -107,11 +119,11 @@ fun GlassChip(
     val bg = if (selected)
         selectedColor.copy(alpha = 0.30f)
     else
-        Color.White.copy(alpha = 0.06f)
+        Ink.copy(alpha = 0.06f)
     val border = if (selected)
         selectedColor.copy(alpha = 0.40f)
     else
-        Color.White.copy(alpha = 0.10f)
+        Ink.copy(alpha = 0.10f)
 
     Box(
         modifier = modifier
@@ -135,8 +147,8 @@ fun GlassTopBar(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color.White.copy(alpha = 0.10f),
-                        Color.White.copy(alpha = 0.05f)
+                        CardPaper,
+                        CardPaper
                     )
                 )
             )
@@ -145,14 +157,14 @@ fun GlassTopBar(
                 drawRect(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            GlassBrand.current.copy(alpha = 0.14f),
+                            Color.Transparent,
                             Color.Transparent
                         )
                     )
                 )
                 // Bottom border — orange-tinted divider
                 drawLine(
-                    color = GlassBrand.current.copy(alpha = 0.40f),
+                    color = Line,
                     start = Offset(0f, size.height),
                     end = Offset(size.width, size.height),
                     strokeWidth = 1.dp.toPx()
@@ -193,8 +205,8 @@ fun GlassNavigationBar(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color.White.copy(alpha = 0.05f),
-                        Color.White.copy(alpha = 0.10f)
+                        CardPaper,
+                        CardPaper
                     )
                 )
             )
@@ -203,14 +215,14 @@ fun GlassNavigationBar(
                 drawRect(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            GlassBrand.current.copy(alpha = 0.06f),
+                            Color.Transparent,
                             Color.Transparent
                         )
                     )
                 )
                 // Top divider line — orange-tinted
                 drawLine(
-                    color = GlassBrand.current.copy(alpha = 0.25f),
+                    color = Line,
                     start = Offset(0f, 0f),
                     end = Offset(size.width, 0f),
                     strokeWidth = 1.dp.toPx()

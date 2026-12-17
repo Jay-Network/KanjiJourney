@@ -59,6 +59,8 @@ import com.jworks.kanjijourney.android.ui.theme.GlassTextSecondary
 import com.jworks.kanjijourney.android.ui.theme.GlassTopBar
 import com.jworks.kanjijourney.core.domain.model.GameMode
 import com.jworks.kanjijourney.core.domain.model.KanaType
+import com.jworks.kanjijourney.android.ui.theme.CardPaper
+import com.jworks.kanjijourney.android.ui.theme.Wash
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -142,8 +144,8 @@ fun StudyScreen(
                     val shape = RoundedCornerShape(12.dp)
                     val borderColor = when {
                         isSelected -> modeInfo.color.copy(alpha = 0.50f)
-                        isAccessible -> Color.White.copy(alpha = 0.10f)
-                        else -> Color.White.copy(alpha = 0.05f)
+                        isAccessible -> CardPaper
+                        else -> Wash
                     }
                     val cardGradient = Brush.linearGradient(
                         colors = when {
@@ -152,12 +154,12 @@ fun StudyScreen(
                                 modeInfo.color.copy(alpha = 0.10f)
                             )
                             isAccessible -> listOf(
-                                Color.White.copy(alpha = 0.10f),
-                                Color.White.copy(alpha = 0.04f)
+                                CardPaper,
+                                CardPaper
                             )
                             else -> listOf(
-                                Color.White.copy(alpha = 0.04f),
-                                Color.White.copy(alpha = 0.02f)
+                                Wash,
+                                Wash
                             )
                         }
                     )

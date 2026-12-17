@@ -47,19 +47,26 @@ private val DarkColors = darkColorScheme(
     onSurface = Color(0xFFE6E1E5),
 )
 
-private val GlassDarkColors = darkColorScheme(
-    primary = Color(0xFFFF6B35),
-    onPrimary = Color.White,
-    secondary = Color(0xFF26A69A),
-    onSecondary = Color.White,
-    tertiary = Color(0xFFFFD54F),
-    onTertiary = Color.Black,
-    background = Color(0xFF050508),
-    onBackground = Color.White,
-    surface = Color(0xFF12121E),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF08080F),
-    onSurfaceVariant = Color.White.copy(alpha = 0.65f),
+private val GlassDarkColors = lightColorScheme(
+    // One look with the website (docs/DESIGN.md): paper and ink, seal-red accent.
+    primary = Accent,
+    onPrimary = CardPaper,
+    primaryContainer = Wash,
+    onPrimaryContainer = AccentDeep,
+    secondary = AccentDeep,
+    onSecondary = CardPaper,
+    tertiary = CoinGold,
+    onTertiary = CardPaper,
+    background = Paper,
+    onBackground = Ink,
+    surface = CardPaper,
+    onSurface = Ink,
+    surfaceVariant = Wash,
+    onSurfaceVariant = Muted,
+    outline = Line,
+    outlineVariant = Line,
+    error = Accent,
+    onError = CardPaper,
 )
 
 private val GlassTypography = Typography(
