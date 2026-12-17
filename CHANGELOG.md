@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.114 — 2026-12-17
+
+- Web 0.22.0: checked example sentences on album kanji cards (first batch: 21 sentences, 9 N5 kanji). Android and iPad are unchanged in this release.
+
 ## 1.4.113 — 2026-12-17
 
 - Web 0.21.0: study time on Home, and milestones (achievements, day streaks among them) make the next album draw a rarer kanji (Jay 12-14). Android and iPad are unchanged in this release.

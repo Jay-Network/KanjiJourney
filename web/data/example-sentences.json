@@ -1,0 +1,146 @@
+{
+ "中": [
+  {
+   "sentence": "中国へ行きます。",
+   "reading": "ちゅうごくへいきます。",
+   "english": "I will go to China.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "一日中休みます。",
+   "reading": "いちにちじゅうやすみます。",
+   "english": "I will rest all day long.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "中に入ります。",
+   "reading": "なかにはいります。",
+   "english": "I will go inside.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "二": [
+  {
+   "sentence": "二月です。",
+   "reading": "にがつです。",
+   "english": "It is February.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "二つあります。",
+   "reading": "ふたつあります。",
+   "english": "There are two.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "人": [
+  {
+   "sentence": "あの人は学生です",
+   "reading": "あのひとはがくせいです",
+   "english": "That person is a student.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "この人は日本人です",
+   "reading": "このひとはにほんじんです",
+   "english": "This person is Japanese.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "あの人はだれですか",
+   "reading": "あのひとはだれですか",
+   "english": "Who is that person?",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "十": [
+  {
+   "sentence": "十円あります。",
+   "reading": "じゅうえんあります。",
+   "english": "I have ten yen.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "十人います。",
+   "reading": "じゅうにんいます。",
+   "english": "There are ten people.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "国": [
+  {
+   "sentence": "日本は大きい国です",
+   "reading": "にほんはおおきいくにです",
+   "english": "Japan is a big country.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "あの人は外国人です。",
+   "reading": "あのひとはがいこくじんです。",
+   "english": "That person is a foreigner.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "大": [
+  {
+   "sentence": "これは大きい本です。",
+   "reading": "これはおおきいほんです。",
+   "english": "This is a big book.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "大学に行きます。",
+   "reading": "だいがくにいきます。",
+   "english": "I go to university.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "大きな山があります。",
+   "reading": "おおきなやまがあります。",
+   "english": "There is a big mountain.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "年": [
+  {
+   "sentence": "今年はいい年です。",
+   "reading": "ことしはいいとしです。",
+   "english": "This is a good year.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "一年は十二か月です。",
+   "reading": "いちねんはじゅうにかげつです。",
+   "english": "One year is twelve months.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "日": [
+  {
+   "sentence": "今日はいい日です",
+   "reading": "きょうはいいひです",
+   "english": "Today is a good day",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "あしたはいい日です",
+   "reading": "あしたはいいひです",
+   "english": "Tomorrow is a good day.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "本": [
+  {
+   "sentence": "本を読みます",
+   "reading": "ほんをよみます",
+   "english": "I read a book.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "日本は大きいです。",
+   "reading": "にほんはおおきいです",
+   "english": "Japan is big.",
+   "checkedBy": "jdialogs:0"
+  }
+ ]
+}

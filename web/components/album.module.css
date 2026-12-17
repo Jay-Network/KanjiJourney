@@ -111,3 +111,7 @@
   .seal { animation-duration: .01s; animation-delay: 0s; }
   .drawCardFront { transition: none; }
 }
+/* Example sentence on a card (checked stock): Japanese line, English under it; a tap shows another. */
+.example { width: 100%; margin: -6px 0 10px; padding: 4px 2px; border-top: 1px dashed var(--line); text-align: center; line-height: 1.35; }
+.example span { display: block; font-family: var(--font-kanji); font-size: 11px; color: var(--ink); text-wrap: balance; line-break: strict; }
+.example small { display: block; font-size: 10px; color: var(--muted); }

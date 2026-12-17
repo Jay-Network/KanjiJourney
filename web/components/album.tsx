@@ -16,6 +16,7 @@ import { addPoints, afterDraw, barState, buildRound, emptyStats, finishRound, pi
   recordAnswer, ROUND_SIZE, type ChallengeQuestion, type ChallengeStats } from "@/lib/challenge";
 import { useAuth } from "./auth-provider";
 import { queueAlbumSync, syncAlbum, SYNCED_EVENT } from "@/lib/cloud";
+import { nextSentence, type ExampleSentence } from "@/lib/example-sentences";
 import { MILESTONE_KEY, owedDraws, pickRare, readUsed } from "@/lib/milestones";
 import { measureAll } from "@/lib/achievements";
 import { readMeasures } from "@/lib/measures";
@@ -25,6 +26,16 @@ type Encounter = { kanji: AlbumKanji; questions: Question[]; step: number;
   result?: "trained"; feedback?: string };
 type Challenge = { questions: ChallengeQuestion[]; step: number; right: number; picked?: string; done?: boolean };
 type Draw = { kanji: AlbumKanji; revealed: boolean; milestone?: boolean };
+
+/** One checked example sentence; a tap shows another. A different one each time the album opens. */
+function ExampleLine({ sentences }: { sentences: ExampleSentence[] }) {
+  const [index, setIndex] = useState(() => Math.floor(Math.random() * sentences.length));
+  const s = sentences[Math.min(index, sentences.length - 1)];
+  return <button type="button" className={styles.example} onClick={() => setIndex(i => nextSentence(sentences.length, i))}
+    aria-label={`Example: ${s.sentence}, ${s.english}${sentences.length > 1 ? ". Tap for another." : ""}`}>
+    <span lang="ja">{s.sentence}</span><small>{s.english}</small>
+  </button>;
+}
 
 function Face({ kanji, large = false }: { kanji: string; large?: boolean }) {
   return <span className={`${styles.glyph} ${large ? styles.large : ""}`}>
@@ -288,6 +299,7 @@ function AlbumSet({ set }: { set: Set }) {
           {item.level === 10 && <span className={styles.ribbon}>MASTERED</span>}
           <span className={styles.rarity}>{tier}</span><Face kanji={k.literal} />
           <span className={styles.name}>{k.meanings[0]}</span>
+          {k.sentences?.length ? <ExampleLine sentences={k.sentences} /> : null}
           <span className={styles.level}><span>Lv {item.level}</span><progress value={item.level === 10 ? 1 : item.xp / xpForLevel(item.level)} max={1} aria-label={`Level ${item.level} progress`} /></span>
           <div className={styles.actions}>
             <button type="button" onClick={() => practice(k)} aria-label={`Train ${k.literal}, ${k.meanings[0]}, level ${item.level}`}>Train</button>

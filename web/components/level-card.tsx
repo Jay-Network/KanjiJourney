@@ -50,7 +50,7 @@ export default function LevelCard() {
       <Link href="/album" className="block"><p className="text-2xl font-semibold">{card.kanji}</p><p className="text-xs text-muted">Kanji collected</p></Link>
     </div>
     {card.of ? <Link href="/achievements" className="mt-3 flex min-h-11 items-center justify-between border-t border-line pt-2 text-sm">
-      <span className="font-semibold">Achievements</span><span className="text-muted">{card.earned} of {card.of} <span className="text-accent">→</span></span>
+      <span className="font-semibold">Achievements</span>{" "}<span className="text-muted">{card.earned} of {card.of} <span className="text-accent">→</span></span>
     </Link> : null}
   </section>;
 }

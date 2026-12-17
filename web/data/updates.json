@@ -1,4 +1,8 @@
 [
+  { "version": "0.22.0", "date": "2026-12-17", "items": [
+    "Kanji cards in your album show an example sentence with its English. Tap it for another one.",
+    "Every sentence is checked before it is added. More kanji get sentences soon."
+  ] },
   { "version": "0.21.0", "date": "2026-12-17", "items": [
     "See how much you studied: today and the last 7 days, on Home.",
     "Milestones: every achievement you earn, longer day streaks among them, makes your next album draw a rarer kanji."

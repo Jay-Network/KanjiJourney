@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.22.0 — 2026-12-17
+
+- Example sentences on album cards (Jay 12-14 15:46 sentence stock, via tutoringjay:0 12-17): each caught kanji with stock shows one checked example sentence and its English; a different one each time the album opens, and a tap shows another. Only rows with checked_by set (jdialogs:0 checks them; rejected rows are never fixed here) come in through scripts/import-sentences.mjs into data/example-sentences.json, duplicates skipped. First batch: 21 sentences for 9 N5 kanji (batch-n5-01-checked); later batches are one import + one release each.
+- Home level card: "Achievements 1 of 19" gets its missing space (tutoringjay:0).
+
 ## 0.21.0 — 2026-12-17
 
 - Jay 12-14 09:21 (relayed by tutoringjay:0 12-17): "We should reward the player for longer daily streaks. Also show them how much they studied, and give milestones so they can draw more rare kanji when a milestone reached."
