@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.105 — 2026-12-17
+
+- Web 0.14.0: the website's Kanji Quiz ends with two writing questions, stroke order (25 points) and writing from memory (40 points), as Jay asked in the admin chat 12-14. Android and iPad are unchanged in this release.
+
 ## 1.4.104 — 2026-12-17
 
 - Web 0.13.0: Battle mode v1 on the website (Jay 12-16: "I need battle mode with decks"). Pick a deck of up to three of your own kanji, battle Sprout, Lantern or Storm; every strike is a kanji question (meaning, reading, or writing with the brush). No coins. Android and iPad are unchanged in this release.

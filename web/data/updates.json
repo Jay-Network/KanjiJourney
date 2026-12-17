@@ -1,4 +1,9 @@
 [
+  { "version": "0.14.0", "date": "2026-12-17", "items": [
+    "New in the Kanji Quiz: two writing questions at the end, for more points.",
+    "Write the strokes in order (25 points): trace a kanji from the quiz on its outline, stroke by stroke.",
+    "Write from memory (40 points): write a kanji from its meaning and reading. A perfect quiz now scores 165."
+  ] },
   { "version": "0.13.0", "date": "2026-12-17", "items": [
     "New: Battle. Pick up to three of your own kanji as a deck and battle a rival: Sprout, Lantern or Storm.",
     "Every strike is a kanji question: say the meaning, choose a reading, or write your kanji with the brush for double power.",

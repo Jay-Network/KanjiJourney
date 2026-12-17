@@ -5,10 +5,12 @@ import { useState, useCallback } from "react";
 import type { Kanji, JlptLevel, QuizQuestion } from "@/lib/types";
 import { generateQuiz } from "@/lib/quiz";
 import { recordQuizResult, useProgress } from "@/lib/progress";
+import { pickBonus, quizScore, type BonusQuestion, type BonusResult } from "@/lib/quiz-bonus";
+import QuizBonusQuestion from "@/components/quiz-bonus-question";
 
 const QUIZ_SIZE = 10;
 
-type Phase = "ready" | "question" | "feedback" | "results";
+type Phase = "ready" | "question" | "feedback" | "bonus" | "results";
 
 interface QuizState {
   questions: QuizQuestion[];
@@ -16,6 +18,9 @@ interface QuizState {
   answers: (boolean | null)[];
   phase: Phase;
   selectedChoice: string | null;
+  /** Two writing questions after the ten choices: stroke order (25) and free writing (40). */
+  bonus: BonusQuestion[];
+  bonusResults: BonusResult[];
 }
 
 export default function QuizClient({
@@ -31,6 +36,8 @@ export default function QuizClient({
     answers: [],
     phase: "ready",
     selectedChoice: null,
+    bonus: [],
+    bonusResults: [],
   });
 
   const progress = useProgress();
@@ -43,6 +50,8 @@ export default function QuizClient({
       answers: new Array(questions.length).fill(null),
       phase: "question",
       selectedChoice: null,
+      bonus: pickBonus(questions),
+      bonusResults: [],
     });
   }, [kanjiPool]);
 
@@ -70,7 +79,7 @@ export default function QuizClient({
       const correct = state.answers.filter(Boolean).length;
       const kanjiIds = state.questions.map((q) => q.kanji.id);
       recordQuizResult(correct, state.questions.length, kanjiIds);
-      setState((s) => ({ ...s, phase: "results" }));
+      setState((s) => ({ ...s, phase: s.bonus.length ? "bonus" : "results" }));
     } else {
       setState((s) => ({
         ...s,
@@ -81,6 +90,15 @@ export default function QuizClient({
     }
   }, [state]);
 
+  if (state.phase === "bonus") {
+    const index = state.bonusResults.length;
+    return <QuizBonusQuestion key={index} question={state.bonus[index]} index={index} total={state.bonus.length}
+      onDone={(result) => setState((s) => {
+        const bonusResults = [...s.bonusResults, result];
+        return { ...s, bonusResults, phase: bonusResults.length < s.bonus.length ? "bonus" : "results" };
+      })} />;
+  }
+
   if (state.phase === "ready") {
     return (
       <div className="space-y-6 text-center">
@@ -90,7 +108,7 @@ export default function QuizClient({
             JLPT N{level} Kanji Quiz
           </h2>
           <p className="mt-2 text-muted">
-            {QUIZ_SIZE} questions — reading &amp; meaning
+            {QUIZ_SIZE} questions — reading &amp; meaning, then 2 writing bonuses
           </p>
           <button
             onClick={startQuiz}
@@ -130,13 +148,16 @@ export default function QuizClient({
   if (state.phase === "results") {
     const correct = state.answers.filter(Boolean).length;
     const pct = Math.round((correct / state.questions.length) * 100);
+    const { score, max } = quizScore(state.answers, state.bonus, state.bonusResults);
     return (
       <div className="space-y-6 text-center">
         <div className="rounded-sm border border-line bg-card p-8 ">
-          <h2 className="mt-4 text-2xl font-bold">
-            {correct}/{state.questions.length} correct
+          <h2 className="mt-4 text-3xl font-bold">
+            {score}/{max} <span className="text-lg font-semibold text-muted">points</span>
           </h2>
-          <p className="mt-1 text-lg text-muted">{pct}%</p>
+          <p className="mt-1 text-muted">
+            {correct}/{state.questions.length} correct · {pct}%
+          </p>
 
           <div className="mt-6 flex justify-center gap-4">
             <button
@@ -156,6 +177,19 @@ export default function QuizClient({
 
         <div className="space-y-2 text-left">
           <h3 className="font-semibold text-muted">Review</h3>
+          {state.bonus.map((b, i) => {
+            const r = state.bonusResults[i];
+            return (
+              <div key={b.kind} className={`flex items-center gap-3 rounded-sm border bg-wash p-3 ${r?.earned ? "border-ink" : "border-accent"}`}>
+                <span className="font-kanji text-2xl" lang="ja">{b.kanji.literal}</span>
+                <div className="flex-1 text-sm">
+                  <p><strong>{b.kind === "order" ? "Write the strokes in order" : "Write from memory"}</strong></p>
+                  <p className="text-muted">{r?.skipped ? "Skipped" : r?.earned ? `+${r.earned} points` : "0 points"} of {b.points}</p>
+                </div>
+                <span>{r?.earned ? "✓" : "✗"}</span>
+              </div>
+            );
+          })}
           {state.questions.map((q, i) => (
             <div
               key={q.kanji.id}

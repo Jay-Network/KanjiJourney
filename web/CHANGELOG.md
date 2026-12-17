@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.14.0 — 2026-12-17
+
+- Kanji Quiz writing bonus (Jay, admin chat 12-14: "Can we have higher score questions at the end of each quiz that involve writing? One is guessing the stroke order, another is writing free form"). After the ten choice questions come two writing questions about two different kanji from that quiz: "Write the strokes in order" (trace it on an unnumbered outline, each stroke in its order and direction; 25 points) and "Write from memory" (a blank square with its meaning and reading; 40 points; the kanji with fewer strokes). Choice questions stay 10 points: the most is 165. Same words and points as the Android quiz.
+- Each writing question has Undo stroke, Clear drawing, Check answer and Skip. A miss shows the kanji. Results show points out of the maximum, then correct answers and accuracy, and list both writing questions in the review.
+- Grading: stroke order needs every stroke in place, in order and direction (lib/quiz-bonus.ts gradeOrder); free writing uses the site's free-hand check (pass at 80), which allows a moved or resized drawing. Quizzes with fewer than two kanji that have stroke data skip the bonus and stay out of 100. Quiz progress counts the ten choice questions as before.
+
 ## 0.13.0 — 2026-12-17
 
 - New: Battle mode v1 at /battle, with an entry on Home (Jay 12-16: "I need battle mode with decks"; 12-14: "practice battling with AI at different levels, by picking kanjis as their team"). The player picks a deck of up to three kanji from their own album (N5 or Practice set A; the strongest are offered first) and one of three original rivals: Sprout (easy), Lantern (medium), Storm (hard).
