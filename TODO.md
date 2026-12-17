@@ -1,7 +1,7 @@
 # KanjiJourney TODO
 
 ## Active Tasks
-- [ ] [@solo] Android sign-in screen (ui/auth/LoginScreen.kt, root Column at line 82) shows no version + Update pair: add UpdateBadge fixed at the top right (fleet rule: a page with no header shows the pair there). Found 12-14 on the Z Flip, which opened 1.4.97 on the sign-in screen (1.4.53 never saved the guest choice). Next Android version 1.4.101 (2026-12-14)
+- [ ] [@solo] Android sign-in screen (ui/auth/LoginScreen.kt, root Column at line 82) shows no version + Update pair: add UpdateBadge fixed at the top right (fleet rule: a page with no header shows the pair there). Found 12-14 on the Z Flip, which opened 1.4.97 on the sign-in screen (1.4.53 never saved the guest choice). Next Android version 1.4.101 (2026-12-14) | 12-17: UpdateBadge added as the sign-in screen's top bar (compiles; commit below); ships with the next Android release, then check it on a phone.
 - [ ] [P0] S2-KJ-1: Leaderboards + achievements (J Coin integration) — target v1.3.0
   - [ ] Design: leaderboard architecture (Supabase Edge Function + local UI)
   - [ ] Design: wire 5 achievements to earn triggers in CompleteSessionUseCase

@@ -58,6 +58,10 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import com.jworks.kanjijourney.android.ui.components.AssetImage
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import com.jworks.kanjijourney.android.update.UpdateBadge
 
 @Composable
 fun LoginScreen(
@@ -78,7 +82,15 @@ fun LoginScreen(
         }
     }
 
-    Scaffold { padding ->
+    Scaffold(
+        // No header on this screen, so the version + Update pair sits fixed at the top right (fleet rule, Jay 12-11).
+        topBar = {
+            Row(
+                modifier = Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.statusBars).padding(horizontal = 8.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.End,
+            ) { UpdateBadge() }
+        },
+    ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
