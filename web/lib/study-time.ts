@@ -46,4 +46,4 @@ export function formatStudy(seconds: number): string {
 }
 
 /** Pages where time counts as study. */
-export const PRACTICE = /^\/(album|quiz|battle|radicals|vocabulary|browse|kana)(\/|$)/;
+export const PRACTICE = /^\/(album|quiz|battle|radicals|vocabulary|browse|kana|review)(\/|$)/;

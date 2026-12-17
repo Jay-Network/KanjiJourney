@@ -8,15 +8,22 @@ import { DAYS_KEY, levelProgress, localDay, nextTitle, readDays, streak, title, 
 import { measureAll } from "@/lib/achievements";
 import { readMeasures } from "@/lib/measures";
 import { formatStudy, readStudy, STUDY_KEY, studySummary } from "@/lib/study-time";
+import { readSrs, SRS_KEY, todaysCards } from "@/lib/srs";
 
-type Card = { xp: number; kanji: number; streak: number; earned?: number; of?: number; today?: number; week?: number };
+type Card = { xp: number; kanji: number; streak: number; earned?: number; of?: number; today?: number; week?: number; review?: number };
 
 function read(): Card {
   const blob = blobFromStorage(localStorage);
   const collections = Object.values(blob.sets).map(s => s.collection);
   return { xp: totalXp(collections), kanji: collections.reduce((n, c) => n + Object.keys(c).length, 0),
     streak: streak(readDays(localStorage.getItem(DAYS_KEY)), localDay()), ...earned(),
-    ...studySummary(readStudy(localStorage.getItem(STUDY_KEY)), localDay()) };
+    ...studySummary(readStudy(localStorage.getItem(STUDY_KEY)), localDay()), review: reviewCount(collections) };
+}
+
+function reviewCount(collections: Record<string, unknown>[]) {
+  const caught = [...new Set(collections.flatMap(c => Object.keys(c)))];
+  const { due, fresh } = todaysCards(caught, readSrs(localStorage.getItem(SRS_KEY)), localDay());
+  return due.length + fresh.length;
 }
 
 function earned() {
@@ -35,7 +42,7 @@ export default function LevelCard() {
     return () => { window.removeEventListener("storage", load); window.removeEventListener(SYNCED_EVENT, load); };
   }, []);
   // Same height before and after it reads the browser, so Home does not jump.
-  if (!card) return <div className="mb-8 h-[217px] border border-line bg-card" aria-hidden="true" />;
+  if (!card) return <div className="mb-8 h-[261px] border border-line bg-card" aria-hidden="true" />;
   const p = levelProgress(card.xp), next = nextTitle(p.level);
   return <section className="mb-8 border border-line bg-card px-5 py-4" aria-label="Your level">
     <div className="flex items-baseline justify-between gap-3">
@@ -49,6 +56,9 @@ export default function LevelCard() {
       <div><p className="text-2xl font-semibold">{card.streak}</p><p className="text-xs text-muted">{card.streak === 1 ? "Day streak" : "Days in a row"}</p></div>
       <Link href="/album" className="block"><p className="text-2xl font-semibold">{card.kanji}</p><p className="text-xs text-muted">Kanji collected</p></Link>
     </div>
+    {card.kanji ? <Link href="/review" className="mt-3 flex min-h-11 items-center justify-between border-t border-line pt-2 text-sm">
+      <span className="font-semibold">Review</span>{" "}<span className="text-muted">{card.review ? `${card.review} kanji today` : "All caught up"} <span className="text-accent">→</span></span>
+    </Link> : null}
     {card.of ? <Link href="/achievements" className="mt-3 flex min-h-11 items-center justify-between border-t border-line pt-2 text-sm">
       <span className="font-semibold">Achievements</span>{" "}<span className="text-muted">{card.earned} of {card.of} <span className="text-accent">→</span></span>
     </Link> : null}

@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.23.0 — 2026-12-17
+
+- Review at /review (Android's spaced-review flashcards on the web; gap list for Jay's 12-15 "Can you update the web version?"): the kanji the player caught in the album come back on a schedule. Front: the kanji; tap: meaning, readings and a checked example sentence when the stock has one. Again (back today, at the end of the session), Good (one box up), Easy (two up); boxes wait 0, 1, 3, 7, 14, 30, 60 days. Due cards first (most overdue first), then up to 5 never-reviewed kanji a day, at most 15 a session. States in this browser (kanjijourney-review-v1). The Home level card shows "Review: N kanji today" or "All caught up"; review time counts as study time. Rules in lib/srs.ts with tests.
+
 ## 0.22.0 — 2026-12-17
 
 - Example sentences on album cards (Jay 12-14 15:46 sentence stock, via tutoringjay:0 12-17): each caught kanji with stock shows one checked example sentence and its English; a different one each time the album opens, and a tap shows another. Only rows with checked_by set (jdialogs:0 checks them; rejected rows are never fixed here) come in through scripts/import-sentences.mjs into data/example-sentences.json, duplicates skipped. First batch: 21 sentences for 9 N5 kanji (batch-n5-01-checked); later batches are one import + one release each.

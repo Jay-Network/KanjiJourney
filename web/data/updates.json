@@ -1,4 +1,8 @@
 [
+  { "version": "0.23.0", "date": "2026-12-17", "items": [
+    "New: Review. The kanji you caught come back just before you would forget them.",
+    "Answer Again, Good or Easy: the better you know a kanji, the longer it waits. Find it on the level card on Home."
+  ] },
   { "version": "0.22.0", "date": "2026-12-17", "items": [
     "Kanji cards in your album show an example sentence with its English. Tap it for another one.",
     "Every sentence is checked before it is added. More kanji get sentences soon."
