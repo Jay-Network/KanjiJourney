@@ -1,5 +1,13 @@
 import Link from "next/link";
 import LevelCard from "@/components/level-card";
+import AlbumProgress from "@/components/album-progress";
+import { getKanjiByLevel } from "@/lib/data";
+import practiceSet from "@/data/practice-set-a.json";
+
+const SETS = [
+  { id: "n5", name: "N5", total: getKanjiByLevel(5).length },
+  { id: "practice-set-a", name: "Practice set A", total: practiceSet.length },
+];
 
 const activities = [
   { href: "/battle", glyph: "", title: "Battle", note: "Build a deck and battle a rival." },
@@ -17,10 +25,10 @@ export default function Home() {
       </header>
       <LevelCard />
       <Link href="/album" className="mb-10 flex items-center justify-between gap-5 border-y border-ink py-6">
-        <div>
+        <div className="min-w-0 flex-1">
           <h2 className="text-xl font-semibold">My Kanji Album <span className="text-accent">→</span></h2>
           <p className="mt-2 text-sm text-muted">Collect, train and write your kanji.</p>
-          <p className="mt-3 text-xs text-muted">N5 · Practice set A</p>
+          <AlbumProgress sets={SETS} />
         </div>
         <span className="font-kanji border border-accent px-3 py-2 text-4xl text-accent" aria-hidden="true">書</span>
       </Link>

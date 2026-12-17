@@ -1,4 +1,7 @@
 [
+  { "version": "0.16.1", "date": "2026-12-17", "items": [
+    "Home: My Kanji Album shows how far you are in each set, N5 and Practice set A."
+  ] },
   { "version": "0.16.0", "date": "2026-12-17", "items": [
     "New on Home: your level, XP and title, with a bar to the next level.",
     "Your day streak and how many kanji you have collected. Every quiz, album practice and battle counts as a day played."

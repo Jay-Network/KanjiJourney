@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.108 — 2026-12-17
+
+- Web 0.16.1: the website Home's album row shows progress in each set (N5, Practice set A). Android and iPad are unchanged in this release.
+
 ## 1.4.107 — 2026-12-17
 
 - Web 0.16.0: a level card on the website Home (level, XP, title, day streak, kanji collected; no coins), using the Android level rules. Android and iPad are unchanged in this release.

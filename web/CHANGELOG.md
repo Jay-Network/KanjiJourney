@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.16.1 — 2026-12-17
+
+- Home: the album row shows a progress bar per set (N5, Practice set A: kanji caught of the set), the web's version of the Android Learning Path, without adding rows to Home (Jay 12-14: keep the main panel uncluttered). Android's kana path cards are not copied: the web has no kana game yet, only the Kana Reference under Reference.
+
 ## 0.16.0 — 2026-12-17
 
 - Home: a level card like the Android Home's, without coins (Jay 12-11: no J Coin as reward bait). Player level, XP and title use the Android rules (XP for a level = level x level x 50; titles Newcomer to Master from shared-core LevelProgression). On the web a player's XP is everything their kanji have grown in the album (training, writing, battles), across both sets. Shows XP to the next level, the day streak and the number of kanji collected.
