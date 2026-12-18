@@ -85,8 +85,14 @@ export function resolveBrush(state: LiveState, blocked: boolean): LiveStep {
 /** What the hub is told about the end, from the mover's side: true = I won, false = I lost, null = it goes on. */
 export const overFor = (state: LiveState, me: Side): boolean | null => state.over ? state.over === me : null;
 
-/** The four stamps, the only words players send each other (Japanese versions to come from JDialogs). */
-export const STAMPS = { hi: "Hi!", nice: "Nice one!", watch: "Watch this!", gg: "Good game!" } as const;
+/** The four stamps, the only words players send each other. Japanese from JDialogs (jdialogs:0, 12-18), as one child
+ *  says it to another in a friendly game. */
+export const STAMPS = {
+  hi: { ja: "よろしく！", en: "Hi!" },
+  nice: { ja: "ナイス！", en: "Nice one!" },
+  watch: { ja: "見ててね！", en: "Watch this!" },
+  gg: { ja: "いい勝負だったね！", en: "Good game!" },
+} as const;
 export type StampId = keyof typeof STAMPS;
 
 /** The names players pick from (the same two lists the hub checks in kanji_set_name). Never a real name. */

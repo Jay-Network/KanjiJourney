@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.30.1 — 2026-12-18
+
+- Battle stamps in Japanese (jdialogs:0, 12-18: as one child says it to another in a friendly game): よろしく！ (Hi!), ナイス！ (Nice one!), 見ててね！ (Watch this!), いい勝負だったね！ (Good game!). Each button shows the Japanese with the English below; the rival sees both.
+
 ## 0.30.0 — 2026-12-18
 
 - Battle a friend's deck (the last part of the friends plan approved 12-18 via tutoringjay:0). Battle on a friend now also offers "<name>'s deck" (their last battle deck, at their levels), picked first when the friend is not online. The computer plays it like Lantern. Afterwards the friend gets one note (006's kanji_report_deck_battle), shown once on their Friends page: "<name> battled your deck and won!" or "... and your deck won!" (kanji_take_news). No words are sent; the note is built on the friend's screen.

@@ -224,7 +224,7 @@ function Match({ id, deck, kanji, grow: growDeckAfter, onLeave, onAgain }: {
     const firstRead = seenStamp.current === null;
     seenStamp.current = row.rival_stamp_at;
     if (firstRead && Date.now() - Date.parse(row.rival_stamp_at) > 6000) return;
-    const text = STAMPS[row.rival_stamp];
+    const text = `${STAMPS[row.rival_stamp].ja} ${STAMPS[row.rival_stamp].en}`;
     queueMicrotask(() => setBubble(text));
     const t = setTimeout(() => setBubble(""), 5000);
     return () => clearTimeout(t);
@@ -334,7 +334,7 @@ function Match({ id, deck, kanji, grow: growDeckAfter, onLeave, onAgain }: {
         : <button type="button" className={styles.go} onClick={async () => setFriend((await addFriendAfter(id)) ?? "")}>Add {name} as a friend</button>)}
       <div className={styles.stamps}>
         {(Object.keys(STAMPS) as StampId[]).map(s => <button type="button" key={s} onClick={() => void stamp(s)}
-          disabled={stampPause}>{STAMPS[s]}</button>)}
+          disabled={stampPause}><span lang="ja">{STAMPS[s].ja}</span> <small>{STAMPS[s].en}</small></button>)}
       </div>
       <button type="button" className={styles.go} onClick={onAgain}>Find another rival</button>
       <button type="button" className={styles.plain} onClick={onLeave}>Back</button>
@@ -399,7 +399,7 @@ function Match({ id, deck, kanji, grow: growDeckAfter, onLeave, onAgain }: {
     </div>
     <div className={styles.stamps} aria-label="Stamps">
       {(Object.keys(STAMPS) as StampId[]).map(s => <button type="button" key={s} onClick={() => void stamp(s)}
-        disabled={stampPause}>{STAMPS[s]}</button>)}
+        disabled={stampPause}><span lang="ja">{STAMPS[s].ja}</span> <small>{STAMPS[s].en}</small></button>)}
     </div>
     <button type="button" className={styles.plain} onClick={() => void leaveMatch(id)}>Leave this battle</button>
     {report}

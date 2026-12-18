@@ -1,4 +1,7 @@
 [
+  { "version": "0.30.1", "date": "2026-12-18", "items": [
+    "Battle stamps are in Japanese now: よろしく！ ナイス！ 見ててね！ いい勝負だったね！"
+  ] },
   { "version": "0.30.0", "date": "2026-12-18", "items": [
     "Battle a friend's deck when they are away. They see how it went next time they open Friends."
   ] },

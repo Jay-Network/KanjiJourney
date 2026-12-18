@@ -146,6 +146,8 @@
 .stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .stamps button { min-height: 44px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); font-size: 14px; font-weight: 600; color: var(--ink); }
 .stamps button:disabled { opacity: .5; }
+.stamps button { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; padding: 4px 8px; }
+.stamps button small { font-size: 11px; font-weight: 400; color: var(--muted); }
 .menu { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .menu summary { display: flex; align-items: center; justify-content: center; min-height: 44px; cursor: pointer; }
 .menu div { display: grid; gap: 8px; margin-top: 6px; }
