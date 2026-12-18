@@ -109,13 +109,13 @@ struct FlashcardView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Flashcards").font(.headline).foregroundColor(.white)
+                Text("Flashcards").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(KanjiJourneyTheme.primary, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .alert("Create Deck", isPresented: $showCreateSheet) {
             TextField("Deck name", text: $newDeckName)

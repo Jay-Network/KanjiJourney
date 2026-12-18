@@ -65,8 +65,8 @@ private struct GameCardView: View {
     var body: some View {
         Button(action: { if isPlayable { action() } }) {
             GlassCard(
-                cornerRadius: 16,
-                borderColor: isPlayable ? color.opacity(0.40) : Color.white.opacity(0.08)
+                cornerRadius: 4,
+                borderColor: isPlayable ? color.opacity(0.40) : KanjiJourneyTheme.line
             ) {
                 HStack {
                     // Colored accent strip
@@ -95,7 +95,7 @@ private struct GameCardView: View {
                             .foregroundColor(GlassColors.textMuted)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
-                            .background(Color.white.opacity(0.06))
+                            .background(KanjiJourneyTheme.wash)
                             .cornerRadius(6)
                     }
                 }

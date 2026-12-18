@@ -1,49 +1,61 @@
 import SwiftUI
 import UIKit
 
-/// Design tokens matching the Android KanjiJourney Material3 theme.
-/// Warm, kid-friendly palette: Orange primary, Teal secondary, Gold accents.
+/// Design tokens from docs/DESIGN.md ("one look on phone, iPad and web"): paper and ink, seal red as the one accent.
+/// The names stay from the old Material3 set so every screen picks up the new look; the values are the shared tokens.
 enum KanjiJourneyTheme {
     /// True on iPhone, false on iPad
     static let isPhone = UIDevice.current.userInterfaceIdiom == .phone
 
-    // MARK: - Glass palette (matches Android GlassTheme)
-    static let primary = Color(hex: 0xFF6B35)           // Glass brand orange
-    static let primaryDark = Color(hex: 0xE05A2A)        // OrangeDark
-    static let onPrimary = Color.white
+    // MARK: - Shared tokens (docs/DESIGN.md "Colours")
+    static let paper = Color(hex: 0xF7F4EC)               // page background
+    static let card = Color(hex: 0xFFFDF7)                // cards, sheets, the header
+    static let ink = Color(hex: 0x292D29)                 // main text, icons
+    static let muted = Color(hex: 0x696B61)               // secondary text
+    static let line = Color(hex: 0xD5D0C3)                // borders, dividers (1 px)
+    static let wash = Color(hex: 0xEEE9DE)                // pressed state, progress track
+    static let accent = Color(hex: 0xB53B2D)              // primary buttons, progress fill, selected tab, links
+    static let accentDeep = Color(hex: 0x8F2D23)          // pressed primary, text on wash
+    static let gold = Color(hex: 0xB8860B)                // J Coins only
+    static let right = Color(hex: 0x2E7D4F)               // right answer, always with a mark
+    static let wrong = Color(hex: 0xB53B2D)               // wrong answer, always with a mark
 
-    static let secondary = Color(hex: 0x26A69A)          // Teal
-    static let secondaryDark = Color(hex: 0x00897B)       // TealDark
-    static let onSecondary = Color.white
+    // MARK: - Roles (old names, new values)
+    static let primary = accent
+    static let primaryDark = accentDeep
+    static let onPrimary = card
 
-    static let tertiary = Color(hex: 0xFFD54F)            // Gold
-    static let tertiaryDark = Color(hex: 0xFFC107)        // GoldDark
-    static let onTertiary = Color.black
+    static let secondary = ink
+    static let secondaryDark = ink
+    static let onSecondary = card
 
-    // Glass-themed dark background (matching Android GlassTheme)
-    static let background = Color(hex: 0x050508)           // Glass dark
-    static let backgroundDark = Color(hex: 0x050508)       // Glass dark
-    static let onBackground = Color.white
+    static let tertiary = right                           // was gold; every use marks something right or done
+    static let tertiaryDark = right
+    static let onTertiary = card
 
-    static let surface = Color(hex: 0x12121E)              // Glass surface light
-    static let surfaceDark = Color(hex: 0x08080F)          // Glass surface dark
-    static let surfaceVariant = Color(hex: 0x12121E)       // Glass surface
-    static let onSurface = Color.white
-    static let onSurfaceVariant = Color.white.opacity(0.65)
+    static let background = paper
+    static let backgroundDark = paper
+    static let onBackground = ink
 
-    // MARK: - Container colors (Material3)
-    static let primaryContainer = Color(hex: 0xFFDDB8)
-    static let onPrimaryContainer = Color(hex: 0x2C1600)
-    static let secondaryContainer = Color(hex: 0xCCE8E4)
-    static let onSecondaryContainer = Color(hex: 0x002019)
+    static let surface = card
+    static let surfaceDark = paper
+    static let surfaceVariant = wash
+    static let onSurface = ink
+    static let onSurfaceVariant = muted
+
+    // MARK: - Container colors
+    static let primaryContainer = wash
+    static let onPrimaryContainer = accentDeep
+    static let secondaryContainer = wash
+    static let onSecondaryContainer = ink
 
     // MARK: - Status
-    static let success = Color(hex: 0x2E7D32)
-    static let error = Color(hex: 0xB00020)
+    static let success = right
+    static let error = wrong
 
     // MARK: - XP / Gold / Coins
-    static let xpGold = Color(hex: 0xFFB300)
-    static let coinGold = Color(hex: 0xFFC107)
+    static let xpGold = accent                            // XP uses the accent (progress fill); gold is for J Coins only
+    static let coinGold = gold
 
     // MARK: - Tier colors
     static let tierBronze = Color(hex: 0xCD7F32)
@@ -65,36 +77,26 @@ enum KanjiJourneyTheme {
     static let masteryProficient = Color(hex: 0x66BB6A)
     static let masteryAdvanced = Color(hex: 0xFFD54F)
 
-    // MARK: - Typography
-    static let headlineLarge = Font.system(size: 36, weight: .bold, design: .rounded)
-    static let headlineMedium = Font.system(size: 32, weight: .bold, design: .rounded)
-    static let headlineSmall = Font.system(size: 28, weight: .bold, design: .rounded)
-    static let titleLarge = Font.system(size: 28, weight: .bold, design: .rounded)
-    static let titleMedium = Font.system(size: 22, weight: .semibold, design: .rounded)
-    static let titleSmall = Font.system(size: 18, weight: .semibold, design: .rounded)
-    static let bodyLarge = Font.system(size: 17, weight: .regular)
-    static let bodyMedium = Font.system(size: 15, weight: .regular)
-    static let bodySmall = Font.system(size: 13, weight: .regular)
-    static let labelLarge = Font.system(size: 15, weight: .semibold)
-    static let labelMedium = Font.system(size: 13, weight: .medium)
-    static let labelSmall = Font.system(size: 12, weight: .medium)
+    // MARK: - Typography (Zen Kaku Gothic New; kanji to learn in Klee One)
+    static let headlineLarge = GlassTypography.text(36, bold: true)
+    static let headlineMedium = GlassTypography.text(32, bold: true)
+    static let headlineSmall = GlassTypography.text(28, bold: true)
+    static let titleLarge = GlassTypography.text(28, bold: true)
+    static let titleMedium = GlassTypography.text(22, bold: true)
+    static let titleSmall = GlassTypography.text(18, bold: true)
+    static let bodyLarge = GlassTypography.text(17)
+    static let bodyMedium = GlassTypography.text(16)
+    static let bodySmall = GlassTypography.text(13)
+    static let labelLarge = GlassTypography.text(15, bold: true)
+    static let labelMedium = GlassTypography.text(13, bold: true)
+    static let labelSmall = GlassTypography.text(12, bold: true)
 
-    // Kanji display — scaled for iPad vs iPhone
-    static var kanjiDisplay: Font {
-        Font.system(size: isPhone ? 64 : 96, weight: .regular, design: .serif)
-    }
-    static var kanjiLarge: Font {
-        Font.system(size: isPhone ? 48 : 72, weight: .regular, design: .serif)
-    }
-    static var kanjiMedium: Font {
-        Font.system(size: isPhone ? 36 : 48, weight: .regular, design: .serif)
-    }
-    static var kanjiSmall: Font {
-        Font.system(size: isPhone ? 24 : 32, weight: .regular, design: .serif)
-    }
-    static var kanjiGrid: Font {
-        Font.system(size: isPhone ? 28 : 36, weight: .regular, design: .serif)
-    }
+    // Kanji display, scaled for iPad vs iPhone
+    static var kanjiDisplay: Font { GlassTypography.kanji(isPhone ? 64 : 96) }
+    static var kanjiLarge: Font { GlassTypography.kanji(isPhone ? 48 : 72) }
+    static var kanjiMedium: Font { GlassTypography.kanji(isPhone ? 36 : 48) }
+    static var kanjiSmall: Font { GlassTypography.kanji(isPhone ? 24 : 32) }
+    static var kanjiGrid: Font { GlassTypography.kanji(isPhone ? 28 : 36) }
 
     // MARK: - Spacing
     static let spacingXS: CGFloat = 4
@@ -103,11 +105,11 @@ enum KanjiJourneyTheme {
     static let spacingL: CGFloat = 24
     static let spacingXL: CGFloat = 32
 
-    // MARK: - Corner radius
-    static let radiusS: CGFloat = 8
-    static let radiusM: CGFloat = 12
-    static let radiusL: CGFloat = 16
-    static let radiusXL: CGFloat = 24
+    // MARK: - Corner radius (cards and buttons are 4, docs/DESIGN.md "Parts")
+    static let radiusS: CGFloat = 4
+    static let radiusM: CGFloat = 4
+    static let radiusL: CGFloat = 4
+    static let radiusXL: CGFloat = 8
 }
 
 extension Color {

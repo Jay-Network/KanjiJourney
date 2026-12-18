@@ -1,9 +1,9 @@
 import SwiftUI
 
-// MARK: - Brand colors (per-app, used sparingly: borders, icon tints, glows)
+// MARK: - Brand colors (per-app, used sparingly: borders, icon tints)
 
 enum GlassBrand {
-    static let kanjiJourney = Color(hex: 0xFF6B35)   // warm orange
+    static let kanjiJourney = Color(hex: 0xB53B2D)   // seal red, the one accent (docs/DESIGN.md)
     static let kanjiLens    = Color(hex: 0x0D9488)   // teal
     static let eigoQuest    = Color(hex: 0x4A90D9)   // blue
     static let eigoLens     = Color(hex: 0x4F46E5)   // indigo
@@ -12,60 +12,66 @@ enum GlassBrand {
     static let current = kanjiJourney
 }
 
-// MARK: - Glass color palette
+// MARK: - Paper-and-ink palette (docs/DESIGN.md; the old "glass" names stay so every screen follows)
 
 enum GlassColors {
-    static let background    = Color(hex: 0x050508)
-    static let surfaceLight  = Color(hex: 0x12121E)
-    static let surfaceDark   = Color(hex: 0x08080F)
+    static let background    = KanjiJourneyTheme.paper
+    static let surfaceLight  = KanjiJourneyTheme.card
+    static let surfaceDark   = KanjiJourneyTheme.paper
 
-    static let border        = GlassBrand.current.opacity(0.28)
-    static let borderHover   = GlassBrand.current.opacity(0.45)
+    static let border        = KanjiJourneyTheme.line
+    static let borderHover   = KanjiJourneyTheme.muted
 
-    static let textPrimary   = Color.white
-    static let textSecondary = Color.white.opacity(0.65)
-    static let textMuted     = Color.white.opacity(0.4)
+    static let textPrimary   = KanjiJourneyTheme.ink
+    static let textSecondary = KanjiJourneyTheme.muted
+    static let textMuted     = KanjiJourneyTheme.muted
 
-    /// Linear gradient for glass card backgrounds
+    /// Card background: flat card colour (no gradients, no shadows)
     static let cardGradient = LinearGradient(
-        colors: [Color.white.opacity(0.10), Color.white.opacity(0.04)],
+        colors: [KanjiJourneyTheme.card, KanjiJourneyTheme.card],
         startPoint: .top,
         endPoint: .bottom
     )
 
-    /// Dimmed gradient for disabled/coming-soon cards
+    /// Disabled or coming-soon cards: flat wash
     static let cardDisabledGradient = LinearGradient(
-        colors: [Color.white.opacity(0.05), Color.white.opacity(0.02)],
+        colors: [KanjiJourneyTheme.wash, KanjiJourneyTheme.wash],
         startPoint: .top,
         endPoint: .bottom
     )
 }
 
-// MARK: - Glass typography (DM Sans)
+// MARK: - Typography: Zen Kaku Gothic New for text, Klee One for kanji (docs/DESIGN.md "Type")
 
 enum GlassTypography {
-    // Register DM Sans fonts — call once at app startup
+    // Register the bundled fonts: call once at app startup, before any font below is read
     static func registerFonts() {
-        let fontNames = ["dm_sans_light", "dm_sans_regular", "dm_sans_medium", "dm_sans_bold"]
+        let fontNames = ["ZenKakuGothicNew-Regular", "ZenKakuGothicNew-Bold", "KleeOne-Regular"]
         for name in fontNames {
             guard let url = Bundle.main.url(forResource: name, withExtension: "ttf") else { continue }
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         }
     }
 
-    private static func dmSans(_ size: CGFloat, weight: Font.Weight) -> Font {
-        let name: String
-        switch weight {
-        case .light:   name = "DMSans-Light"
-        case .medium:  name = "DMSans-Medium"
-        case .bold:    name = "DMSans-Bold"
-        default:       name = "DMSans-Regular"
-        }
-        // Fallback to system if DM Sans not bundled
-        if let _ = UIFont(name: name, size: size) {
+    /// Text in Zen Kaku Gothic New (regular or bold); the system font if it is not bundled
+    static func text(_ size: CGFloat, bold: Bool = false) -> Font {
+        let name = bold ? "ZenKakuGothicNew-Bold" : "ZenKakuGothicNew-Regular"
+        if UIFont(name: name, size: size) != nil {
             return .custom(name, size: size)
         }
-        return .system(size: size, weight: weight)
+        return .system(size: size, weight: bold ? .bold : .regular)
+    }
+
+    /// A kanji shown as the thing to learn, in Klee One (handwritten look)
+    static func kanji(_ size: CGFloat) -> Font {
+        if UIFont(name: "KleeOne-Regular", size: size) != nil {
+            return .custom("KleeOne-Regular", size: size)
+        }
+        return .system(size: size, weight: .regular, design: .serif)
+    }
+
+    private static func dmSans(_ size: CGFloat, weight: Font.Weight) -> Font {
+        text(size, bold: weight == .medium || weight == .semibold || weight == .bold || weight == .heavy)
     }
 
     // Display
@@ -98,13 +104,13 @@ enum GlassTypography {
 
 /// Frosted-glass card with gradient background and brand-tinted border.
 struct GlassCard<Content: View>: View {
-    var cornerRadius: CGFloat = 12
+    var cornerRadius: CGFloat = 4
     var borderColor: Color = GlassColors.border
     var borderWidth: CGFloat = 1
     let content: () -> Content
 
     init(
-        cornerRadius: CGFloat = 12,
+        cornerRadius: CGFloat = 4,
         borderColor: Color = GlassColors.border,
         borderWidth: CGFloat = 1,
         @ViewBuilder content: @escaping () -> Content
@@ -144,7 +150,7 @@ private struct GlassCardModifier: ViewModifier {
 
 extension View {
     func glassCard(
-        cornerRadius: CGFloat = 12,
+        cornerRadius: CGFloat = 4,
         borderColor: Color = GlassColors.border,
         borderWidth: CGFloat = 1
     ) -> some View {
@@ -175,22 +181,22 @@ struct GlassChip<Content: View>: View {
     }
 
     var body: some View {
-        let bg = selected ? selectedColor.opacity(0.30) : Color.white.opacity(0.06)
-        let border = selected ? selectedColor.opacity(0.40) : Color.white.opacity(0.10)
+        let bg = selected ? selectedColor.opacity(0.14) : KanjiJourneyTheme.card
+        let border = selected ? selectedColor : KanjiJourneyTheme.line
 
         content()
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
             .background(bg)
-            .clipShape(RoundedRectangle(cornerRadius: 6))
+            .clipShape(RoundedRectangle(cornerRadius: 4))
             .overlay(
-                RoundedRectangle(cornerRadius: 6)
+                RoundedRectangle(cornerRadius: 4)
                     .stroke(border, lineWidth: 1)
             )
     }
 }
 
-/// Glass-styled top bar with gradient background and brand glow.
+/// Top bar: card background, 1 px line below, no gradient or glow (docs/DESIGN.md "Header").
 struct GlassTopBar<Title: View, Actions: View, NavIcon: View>: View {
     let title: () -> Title
     let actions: () -> Actions
@@ -215,32 +221,16 @@ struct GlassTopBar<Title: View, Actions: View, NavIcon: View>: View {
         }
         .frame(height: 56)
         .padding(.horizontal, 8)
-        .background(
-            LinearGradient(
-                colors: [Color.white.opacity(0.10), Color.white.opacity(0.05)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-        )
-        .overlay(alignment: .top) {
-            // Orange warmth at the top edge
-            LinearGradient(
-                colors: [GlassBrand.current.opacity(0.14), .clear],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .frame(height: 20)
-        }
+        .background(KanjiJourneyTheme.card)
         .overlay(alignment: .bottom) {
-            // Bottom divider
             Rectangle()
-                .fill(GlassBrand.current.opacity(0.40))
+                .fill(KanjiJourneyTheme.line)
                 .frame(height: 1)
         }
     }
 }
 
-/// Glass-styled bottom navigation bar.
+/// Bottom navigation bar: card background, 1 px line on top (docs/DESIGN.md "Bottom tabs").
 struct GlassNavigationBar<Content: View>: View {
     let content: () -> Content
 
@@ -250,9 +240,8 @@ struct GlassNavigationBar<Content: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Top divider
             Rectangle()
-                .fill(GlassBrand.current.opacity(0.25))
+                .fill(KanjiJourneyTheme.line)
                 .frame(height: 1)
 
             HStack {
@@ -262,22 +251,7 @@ struct GlassNavigationBar<Content: View>: View {
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 8)
         }
-        .background(
-            LinearGradient(
-                colors: [Color.white.opacity(0.05), Color.white.opacity(0.10)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-        )
-        .overlay(alignment: .top) {
-            // Subtle orange glow
-            LinearGradient(
-                colors: [GlassBrand.current.opacity(0.06), .clear],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .frame(height: 12)
-        }
+        .background(KanjiJourneyTheme.card)
     }
 }
 
@@ -296,13 +270,9 @@ struct GlassSection<Content: View>: View {
             .frame(maxWidth: .infinity)
             .background(variant ? GlassColors.surfaceDark : GlassColors.surfaceLight)
             .overlay(alignment: .top) {
-                // Decorative top gradient separator
-                LinearGradient(
-                    colors: [.clear, GlassBrand.current.opacity(0.15), .clear],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-                .frame(height: 1)
+                Rectangle()
+                    .fill(KanjiJourneyTheme.line)
+                    .frame(height: 1)
             }
     }
 }
@@ -310,6 +280,6 @@ struct GlassSection<Content: View>: View {
 // MARK: - Utility
 
 /// Brand-tinted border color with adjustable opacity.
-func glassBorderColor(_ color: Color = GlassBrand.current, alpha: Double = 0.28) -> Color {
+func glassBorderColor(_ color: Color = KanjiJourneyTheme.line, alpha: Double = 1) -> Color {
     color.opacity(alpha)
 }

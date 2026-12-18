@@ -23,13 +23,13 @@ struct SettingsView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
-                Button(action: onBack) { Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back") }.foregroundColor(.white)
+                Button(action: onBack) { Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back") }.foregroundColor(GlassBrand.current)
             }
-            ToolbarItem(placement: .principal) { Text("Settings").font(.headline).foregroundColor(.white) }
+            ToolbarItem(placement: .principal) { Text("Settings").font(.headline).foregroundColor(GlassColors.textPrimary) }
         }
-        .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .task { viewModel.load(container: container) }
         .alert("Set Daily XP Goal", isPresented: $showDailyGoalDialog) {
             ForEach([10, 20, 30, 50, 75, 100], id: \.self) { goal in
@@ -70,7 +70,7 @@ struct SettingsView: View {
                 audioSection
                 gameplaySection
                 notificationsSection
-                appearanceSection
+                // appearanceSection: hidden while the app has one (light) theme; dark mode comes back as a second token set (docs/DESIGN.md).
                 developerSection
                 aboutSection
                 resetButton

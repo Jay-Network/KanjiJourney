@@ -47,21 +47,21 @@ struct ShopView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
                 HStack(spacing: 12) {
-                    Text("J Coin Shop").font(.headline).foregroundColor(.white)
+                    Text("J Coin Shop").font(.headline).foregroundColor(GlassColors.textPrimary)
                     Text("\(viewModel.balance) coins")
                         .font(KanjiJourneyTheme.bodyMedium)
                         .fontWeight(.bold)
-                        .foregroundColor(KanjiJourneyTheme.xpGold)
+                        .foregroundColor(KanjiJourneyTheme.coinGold)
                 }
             }
         }
-        .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .task { viewModel.load(container: container) }
     }
 
@@ -101,7 +101,7 @@ struct ShopView: View {
                 } else {
                     Text("\(item.cost)")
                         .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(canAfford ? KanjiJourneyTheme.xpGold : Color(hex: 0xFF8A80))
+                        .foregroundColor(canAfford ? KanjiJourneyTheme.card : Color(hex: 0xFF8A80))
                         .padding(.horizontal, 10).padding(.vertical, 4)
                         .background(Color.black.opacity(0.2))
                         .cornerRadius(12)
@@ -116,13 +116,8 @@ struct ShopView: View {
             }
         }
         .padding(16)
-        .background(
-            LinearGradient(
-                colors: [Color(hex: 0xE65100), Color(hex: 0xFF8F00)],
-                startPoint: .leading, endPoint: .trailing
-            )
-        )
-        .cornerRadius(16)
+        .background(KanjiJourneyTheme.accent)
+        .cornerRadius(4)
         .padding(12)
     }
 
@@ -150,9 +145,9 @@ struct ShopView: View {
             Text(label)
                 .font(KanjiJourneyTheme.bodySmall)
                 .fontWeight(isSelected ? .bold : .regular)
-                .foregroundColor(isSelected ? .white : KanjiJourneyTheme.primary)
+                .foregroundColor(isSelected ? GlassColors.textPrimary : KanjiJourneyTheme.primary)
                 .padding(.horizontal, 12).padding(.vertical, 6)
-                .background(isSelected ? GlassBrand.current.opacity(0.30) : Color.white.opacity(0.06))
+                .background(isSelected ? GlassBrand.current.opacity(0.30) : KanjiJourneyTheme.wash)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
@@ -193,7 +188,7 @@ struct ShopView: View {
                     Text("\(item.cost) coins")
                         .font(KanjiJourneyTheme.labelMedium)
                         .fontWeight(.bold)
-                        .foregroundColor(canAfford ? KanjiJourneyTheme.xpGold : KanjiJourneyTheme.error)
+                        .foregroundColor(canAfford ? KanjiJourneyTheme.coinGold : KanjiJourneyTheme.error)
                 }
             }
             .padding(12)

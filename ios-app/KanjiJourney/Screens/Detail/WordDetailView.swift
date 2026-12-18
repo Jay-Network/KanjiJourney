@@ -100,13 +100,13 @@ struct WordDetailView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Word Detail").font(.headline).foregroundColor(.white)
+                Text("Word Detail").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(KanjiJourneyTheme.primary, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task { viewModel.load(container: container, wordId: wordId) }
     }

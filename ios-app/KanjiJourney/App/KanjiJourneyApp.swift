@@ -22,23 +22,11 @@ struct KanjiJourneyApp: App {
     }
 
     private var preferredColorScheme: ColorScheme? {
-        switch AppTheme(rawValue: selectedTheme) ?? .system {
-        case .light:
-            // GlassColors has no light variants yet (fixed dark hex) -- an
-            // actual .light scheme only flips the status bar, leaving it
-            // nearly unreadable against the still-dark background (found
-            // 2026-10-09, BUGS.md). The Settings picker no longer offers
-            // Light, but clamp here too in case "light" is already
-            // persisted in UserDefaults from before that change.
-            return .dark
-        case .dark:
-            return .dark
-        case .system:
-            // Same reason as .light: on an iPad set to light mode, `nil` made every Text
-            // without its own colour black on the dark background (the Placement Test
-            // title, simulator run 49025907495, BUGS.md BUG-025).
-            return .dark
-        }
+        // One theme for now: the paper-and-ink tokens of docs/DESIGN.md are light, so the app is always
+        // light (status bar and system controls dark on paper). Dark mode comes back later as a second
+        // set of the same tokens (DESIGN.md "Order of work"); a stored "dark" or "system" waits for it.
+        _ = selectedTheme
+        return .light
     }
 }
 
@@ -276,7 +264,7 @@ struct MockHomeView: View {
                         GlassCard(borderColor: GlassBrand.current.opacity(0.45)) {
                             HStack {
                                 if isInitializing {
-                                    ProgressView().tint(.white)
+                                    ProgressView().tint(GlassBrand.current)
                                 } else {
                                     Image(systemName: "play.fill").accessibilityHidden(true)
                                         .foregroundColor(GlassBrand.current)
@@ -293,7 +281,7 @@ struct MockHomeView: View {
                     .opacity(isInitializing ? 0.5 : 1.0)
 
                     if !appState.diagnosticLog.isEmpty {
-                        GlassCard(borderColor: Color.white.opacity(0.10)) {
+                        GlassCard(borderColor: KanjiJourneyTheme.line) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Init Log:")
                                     .font(GlassTypography.labelSmall)
@@ -323,9 +311,9 @@ struct MockHomeView: View {
                         .foregroundColor(GlassColors.textPrimary)
                 }
             }
-            .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+            .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbarColorScheme(.light, for: .navigationBar)
             // iPad-only: MockCalligraphyView lives in Calligraphy/, excluded from the iPhone target.
             #if IPAD_TARGET
             .fullScreenCover(isPresented: $showCalligraphy) {

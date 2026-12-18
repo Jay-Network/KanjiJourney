@@ -45,12 +45,12 @@ private struct CollectionHubContent: View {
                     Button(action: { navigateTo(.flashcards) }) {
                         Text(state.flashcardDeckCount > 0 ? "Flashcards (\(state.flashcardDeckCount))" : "Flashcards")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundColor(KanjiJourneyTheme.onTertiary)
+                            .foregroundColor(GlassColors.textPrimary)
                             .frame(maxWidth: .infinity)
                             .frame(height: 44)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(KanjiJourneyTheme.tertiary.opacity(0.2))
+                    .tint(KanjiJourneyTheme.wash)
 
                     Button(action: { navigateTo(.collection) }) {
                         Text("Full Collection")
@@ -60,7 +60,7 @@ private struct CollectionHubContent: View {
                             .frame(height: 44)
                     }
                     .buttonStyle(.borderedProminent)
-                    .tint(Color(hex: 0x9C27B0).opacity(0.8))
+                    .tint(KanjiJourneyTheme.accent)
                 }
                 .padding(.bottom, 4)
 
@@ -109,7 +109,7 @@ private struct CollectionHubContent: View {
                         GlassChip(selected: isSelected, selectedColor: KanjiJourneyTheme.tertiary) {
                             Text(mode.rawValue)
                                 .font(GlassTypography.labelSmall)
-                                .foregroundColor(isSelected ? KanjiJourneyTheme.onTertiary : GlassColors.textSecondary)
+                                .foregroundColor(isSelected ? GlassColors.textPrimary : GlassColors.textSecondary)
                         }
                     }
                     .buttonStyle(.plain)
@@ -335,7 +335,7 @@ private struct CollectionRadicalGridItem: View {
                     if let meaningJp = radical.meaningJp, !meaningJp.isEmpty {
                         Text(meaningJp)
                             .font(.system(size: 9))
-                            .foregroundColor(.white)
+                            .foregroundColor(GlassColors.textSecondary)
                             .lineLimit(1)
                     }
                 }

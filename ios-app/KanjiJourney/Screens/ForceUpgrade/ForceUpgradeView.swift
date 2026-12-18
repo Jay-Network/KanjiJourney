@@ -1,13 +1,13 @@
 import SwiftUI
 
 /// Full-screen block shown when this build is below the minimum version. Port of Android
-/// `ForceUpgradeScreen`: dark slate background, teal accent, one "Update Now" button.
+/// `ForceUpgradeScreen`, in the shared look (docs/DESIGN.md): paper background, the accent, one "Update Now" button.
 struct ForceUpgradeView: View {
     let message: String
     let storeUrl: String?
 
-    private static let background = Color(hex: 0x0F172A)
-    private static let teal = Color(hex: 0x0D9488)
+    private static let background = KanjiJourneyTheme.paper
+    private static let teal = GlassBrand.current   // the one accent (docs/DESIGN.md); the name stays
     // iOS ships through TestFlight only for now; the TestFlight app lists the newer build.
     private static let defaultUpdateUrl = "itms-beta://"
 
@@ -32,7 +32,7 @@ struct ForceUpgradeView: View {
 
                 Text(message)
                     .font(.system(size: 16))
-                    .foregroundColor(Color.white.opacity(0.8))
+                    .foregroundColor(GlassColors.textSecondary)
                     .multilineTextAlignment(.center)
                     .lineSpacing(8)
 

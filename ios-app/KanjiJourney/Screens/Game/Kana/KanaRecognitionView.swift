@@ -36,13 +36,13 @@ struct KanaRecognitionView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("\(title) Recognition").font(.headline).foregroundColor(.white)
+                Text("\(title) Recognition").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(accentColor, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task {
             if viewModel.currentQuestion == nil && !viewModel.sessionComplete {
@@ -174,7 +174,7 @@ struct KanaRecognitionView: View {
         return Button {
             if !viewModel.showResult { viewModel.submitAnswer(choice) }
         } label: {
-            Text(choice).font(.system(size: 20)).foregroundColor(.white)
+            Text(choice).font(.system(size: 20)).foregroundColor(showing && !isAnswer && !isSelected ? GlassColors.textPrimary : Color.white)
                 .frame(maxWidth: .infinity).frame(height: 56)
                 .background(bgColor.opacity(showing && !isAnswer && !isSelected ? 0.6 : 1.0))
                 .cornerRadius(KanjiJourneyTheme.radiusM)

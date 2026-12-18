@@ -30,18 +30,18 @@ struct FieldJournalView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Field Journal").font(.headline).foregroundColor(.white)
+                Text("Field Journal").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Text("\(viewModel.totalPhotos) captures")
                     .font(KanjiJourneyTheme.bodyMedium)
-                    .foregroundColor(.white)
+                    .foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(KanjiJourneyTheme.primary, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task { viewModel.load(container: container) }
     }

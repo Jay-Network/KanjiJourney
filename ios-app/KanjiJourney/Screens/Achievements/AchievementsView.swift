@@ -46,21 +46,21 @@ struct AchievementsView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Achievements").font(.headline).foregroundColor(.white)
+                Text("Achievements").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button(action: { viewModel.refresh(container: container) }) {
                     Image(systemName: "arrow.clockwise").accessibilityHidden(true)
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassColors.textPrimary)
                 .accessibilityLabel("Refresh")
             }
         }
-        .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .task { viewModel.load(container: container) }
     }
 

@@ -105,14 +105,14 @@ struct RadicalDetailView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
                 let title = viewModel.radical.map { "\($0.literal) \($0.meaningJp ?? "")" } ?? "Radical"
-                Text(title).font(.headline).foregroundColor(.white)
+                Text(title).font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(radicalColor, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task { viewModel.load(container: container, radicalId: radicalId) }
     }

@@ -29,13 +29,13 @@ struct RadicalBuilderView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Radical Builder").font(.headline).foregroundColor(.white)
+                Text("Radical Builder").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(radicalColor, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task {
             if viewModel.currentQuestion == nil && !viewModel.sessionComplete {
@@ -186,7 +186,7 @@ struct RadicalBuilderView: View {
         return Button {
             if !viewModel.showResult { viewModel.submitAnswer(choice) }
         } label: {
-            Text(choice).font(.system(size: 32)).foregroundColor(.white)
+            Text(choice).font(.system(size: 32)).foregroundColor(showing && !isAnswer && !isSelected ? GlassColors.textPrimary : Color.white)
                 .frame(maxWidth: .infinity).frame(height: 72)
                 .background(bgColor.opacity(showing && !isAnswer && !isSelected ? 0.6 : 1.0))
                 .cornerRadius(KanjiJourneyTheme.radiusM)

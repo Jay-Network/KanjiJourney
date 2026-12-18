@@ -36,21 +36,21 @@ struct KQProgressView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Progress & Stats").font(.headline).foregroundColor(.white)
+                Text("Progress & Stats").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button(action: { viewModel.refresh(container: container) }) {
                     Image(systemName: "arrow.clockwise").accessibilityHidden(true)
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassColors.textPrimary)
                 .accessibilityLabel("Refresh")
             }
         }
-        .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .task { viewModel.load(container: container) }
     }
 
@@ -153,10 +153,10 @@ struct KQProgressView: View {
 
     private func masteryColor(_ level: MasteryLevel) -> Color {
         switch level {
-        case .beginning: return Color(hex: 0xE57373)
-        case .developing: return Color(hex: 0xFFB74D)
-        case .proficient: return Color(hex: 0x81C784)
-        case .advanced: return Color(hex: 0xFFD700)
+        case .beginning: return KanjiJourneyTheme.muted
+        case .developing: return Color(hex: 0xE65100)
+        case .proficient: return KanjiJourneyTheme.right
+        case .advanced: return KanjiJourneyTheme.accent
         default: return .gray
         }
     }

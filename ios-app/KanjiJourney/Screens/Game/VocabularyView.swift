@@ -37,13 +37,13 @@ struct VocabularyView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Vocabulary").font(.headline).foregroundColor(.white)
+                Text("Vocabulary").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(KanjiJourneyTheme.primary, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task {
             if viewModel.currentQuestion == nil && !viewModel.sessionComplete {
@@ -214,7 +214,7 @@ struct VocabularyView: View {
         } label: {
             Text(choice)
                 .font(.system(size: choice.count > 8 ? 14 : 18))
-                .foregroundColor(.white)
+                .foregroundColor(showing && !isAnswer && !isSelected ? GlassColors.textPrimary : Color.white)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .frame(maxWidth: .infinity).frame(height: 56)

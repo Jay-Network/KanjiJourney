@@ -52,19 +52,19 @@ private struct TestModeContent: View {
                     }
                 }) {
                     Image(systemName: "chevron.left").accessibilityHidden(true)
-                        .foregroundColor(.white)
+                        .foregroundColor(GlassBrand.current)
                 }
                 .accessibilityLabel("Back")
             }
             ToolbarItem(placement: .principal) {
                 Text("Test Mode")
                     .font(KanjiJourneyTheme.titleSmall)
-                    .foregroundColor(.white)
+                    .foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(testBlue, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
     }
 
     // MARK: - Scope Selection

@@ -15,7 +15,7 @@ struct CameraChallengeView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            KanjiJourneyTheme.paper.ignoresSafeArea()
 
             if !cameraPermissionGranted {
                 permissionDenied
@@ -39,20 +39,20 @@ struct CameraChallengeView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Camera Challenge").font(.headline).foregroundColor(.white)
+                Text("Camera Challenge").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
             if let onJournal = onJournal {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: onJournal) {
                         Text("\u{1F4D3}").font(.system(size: 20))
-                    }.foregroundColor(.white)
+                    }.foregroundColor(GlassColors.textPrimary)
                 }
             }
         }
-        .toolbarBackground(KanjiJourneyTheme.primary, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task {
             viewModel.load(container: container)
@@ -80,7 +80,7 @@ struct CameraChallengeView: View {
         VStack(spacing: 16) {
             Text("Camera permission is required for this mode")
                 .font(KanjiJourneyTheme.bodyLarge)
-                .foregroundColor(.white)
+                .foregroundColor(GlassColors.textPrimary)
                 .multilineTextAlignment(.center)
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) {
@@ -98,10 +98,10 @@ struct CameraChallengeView: View {
 
     private var loadingContent: some View {
         VStack(spacing: 16) {
-            ProgressView().tint(.white)
+            ProgressView().tint(GlassBrand.current)
             Text("Preparing camera challenges...")
                 .font(KanjiJourneyTheme.titleMedium)
-                .foregroundColor(.white)
+                .foregroundColor(GlassColors.textPrimary)
         }
     }
 
@@ -195,7 +195,7 @@ struct CameraChallengeView: View {
                 Text("+\(xpGained) XP")
                     .font(KanjiJourneyTheme.titleLarge)
                     .fontWeight(.bold)
-                    .foregroundColor(KanjiJourneyTheme.xpGold)
+                    .foregroundColor(.white)
 
                 Spacer().frame(height: 16)
 

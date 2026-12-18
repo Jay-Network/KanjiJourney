@@ -29,13 +29,13 @@ struct RadicalRecognitionView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Radical Recognition").font(.headline).foregroundColor(.white)
+                Text("Radical Recognition").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(radicalColor, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task {
             if viewModel.currentQuestion == nil && !viewModel.sessionComplete {
@@ -183,7 +183,7 @@ struct RadicalRecognitionView: View {
         return Button {
             if !viewModel.showResult { viewModel.submitAnswer(choice) }
         } label: {
-            Text(choice).font(.system(size: 16)).foregroundColor(.white)
+            Text(choice).font(.system(size: 16)).foregroundColor(showing && !isAnswer && !isSelected ? GlassColors.textPrimary : Color.white)
                 .multilineTextAlignment(.center).lineLimit(2)
                 .frame(maxWidth: .infinity).frame(height: 56)
                 .background(bgColor.opacity(showing && !isAnswer && !isSelected ? 0.6 : 1.0))

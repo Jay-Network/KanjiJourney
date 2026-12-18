@@ -114,9 +114,9 @@ struct CollectionView: View {
                     .foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .task { viewModel.load(container: container) }
     }
 

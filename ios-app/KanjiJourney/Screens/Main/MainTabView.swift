@@ -10,14 +10,20 @@ struct MainTabView: View {
 
     init(navigateTo: @escaping (NavRoute) -> Void) {
         self.navigateTo = navigateTo
-        // Glass-styled tab bar appearance
+        // Bottom tabs (docs/DESIGN.md "Bottom tabs"): card background, line on top, selected = accent.
         let tabBarAppearance = UITabBarAppearance()
         tabBarAppearance.configureWithOpaqueBackground()
-        tabBarAppearance.backgroundColor = UIColor(Color(hex: 0x08080F))
-        tabBarAppearance.stackedLayoutAppearance.normal.iconColor = UIColor.white.withAlphaComponent(0.5)
-        tabBarAppearance.stackedLayoutAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor.white.withAlphaComponent(0.5)]
-        tabBarAppearance.stackedLayoutAppearance.selected.iconColor = UIColor(Color(hex: 0xFF6B35))
-        tabBarAppearance.stackedLayoutAppearance.selected.titleTextAttributes = [.foregroundColor: UIColor(Color(hex: 0xFF6B35))]
+        tabBarAppearance.backgroundColor = UIColor(KanjiJourneyTheme.card)
+        tabBarAppearance.shadowColor = UIColor(KanjiJourneyTheme.line)
+        let muted = UIColor(KanjiJourneyTheme.muted)
+        let accent = UIColor(KanjiJourneyTheme.accent)
+        for layout in [tabBarAppearance.stackedLayoutAppearance, tabBarAppearance.inlineLayoutAppearance,
+                       tabBarAppearance.compactInlineLayoutAppearance] {
+            layout.normal.iconColor = muted
+            layout.normal.titleTextAttributes = [.foregroundColor: muted]
+            layout.selected.iconColor = accent
+            layout.selected.titleTextAttributes = [.foregroundColor: accent]
+        }
         UITabBar.appearance().standardAppearance = tabBarAppearance
         UITabBar.appearance().scrollEdgeAppearance = tabBarAppearance
     }

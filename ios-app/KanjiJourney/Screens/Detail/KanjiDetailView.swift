@@ -91,21 +91,21 @@ struct KanjiDetailView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
                 Text(viewModel.kanji?.literal ?? "Kanji Detail")
-                    .font(.headline).foregroundColor(.white)
+                    .font(.headline).foregroundColor(GlassColors.textPrimary)
             }
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button(action: { viewModel.toggleFlashcard() }) {
                     Image(systemName: viewModel.isInFlashcardDeck ? "star.fill" : "star").accessibilityHidden(true)
-                        .foregroundColor(viewModel.isInFlashcardDeck ? KanjiJourneyTheme.xpGold : .white)
+                        .foregroundColor(viewModel.isInFlashcardDeck ? KanjiJourneyTheme.xpGold : GlassColors.textPrimary)
                 }
                 .accessibilityLabel(viewModel.isInFlashcardDeck ? "Remove from flashcards" : "Add to flashcards")
             }
         }
-        .toolbarBackground(KanjiJourneyTheme.primary, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task { viewModel.load(container: container, kanjiId: kanjiId) }
     }
@@ -184,10 +184,10 @@ struct KanjiDetailView: View {
                         onWriting(kanjiId)
                     } label: {
                         VStack(spacing: 2) {
-                            Text("Writing").font(.system(size: 13, weight: .bold)).foregroundColor(.white)
+                            Text("Writing").font(.system(size: 13, weight: .bold)).foregroundColor(canPractice ? Color.white : GlassColors.textPrimary)
                             if !viewModel.isPremium && !viewModel.isAdmin, let t = trial {
                                 Text(canPractice ? "\(t.trialsRemaining) left" : "No trials")
-                                    .font(.system(size: 9)).foregroundColor(.white.opacity(0.8))
+                                    .font(.system(size: 9)).foregroundColor(canPractice ? Color.white.opacity(0.8) : GlassColors.textSecondary)
                             }
                         }
                         .frame(maxWidth: .infinity).frame(height: 48)
@@ -207,10 +207,10 @@ struct KanjiDetailView: View {
                         onCamera(kanjiId)
                     } label: {
                         VStack(spacing: 2) {
-                            Text("Camera").font(.system(size: 13, weight: .bold)).foregroundColor(.white)
+                            Text("Camera").font(.system(size: 13, weight: .bold)).foregroundColor(canPractice ? Color.white : GlassColors.textPrimary)
                             if !viewModel.isPremium && !viewModel.isAdmin, let t = trial {
                                 Text(canPractice ? "\(t.trialsRemaining) left" : "No trials")
-                                    .font(.system(size: 9)).foregroundColor(.white.opacity(0.8))
+                                    .font(.system(size: 9)).foregroundColor(canPractice ? Color.white.opacity(0.8) : GlassColors.textSecondary)
                             }
                         }
                         .frame(maxWidth: .infinity).frame(height: 48)

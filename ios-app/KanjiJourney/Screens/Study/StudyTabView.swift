@@ -66,7 +66,7 @@ private struct StudyTabViewContent: View {
                                     }
                                     Text(modeInfo.label)
                                         .font(.system(size: 12, weight: .bold))
-                                        .foregroundColor(isSelected ? .white : KanjiJourneyTheme.onSurfaceVariant)
+                                        .foregroundColor(isSelected ? GlassColors.textPrimary : KanjiJourneyTheme.onSurfaceVariant)
                                     if !isAccessible && !state.isPremium {
                                         let trials = state.previewTrialsRemaining[mode] ?? 0
                                         Text(trials > 0 ? "Preview (\(trials))" : "Premium")
@@ -78,9 +78,9 @@ private struct StudyTabViewContent: View {
                                 .background(isSelected ? Color(hex: UInt(modeInfo.color)).opacity(0.28) : Color.clear)
                             }
                             .background(GlassColors.cardGradient)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .clipShape(RoundedRectangle(cornerRadius: 4))
                             .overlay(
-                                RoundedRectangle(cornerRadius: 12)
+                                RoundedRectangle(cornerRadius: 4)
                                     .stroke(isSelected ? Color(hex: UInt(modeInfo.color)).opacity(0.75) : GlassColors.border, lineWidth: isSelected ? 2 : 1)
                             )
                             .opacity(isAccessible ? 1 : 0.55)
@@ -175,7 +175,7 @@ private struct StudyTabViewContent: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 56)
                         .background(canStart ? KanjiJourneyTheme.primary : KanjiJourneyTheme.primary.opacity(0.4))
-                        .cornerRadius(16)
+                        .cornerRadius(4)
                 }
                 .disabled(!canStart)
 

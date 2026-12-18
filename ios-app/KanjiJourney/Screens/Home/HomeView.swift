@@ -78,7 +78,7 @@ private struct PreviewableGameModeButtonView: View {
             let hasTrials = remaining > 0
 
             Button(action: { hasTrials ? onPreviewClick() : onUpgradeClick() }) {
-                GlassCard(borderColor: hasTrials ? modeColor.opacity(0.28) : Color.white.opacity(0.08)) {
+                GlassCard(borderColor: hasTrials ? modeColor.opacity(0.28) : KanjiJourneyTheme.line) {
                     HStack {
                         if let imageAsset {
                             AssetImage(filename: imageAsset, contentDescription: label)
@@ -234,9 +234,9 @@ private struct KanjiGridItemView: View {
         .frame(height: 64)
         .frame(maxWidth: .infinity)
         .background(isCollected ? GlassColors.cardGradient : GlassColors.cardDisabledGradient)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .clipShape(RoundedRectangle(cornerRadius: 4))
         .overlay(
-            RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: 4)
                 .stroke(borderColor ?? GlassColors.border, lineWidth: borderColor != nil ? 2 : 1)
         )
         .onTapGesture { if isCollected { onClick() } }
@@ -271,9 +271,9 @@ private struct KanaGridItemView: View {
         .frame(height: 64)
         .frame(maxWidth: .infinity)
         .background(isCollected ? GlassColors.cardGradient : GlassColors.cardDisabledGradient)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .clipShape(RoundedRectangle(cornerRadius: 4))
         .overlay(
-            RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: 4)
                 .stroke(borderColor ?? GlassColors.border, lineWidth: borderColor != nil ? 2 : 1)
         )
         .onTapGesture { if isCollected { onClick() } }
@@ -310,9 +310,9 @@ private struct RadicalGridItemView: View {
         .frame(height: 72)
         .frame(maxWidth: .infinity)
         .background(isCollected ? GlassColors.cardGradient : GlassColors.cardDisabledGradient)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .clipShape(RoundedRectangle(cornerRadius: 4))
         .overlay(
-            RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: 4)
                 .stroke(borderColor ?? GlassColors.border, lineWidth: borderColor != nil ? 2 : 1)
         )
         .onTapGesture { if isCollected { onClick() } }
@@ -405,7 +405,7 @@ private struct HomeViewBody: View {
                             .foregroundColor(adminBadgeColor(level: state.effectiveLevel))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
-                            .background(Color.white.opacity(0.2))
+                            .background(KanjiJourneyTheme.wash)
                             .cornerRadius(4)
                     }
                 }
@@ -430,9 +430,9 @@ private struct HomeViewBody: View {
                 }
             }
         }
-        .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
     }
 
     // All the same section builders as HomeView above, extracted into this body struct.
@@ -796,8 +796,8 @@ private struct HomeViewBody: View {
         switch level {
         case .admin: return Color(hex: 0xFF6B6B)
         case .premium: return KanjiJourneyTheme.coinGold
-        case .free: return Color.white.opacity(0.7)
-        default: return Color.white.opacity(0.7)
+        case .free: return KanjiJourneyTheme.muted
+        default: return KanjiJourneyTheme.muted
         }
     }
 }

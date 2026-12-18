@@ -108,13 +108,13 @@ struct SubscriptionView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
-                Button(action: onBack) { Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back") }.foregroundColor(.white)
+                Button(action: onBack) { Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back") }.foregroundColor(GlassBrand.current)
             }
-            ToolbarItem(placement: .principal) { Text("Subscription").font(.headline).foregroundColor(.white) }
+            ToolbarItem(placement: .principal) { Text("Subscription").font(.headline).foregroundColor(GlassColors.textPrimary) }
         }
-        .toolbarBackground(GlassColors.surfaceDark, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbarColorScheme(.light, for: .navigationBar)
         .task { viewModel.load(container: container) }
     }
 
@@ -129,7 +129,7 @@ struct SubscriptionView: View {
 
                 Text(premiumText ?? (premium ? "Yes" : "---"))
                     .font(KanjiJourneyTheme.bodySmall).fontWeight(.bold)
-                    .foregroundColor(Color(hex: 0xFFD700))
+                    .foregroundColor(KanjiJourneyTheme.coinGold)
                     .frame(width: 70, alignment: .center)
             }
         }

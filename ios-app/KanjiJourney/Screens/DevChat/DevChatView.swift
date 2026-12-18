@@ -104,13 +104,13 @@ struct DevChatView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left").accessibilityHidden(true); Text("Back")
-                }.foregroundColor(.white)
+                }.foregroundColor(GlassBrand.current)
             }
             ToolbarItem(placement: .principal) {
-                Text("Dev Chat").font(.headline).foregroundColor(.white)
+                Text("Dev Chat").font(.headline).foregroundColor(GlassColors.textPrimary)
             }
         }
-        .toolbarBackground(KanjiJourneyTheme.primary, for: .navigationBar)
+        .toolbarBackground(GlassColors.surfaceLight, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .task { viewModel.load(container: container) }
         .alert("Error", isPresented: .init(get: { viewModel.error != nil }, set: { if !$0 { viewModel.clearError() } })) {
