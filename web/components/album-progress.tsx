@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import { blobFromStorage } from "@/lib/album-sync";
 import { SYNCED_EVENT } from "@/lib/cloud";
+import { usePrivateSets } from "./use-private-sets";
 
 /** How far the player is through each album set: the web's Learning Path, inside the album row on Home. */
-export default function AlbumProgress({ sets }: { sets: { id: string; name: string; total: number }[] }) {
+export default function AlbumProgress({ sets: open }: { sets: { id: string; name: string; total: number }[] }) {
+  const sets = [...open, ...usePrivateSets().map(s => ({ id: s.id, name: s.name, total: s.kanji.length }))];
   const [have, setHave] = useState<Record<string, number> | null>(null);
   useEffect(() => {
     const load = () => {

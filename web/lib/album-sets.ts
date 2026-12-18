@@ -2,7 +2,6 @@ import { getKanjiByLevel, getUnlevelledVocab, getVocabByLevel } from "./data";
 import { exampleFor } from "./speaking";
 import type { AlbumKanji } from "./collection";
 import type { JlptLevel } from "./types";
-import { PRACTICE_SETS } from "./practice-sets";
 import extra from "@/data/kanji/extra.json";
 import strokeTypes from "@/data/kanji/stroke-types.json";
 import sentenceStock from "@/data/example-sentences.json";
@@ -10,14 +9,18 @@ import type { ExampleSentence } from "@/lib/example-sentences";
 
 export type AlbumSet = { id: string; name: string; kanji: AlbumKanji[] };
 
-/** The playable sets (N5 and the notebook sets), for the album, battles and review. Server only: it reads the full
- *  kanji data. */
-export function albumSets(): AlbumSet[] {
-  const all = [...([5, 4, 3, 2, 1] as JlptLevel[]).flatMap(getKanjiByLevel), ...extra];
+// Server only: these read the full kanji data. The pages carry N5 only; a student's own practice set is never in a
+// page. It comes from the sign-in hub to that student's signed-in account (Jay 12-18 13:02: "Make sure <student> doesn't
+// see the other student's set, and vice versa. Only I see everyone's"), and its dictionary data from /api/kanji.
+
+let cache: { index: Map<string, AlbumKanji>; compact: (k: AlbumKanji) => AlbumKanji } | null = null;
+function data() {
+  if (cache) return cache;
+  const all = [...([5, 4, 3, 2, 1] as JlptLevel[]).flatMap(getKanjiByLevel), ...(extra as AlbumKanji[])];
   const words = [...([5, 4, 3, 2, 1] as JlptLevel[]).flatMap(getVocabByLevel), ...getUnlevelledVocab()];
   const knownLevels = new Map(all.map(k => [k.literal, k.jlpt]));
-  // Only the playable sets cross the client boundary, including writing paths.
-  const compact = (k: (typeof all)[number]): AlbumKanji => ({
+  // Only what the album, battle and review screens use crosses to the browser, including writing paths.
+  const compact = (k: AlbumKanji): AlbumKanji => ({
     id: k.id, literal: k.literal, grade: k.grade, jlpt: k.jlpt,
     frequency: k.frequency, strokeCount: k.strokeCount, meanings: k.meanings,
     onReadings: k.onReadings, kunReadings: k.kunReadings,
@@ -26,13 +29,17 @@ export function albumSets(): AlbumSet[] {
     strokeTypes: (strokeTypes as Record<string, string[]>)[k.literal],
     sentences: (sentenceStock as Record<string, ExampleSentence[]>)[k.literal],
   });
-  const index = new Map(all.map(k => [k.literal, k]));
-  return [
-    { id: "n5", name: "N5", kanji: getKanjiByLevel(5).map(compact) },
-    ...PRACTICE_SETS.map(p => ({ id: p.id, name: p.name, kanji: p.literals.map(literal => {
-      const k = index.get(literal);
-      if (!k) throw new Error(`${p.name}: no kanji data for ${literal}`);
-      return compact(k);
-    }) })),
-  ];
+  cache = { index: new Map(all.map(k => [k.literal, k])), compact };
+  return cache;
+}
+
+/** The public set every player has: N5. */
+export function albumSets(): AlbumSet[] {
+  return [{ id: "n5", name: "N5", kanji: getKanjiByLevel(5).map(k => data().compact(k)) }];
+}
+
+/** Dictionary data for these kanji (unknown ones are left out), in the order asked. Public data: no set is named. */
+export function compactKanji(literals: string[]): AlbumKanji[] {
+  const { index, compact } = data();
+  return literals.flatMap(l => index.has(l) ? [compact(index.get(l)!)] : []);
 }

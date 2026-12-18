@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { gainXp, growthText, questionFor, rarity, RARITIES, readCollection, train, xpForLevel,
   type AlbumKanji, type Collection, type Question } from "@/lib/collection";
 import styles from "./album.module.css";
@@ -22,6 +22,7 @@ import { MILESTONE_KEY, owedDraws, pickRare, readUsed } from "@/lib/milestones";
 import { measureAll } from "@/lib/achievements";
 import { readMeasures } from "@/lib/measures";
 import { useSetChoice } from "./use-set-choice";
+import { usePrivateSets } from "./use-private-sets";
 
 type Set = { id: string; name: string; kanji: AlbumKanji[] };
 type Encounter = { kanji: AlbumKanji; questions: Question[]; step: number;
@@ -45,9 +46,12 @@ function Face({ kanji, large = false, badge }: { kanji: string; large?: boolean;
   </span>;
 }
 
-export default function Album({ sets }: { sets: Set[] }) {
-  const [setId, setSetId] = useSetChoice(sets.map(s => s.id));
-  const selected = sets.find(s => s.id === setId)!;
+export default function Album({ sets: open }: { sets: Set[] }) {
+  // N5 for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
+  const own = usePrivateSets();
+  const sets = useMemo(() => [...open, ...own], [open, own]);
+  const [setId, setSetId] = useSetChoice(sets.map(s => s.id), own[0]?.id);
+  const selected = sets.find(s => s.id === setId) ?? sets[0];
   // Signed in: the album follows the player across phones (merged, never overwritten).
   const userId = useAuth().user?.id;
   useEffect(() => { if (userId) void syncAlbum(); }, [userId]);

@@ -16,6 +16,7 @@ import WritingPad from "./writing-pad";
 import { LevelBadge, rarityStyle } from "./kanji-mark";
 import styles from "./battle.module.css";
 import { useSetChoice } from "./use-set-choice";
+import { usePrivateSets } from "./use-private-sets";
 
 // Battle mode v1 (Jay 12-16: "I need battle mode with decks"). The rules live in lib/battle.ts; this is the
 // screen: pick a deck from your own kanji, pick a rival, then every strike is a kanji question. No coins.
@@ -43,10 +44,13 @@ const MARKS: Record<RivalId, string> = {
 };
 
 
-export default function Battle({ sets }: { sets: AlbumSet[] }) {
-  const [setId, setSetId] = useSetChoice(sets.map(s => s.id));
+export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
+  // N5 for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
+  const own = usePrivateSets();
+  const sets = useMemo(() => [...open, ...own], [open, own]);
+  const [setId, setSetId] = useSetChoice(sets.map(s => s.id), own[0]?.id);
   const [fighting, setFighting] = useState(false);
-  const selected = sets.find(s => s.id === setId)!;
+  const selected = sets.find(s => s.id === setId) ?? sets[0];
   // Signed in: bring this player's album over first, so the deck is the one they built on any phone.
   const userId = useAuth().user?.id;
   useEffect(() => { if (userId) void syncAlbum(); }, [userId]);

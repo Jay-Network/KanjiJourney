@@ -1,32 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { readSetChoice } = require('../.test-build/set-choice.js');
 
-const all = [1, 2, 3, 4, 5].flatMap(n => JSON.parse(fs.readFileSync(`data/kanji/n${n}.json`)))
-  .concat(JSON.parse(fs.readFileSync('data/kanji/extra.json')));
-const byLiteral = new Map(all.map(k => [k.literal, k]));
-
-for (const file of ['practice-set-a', 'practice-set-b']) {
-  test(`${file}: single kanji, no repeats, every one with a meaning, a reading and a stroke count`, () => {
-    const set = JSON.parse(fs.readFileSync(`data/${file}.json`));
-    assert.ok(Array.isArray(set) && set.length > 0);
-    assert.equal(new Set(set).size, set.length);
-    for (const literal of set) {
-      const k = byLiteral.get(literal);
-      assert.ok(k, `${file}: no kanji data for ${literal}`);
-      assert.ok(k.meanings[0] && (k.onReadings[0] || k.kunReadings[0]) && k.strokeCount > 0, literal);
-    }
-  });
-}
+// Jay 12-18 13:02: "Make sure <student> doesn't see the other student's set, and vice versa. Only I see everyone's". The practice sets
+// live on the sign-in hub and reach only their own student's sign-in; no list of them ships in this site or repo.
+test('no practice set list ships in the site', () => {
+  const files = dir => fs.readdirSync(dir, { withFileTypes: true })
+    .flatMap(e => e.isDirectory() ? files(path.join(dir, e.name)) : [path.join(dir, e.name)]);
+  assert.deepEqual(files('data').filter(f => /practice-set/.test(f)), []);
+  for (const f of [...files('app'), ...files('components'), ...files('lib')].filter(f => /\.(ts|tsx)$/.test(f))) {
+    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /practice-set-[a-z]\.json/, f);
+  }
+});
 
 test('the album and battle open on the set asked for: link first, then the last pick, else the first set', () => {
-  const ids = ['n5', 'practice-set-a', 'practice-set-b'];
+  const ids = ['n5', 'set-x', 'set-y'];
   assert.equal(readSetChoice([null, null], ids), 'n5');
-  assert.equal(readSetChoice([null, 'practice-set-b'], ids), 'practice-set-b');
-  assert.equal(readSetChoice(['practice-set-a', 'practice-set-b'], ids), 'practice-set-a');
-  assert.equal(readSetChoice(['gone', 'also-gone'], ids), 'n5');
+  assert.equal(readSetChoice([null, 'set-y'], ids), 'set-y');
+  assert.equal(readSetChoice(['set-x', 'set-y'], ids), 'set-x');
+  // A set this player may not see is not in their list, so a link or an old pick naming it opens N5.
+  assert.equal(readSetChoice(['practice-set-b', 'practice-set-b'], ['n5', 'practice-set-a']), 'n5');
   assert.equal(readSetChoice(['', undefined], ids), 'n5');
 });

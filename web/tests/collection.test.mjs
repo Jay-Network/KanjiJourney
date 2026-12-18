@@ -12,14 +12,13 @@ const { rarity, train, readCollection, questionFor } = moduleExports;
 const n5 = JSON.parse(fs.readFileSync("data/kanji/n5.json"));
 const all = [1, 2, 3, 4, 5].flatMap(n => JSON.parse(fs.readFileSync(`data/kanji/n${n}.json`)))
   .concat(JSON.parse(fs.readFileSync("data/kanji/extra.json")));
-const practice = JSON.parse(fs.readFileSync("data/practice-set-a.json"));
-const pool = practice.map(literal => all.find(k => k.literal === literal));
+// A mixed pool for the question tests: every N4 kanji plus the ones outside the JLPT lists (no student's set here).
+const pool = JSON.parse(fs.readFileSync("data/kanji/n4.json")).concat(JSON.parse(fs.readFileSync("data/kanji/extra.json")));
 
 test("albums have complete, unique data and the app's N5 rarity distribution", () => {
   assert.equal(n5.length, 80);
-  assert.equal(practice.length, 433);
-  assert.equal(new Set(practice).size, 433);
-  assert.ok(pool.every(k => k && k.meanings[0] && (k.onReadings[0] || k.kunReadings[0]) && k.strokeCount > 0));
+  assert.ok(all.every(k => k.meanings[0] && k.strokeCount > 0));
+  assert.ok(pool.length > 150);
   assert.equal(n5.filter(k => rarity(k) === "Common").length, 49);
   assert.equal(n5.filter(k => rarity(k) === "Uncommon").length, 31);
   assert.equal(rarity({ grade: null, frequency: null, strokeCount: 15 }), "Legendary");

@@ -1,5 +1,13 @@
 # KanjiJourney Web changelog
 
+## 0.26.1 — 2026-12-18
+
+- Practice sets are private (Jay 12-18 13:02 and 13:07, TutoringJay bot via tutoringjay:0 dlg-ce4e9861: "Make sure <student> doesn't see the other student's set, and vice versa. Only I see everyone's"; "<student> signs in and sees his set, period"). A set shows only to its student's own Google sign-in and to the owner; guests and everyone else see N5 only. No links or tokens.
+- The set lists left this site and repo (data/practice-set-a.json, data/practice-set-b.json and lib/practice-sets.ts removed). They live on the sign-in hub in kanji_sets (jayhub:110's 008, live 13:13): kanji_my_sets answers a signed-in account its own sets (only for a confirmed Google sign-in at that address) or every set to the owner. Pages carry N5 only; the screens (Home, Album, Battle, Review, the iPad page) add the player's own sets after sign-in (lib/private-sets.ts, components/use-private-sets.ts) and fetch their dictionary data from the new /api/kanji (public kanji data; the request names no set or player).
+- Owner page: Practice sets, each with its student's Google address and kanji count (kanji_sets_admin, owner only).
+- A link or an old saved pick naming a set the player may not see opens N5.
+- The hub's kanji_* functions are forwarded by one rule (all answer only about the caller or only to the owner).
+
 ## 0.26.0 — 2026-12-18
 
 - Notebook practice sets (Jay 12-18 ~12:00, TutoringJay bot via tutoringjay:0 dlg-0f7b96c0: a deck each student can practice "From his JayBoard notebook", "Make it selectable", the same sets in the owner's account). Lists from tutoringjay:1 (every kanji up to each notebook's latest page, notebook order): Practice set A = 433 kanji (all 187 before are kept, so nothing caught is lost), Practice set B = 27 kanji (new). Public names stay letters (student-name guard).

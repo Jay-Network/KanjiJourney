@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.120 — 2026-12-18
+
+- Web 0.26.1: each practice set shows only to its own student, signed in with Google, and to the owner; guests and everyone else see N5 only. The set lists left the site and this repo for the sign-in hub (008_kanji_sets.sql, jayhub:110). Android and iPad are unchanged in this release.
+
 ## 1.4.119 — 2026-12-18
 
 - Web 0.26.0: notebook practice sets. Practice set A now holds every kanji of one student's JayBoard notebook (433, was 187) and Practice set B the other student's (27); the set picked on Album or Battle is remembered. Seven kanji added to the web data from KANJIDIC2 and KanjiVG. Android and iPad are unchanged in this release.

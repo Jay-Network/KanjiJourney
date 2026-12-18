@@ -5,6 +5,7 @@ import { useAuth } from "./auth-provider";
 import SignInPanel from "./sign-in-panel";
 import AgentChat from "./agent-chat";
 import StudentsAdmin from "./students-admin";
+import PracticeSetsAdmin from "./practice-sets-admin";
 import { TEST_ITEMS, TODOS } from "@/lib/admin-board";
 import { addResult, addTodo, listResults, listTodos, setTodoStatus, type DbResult, type DbTodo } from "@/lib/cloud";
 
@@ -77,6 +78,7 @@ export default function AdminView() {
 
       <AgentChat />
       <StudentsAdmin />
+      <PracticeSetsAdmin />
       {error && <p role="alert" className="mt-4 text-center text-sm text-accent">{error}</p>}
 
       <section className="mt-8" aria-labelledby="test-heading">

@@ -1,4 +1,7 @@
 [
+  { "version": "0.26.1", "date": "2026-12-18", "items": [
+    "A practice set from class shows only to its own student after signing in with Google. Everyone else plays N5."
+  ] },
   { "version": "0.26.0", "date": "2026-12-18", "items": [
     "Practice sets from class notebooks: Practice set A has grown to 433 kanji, and Practice set B is new.",
     "Pick a set on the Album or Battle tabs. Your choice is remembered next time."

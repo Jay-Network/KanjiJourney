@@ -17,7 +17,9 @@ const nextConfig: NextConfig = {
       // Only this app's three tables (RLS on, signed-in users only); the rest of the Hub's data API stays unreachable.
       { source: "/rest/v1/:table(kanji_progress|kanji_todos|kanji_test_results)",
         destination: `${supabaseUrl}/rest/v1/:table` },
-      { source: "/rest/v1/rpc/kanji_is_owner", destination: `${supabaseUrl}/rest/v1/rpc/kanji_is_owner` },
+      // The app's own hub functions (kanji_is_owner; a student's own practice sets, 008; battles with real players,
+      // 006/007): each answers only about the signed-in caller, or only to the owner.
+      { source: "/rest/v1/rpc/:fn(kanji_[a-z_]+)", destination: `${supabaseUrl}/rest/v1/rpc/:fn` },
       // Students on the owner's admin page (jayhub:110's 005): owner-only on the hub, called with the owner's own sign-in.
       { source: "/rest/v1/rpc/:fn(students_admin_list|students_admin_add|students_admin_update)",
         destination: `${supabaseUrl}/rest/v1/rpc/:fn` },

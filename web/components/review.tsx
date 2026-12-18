@@ -9,6 +9,8 @@ import { readSrs, review, SRS_KEY, todaysCards, type Grade, type SrsLog } from "
 import type { ExampleSentence } from "@/lib/example-sentences";
 import type { Rarity } from "@/lib/collection";
 import { LevelBadge, rarityStyle } from "./kanji-mark";
+import { usePrivateSets } from "./use-private-sets";
+import { rarity } from "@/lib/collection";
 
 export type ReviewKanji = { literal: string; meaning: string; readings: string; rarity: Rarity; sentence?: ExampleSentence };
 
@@ -16,7 +18,13 @@ type Session = { queue: string[]; done: number; total: number; flipped: boolean;
 
 /** Today's review of the kanji you caught: front shows the kanji, back its meaning, readings and a sentence. */
 export default function Review({ kanji }: { kanji: ReviewKanji[] }) {
-  const byLiteral = useMemo(() => new Map(kanji.map(k => [k.literal, k])), [kanji]);
+  // N5 from the page; this player's own practice set kanji from the sign-in hub (Jay 12-18 13:02).
+  const own = usePrivateSets();
+  const byLiteral = useMemo(() => new Map([...kanji, ...own.flatMap(s => s.kanji).map(k => ({
+    literal: k.literal, meaning: k.meanings.slice(0, 2).join(", "), rarity: rarity(k),
+    readings: [...k.onReadings.slice(0, 2), ...k.kunReadings.slice(0, 2)].map(r => r.replace(/[.-]/g, "")).join(" · "),
+    ...(k.sentences?.[0] ? { sentence: k.sentences[0] } : {}),
+  }))].map(k => [k.literal, k])), [kanji, own]);
   const [session, setSession] = useState<Session | null>(null);
   const [empty, setEmpty] = useState<"none" | "done" | null>(null);
 
