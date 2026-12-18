@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.131 — 2026-12-18
+
+- iPad screens: new UI test `MainTabsLookUITests` and manual CI job `kanjijourney-ios-screens.yml` open the unsigned app on an iPad simulator as a guest and keep a picture of the Main, Study, Play and Collect tabs, for the one-look comparison (docs/DESIGN.md). No app, web or Android change.
+
 ## 1.4.130 — 2026-12-18
 
 - iPad tests: `RecognitionViewModelTests` rewritten for the current view model (`start`, `submitAnswer`, `next`, `reset`) and the full shared-core constructors (Kotlin default arguments do not reach Swift); it had 35 compile errors since the view model changed. New manual CI job `kanjijourney-ios-unit-tests.yml` compiles and runs `KanjiJourneyTests` on an iPad simulator. No app, web or Android change.

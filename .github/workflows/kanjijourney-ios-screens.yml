@@ -1,0 +1,72 @@
+name: KanjiJourney iPad screens
+
+# Opens the unsigned app on an iPad simulator as a guest and keeps a picture of each main tab
+# (Main, Study, Play, Collect) for the one-look comparison in docs/DESIGN.md. Started by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screens:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          xcodebuild -version
+      - name: Build frameworks including simulator slices
+        run: |
+          chmod +x gradlew
+          ./gradlew :shared-core:assembleSharedCoreReleaseXCFramework :shared-japanese:assembleSharedJapaneseReleaseXCFramework
+      - name: Stage app and generate the project
+        run: |
+          python3 scripts/ios-sim-import.py stage
+          brew install xcodegen
+          cd ios-app
+          xcodegen generate
+      - name: Boot an iPad simulator
+        run: python3 scripts/ios-sim-import.py boot
+      - name: Open the app and capture the main tabs
+        run: |
+          xcodebuild test -project ios-app/KanjiJourney.xcodeproj \
+            -scheme KanjiJourneySimulatorImport -configuration Debug -sdk iphonesimulator \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -derivedDataPath "$RUNNER_TEMP/derived" \
+            -only-testing:KanjiJourneyUITests/MainTabsLookUITests/testCaptureMainTabs \
+            -parallel-testing-enabled NO \
+            -resultBundlePath "$RUNNER_TEMP/screens.xcresult" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM= \
+            GENERATE_INFOPLIST_FILE=YES MARKETING_VERSION="$(cat VERSION)"
+      - name: Export the pictures
+        if: always()
+        run: |
+          mkdir -p evidence
+          if [ -d "$RUNNER_TEMP/screens.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/screens.xcresult" --output-path evidence
+          fi
+          if [ -n "${SIMULATOR_UDID:-}" ]; then
+            xcrun simctl io "$SIMULATOR_UDID" screenshot evidence/final-screen.png
+          fi
+          ls -la evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipad-screens
+          path: evidence
+          if-no-files-found: ignore
+          retention-days: 14
