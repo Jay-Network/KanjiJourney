@@ -54,5 +54,8 @@ export const removeFriend = (id: number) => run("kanji_remove_friend", { p_id: i
 export const renewCode = () => call<string>("kanji_renew_code");
 export const setDeck = (deck: DeckEntry[]) => run("kanji_set_deck", { p_deck: deck });
 export const battleCalls = () => call<{ id: number; name: string }[]>("kanji_battle_calls");
+// A friend's deck when they are away (006): one note to them after the battle, and my own notes.
+export const reportDeckBattle = (link: number, won: boolean) => run("kanji_report_deck_battle", { p_id: link, p_won: won });
+export const takeNews = () => call<{ name: string; kind: "beat_your_deck" | "lost_to_your_deck"; created_at: string }[]>("kanji_take_news");
 export const findFriend = async (deck: DeckEntry[], link: number) =>
   first(await call<Found[]>("kanji_find_friend", { p_deck: deck, p_link: link }));

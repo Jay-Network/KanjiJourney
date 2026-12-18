@@ -21,7 +21,8 @@ import { ALBUM_PREFIX, readMain } from "@/lib/main-collection";
 import type { AlbumKanji } from "@/lib/collection";
 import { usePrivateSets } from "./use-private-sets";
 import LiveBattle, { type FriendPick } from "./live-battle";
-import { setDeck as publishDeck } from "@/lib/rival-cloud";
+import { friendsList, reportDeckBattle, setDeck as publishDeck } from "@/lib/rival-cloud";
+import { fighter, type Fighter } from "@/lib/battle";
 
 // Battle mode v1 (Jay 12-16: "I need battle mode with decks"). The rules live in lib/battle.ts; this is the
 // screen: pick a deck from your own kanji, pick a rival, then every strike is a kanji question. No coins.
@@ -29,7 +30,8 @@ import { setDeck as publishDeck } from "@/lib/rival-cloud";
 type Step = { at: "move" } | { at: "sentence"; until: number } | { at: "grading" }
   | { at: "defend"; lines: Line[] }
   | { at: "log"; lines: Line[] };
-type Game = { rival: Rival; deck: string[]; fight: Fight; step: Step };
+/** friendLink: a battle against a friend's deck, played by the computer; the friend gets one note after it. */
+type Game = { rival: Rival; deck: string[]; fight: Fight; step: Step; friendLink?: number };
 type Outcome = { result: "won" | "lost"; rival: Rival; deck: string[]; turns: number; lines: Line[];
   before: Collection; after: Collection; saved: boolean };
 
@@ -88,8 +90,24 @@ function BattleSet({ set, pool, home, onFighting }: {
     const q = new URLSearchParams(window.location.search), link = Number(q.get("friend")), name = q.get("name");
     if (link > 0 && name) queueMicrotask(() => setFriend({ link, name: name.slice(0, 40) }));
   }, []);
-  const [picked, setRivalId] = useState<RivalId | "live" | "friend" | null>(null);
-  const rivalId = picked ?? (signedIn ? (friend ? "friend" : "live") : "sprout");
+  // The friend's last battle deck (006): when they are away, the computer plays it (Jay 12-14 plan, part 3).
+  const [friendTeam, setFriendTeam] = useState<{ team: Fighter[]; here: boolean } | null>(null);
+  useEffect(() => {
+    if (!friend) return;
+    let gone = false;
+    void (async () => {
+      const row = (await friendsList())?.find(r => r.id === friend.link && r.state === "friends");
+      if (!row?.deck?.length || gone) return;
+      const res = await fetch("/api/kanji", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ literals: row.deck.map(d => d.k) }) }).catch(() => null);
+      const known = new Map(((await res?.json().catch(() => null))?.kanji as AlbumKanji[] | undefined ?? []).map(k => [k.literal, k]));
+      const team = row.deck.flatMap(d => known.has(d.k) ? [fighter(known.get(d.k)!, d.lv)] : []);
+      if (!gone && team.length) setFriendTeam({ team, here: row.here });
+    })();
+    return () => { gone = true; };
+  }, [friend]);
+  const [picked, setRivalId] = useState<RivalId | "live" | "friend" | "friendDeck" | null>(null);
+  const rivalId = picked ?? (signedIn ? (friend ? (friendTeam && !friendTeam.here ? "friendDeck" : "friend") : "live") : "sprout");
   const [liveDeck, setLiveDeck] = useState<string[] | null>(null);
   const [game, setGame] = useState<Game | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -167,14 +185,18 @@ function BattleSet({ set, pool, home, onFighting }: {
       onFighting(true);
       return;
     }
-    const team = rivalTeam(usable, rival, chosen);
+    const deckGame = rivalId === "friendDeck" && friend && friendTeam;
+    // A friend's deck plays like Lantern: their own kanji at their own levels.
+    const opponent: Rival = deckGame ? { ...RIVALS[1], name: `${friend.name}'s deck` } : rival;
+    const team = deckGame ? friendTeam.team.map(f => ({ ...f, hp: f.maxHp })) : rivalTeam(usable, rival, chosen);
     if (!team.length) return;
     setOutcome(null);
     setSaid("");
     // A cold Gemma takes about a minute: start it with the battle. Fire and forget.
     void fetch("/api/battle/warm", { method: "POST" }).catch(() => {});
     setStrokes([]);
-    setGame({ rival, deck: chosen, fight: newBattle(chosen.map(l => byLiteral.get(l)!), collection, team), step: { at: "move" } });
+    setGame({ rival: opponent, deck: chosen, fight: newBattle(chosen.map(l => byLiteral.get(l)!), collection, team), step: { at: "move" },
+      ...(deckGame ? { friendLink: friend.link } : {}) });
     onFighting(true);
   }
 
@@ -219,6 +241,8 @@ function BattleSet({ set, pool, home, onFighting }: {
     setCollection(after);
     setOutcome({ result: fight.over!, rival: current.rival, deck: current.deck, turns: fight.turn, lines, before, after, saved });
     setGame(null);
+    // A friend's deck: they get one note ("beat your deck" or "lost to your deck") next time they look.
+    if (current.friendLink) { void reportDeckBattle(current.friendLink, fight.over === "won"); return; }
     // A win opens the next rival for the rematch.
     const next = RIVALS[RIVALS.findIndex(r => r.id === current.rival.id) + 1];
     if (fight.over === "won" && next) setRivalId(next.id);
@@ -439,6 +463,11 @@ function BattleSet({ set, pool, home, onFighting }: {
         {friend && <button type="button" className={styles.rival} aria-pressed={rivalId === "friend"} onClick={() => setRivalId("friend")}>
           <svg className={styles.mark} viewBox="0 0 34 34" aria-hidden="true"><path d={REAL_PLAYER_MARK} /></svg>
           <span><strong>Your friend {friend.name}</strong><span>Live turns, when they press Battle too.</span></span>
+        </button>}
+        {friend && friendTeam && <button type="button" className={styles.rival} aria-pressed={rivalId === "friendDeck"} onClick={() => setRivalId("friendDeck")}>
+          <svg className={styles.mark} viewBox="0 0 34 34" aria-hidden="true"><path d={MARKS.lantern} /></svg>
+          <span><strong>{friend.name}&apos;s deck <span lang="ja">{friendTeam.team.map(f => f.literal).join(" ")}</span></strong>
+            <span>The computer plays it. {friend.name} sees how it went.</span></span>
         </button>}
         <button type="button" className={styles.rival} aria-pressed={rivalId === "live"} onClick={() => setRivalId("live")}>
           <svg className={styles.mark} viewBox="0 0 34 34" aria-hidden="true"><path d={REAL_PLAYER_MARK} /></svg>

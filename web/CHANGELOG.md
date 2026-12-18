@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.30.0 — 2026-12-18
+
+- Battle a friend's deck (the last part of the friends plan approved 12-18 via tutoringjay:0). Battle on a friend now also offers "<name>'s deck" (their last battle deck, at their levels), picked first when the friend is not online. The computer plays it like Lantern. Afterwards the friend gets one note (006's kanji_report_deck_battle), shown once on their Friends page: "<name> battled your deck and won!" or "... and your deck won!" (kanji_take_news). No words are sent; the note is built on the friend's screen.
+
 ## 0.29.0 — 2026-12-18
 
 - Friends page at /friends, linked from Battle (Jay 12-14: "add others as friends so they can battle with real people and make friends"; plan and picture approved 12-18 via tutoringjay:0). It shows your game name (Change picks another from the lists), your friend code (New code stops the old one), and Add a friend by code, with a plain answer for every case: wrong code, own code, already friends, too many tries. Requests to you have Accept and No, and requests you sent can be cancelled. Your friends show their last battle deck and a green dot when they are online now. Remove asks once.

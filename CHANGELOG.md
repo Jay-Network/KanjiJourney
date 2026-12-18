@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.126 — 2026-12-18
+
+- Web 0.30.0: battle a friend's deck when they are away; the computer plays it and the friend sees how it went on their Friends page. Android and iPad are unchanged in this release.
+
 ## 1.4.125 — 2026-12-18
 
 - Web 0.29.0: Friends page. Your game name, your friend code, add a friend by code, accept or decline, your friends with their deck and who is online, and Battle a friend live. Android and iPad are unchanged in this release.

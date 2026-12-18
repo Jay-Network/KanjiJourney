@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "./auth-provider";
 import { PickName } from "./live-battle";
-import { addFriend, answerFriend, battleCalls, friendsList, me as readMe, removeFriend, renewCode,
+import { addFriend, answerFriend, battleCalls, friendsList, me as readMe, removeFriend, renewCode, takeNews,
   type AddAnswer, type FriendRow, type Me } from "@/lib/rival-cloud";
 
 // Friends (Jay 12-14: "add others as friends so they can battle with real people and make friends"). Kids' rules:
@@ -37,6 +37,8 @@ export default function Friends() {
   const [busy, setBusy] = useState(false);
   const [removing, setRemoving] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
+  // Notes from friends who battled my deck while I was away (one each, shown once).
+  const [news, setNews] = useState<string[]>([]);
 
   const refresh = useCallback(async () => {
     const [list, waiting] = await Promise.all([friendsList(), battleCalls()]);
@@ -53,6 +55,9 @@ export default function Friends() {
       setMine(row);
       if (!row.name) setNaming(true);
       await refresh();
+      const notes = await takeNews();
+      if (!gone && notes?.length) setNews(notes.map(n => n.kind === "beat_your_deck"
+        ? `${n.name} battled your deck and won!` : `${n.name} battled your deck, and your deck won!`));
     })();
     // New requests and friends who want to battle show up by themselves.
     const tick = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 5000);
@@ -90,6 +95,9 @@ export default function Friends() {
   const battle = (r: { id: number; name: string }) => `/battle?friend=${r.id}&name=${encodeURIComponent(r.name)}`;
 
   return <>
+    {news.length > 0 && <div className="mt-4 border border-line bg-card p-4" role="status">
+      {news.map((n, i) => <p key={i} className="font-semibold">{n}</p>)}
+    </div>}
     {calls.map(c => <div key={c.id} className="mt-4 flex items-center gap-3 border border-accent bg-card p-4" role="status">
       <p className="flex-1 font-semibold">{c.name} wants to battle!</p>
       <Link href={battle(c)} className={`${button} flex items-center bg-accent text-paper`}>Battle</Link>

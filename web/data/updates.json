@@ -1,4 +1,7 @@
 [
+  { "version": "0.30.0", "date": "2026-12-18", "items": [
+    "Battle a friend's deck when they are away. They see how it went next time they open Friends."
+  ] },
   { "version": "0.29.0", "date": "2026-12-18", "items": [
     "New: Friends. Share your friend code, add friends, and battle them live.",
     "When a friend calls you to battle, you see it on your Friends page."
