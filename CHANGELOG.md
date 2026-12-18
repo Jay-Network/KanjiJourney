@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.130 — 2026-12-18
+
+- iPad tests: `RecognitionViewModelTests` rewritten for the current view model (`start`, `submitAnswer`, `next`, `reset`) and the full shared-core constructors (Kotlin default arguments do not reach Swift); it had 35 compile errors since the view model changed. New manual CI job `kanjijourney-ios-unit-tests.yml` compiles and runs `KanjiJourneyTests` on an iPad simulator. No app, web or Android change.
+
 ## 1.4.129 — 2026-12-18
 
 - Web 0.30.3: 83 more checked example sentences (N5 batches 02 to 04), 40 N5 kanji now have sentences. Android and iPad are unchanged in this release.
