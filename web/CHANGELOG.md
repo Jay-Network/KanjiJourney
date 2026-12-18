@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.28.1 — 2026-12-18
+
+- iPad page: a practice set goes to the iPad app in parts, each link under 1,900 characters ("Open part 1 of 3 (180 kanji)"); the app skips kanji it already has, so tapping every part is safe. Found by the simulator import of the 433-kanji set (run 50351564545 attempt 2): the one 4,376-character link arrived cut to its first 2,047 characters, 202 kanji (BUG-036). lib/import-link.ts with tests.
+
 ## 0.28.0 — 2026-12-18
 
 - Battles with real players (Jay 12-14 and 12-18 12:14, via tutoringjay:0: "Isn't the whole point to battle with real people, let players make friends, and grow our community?"). On Battle, "A real player" is the first rival (picked first when signed in). Start battle: a signed-in player picks a game name once (two fixed word lists, never typed, never a real name), then Find a rival matches them with any other player online now (open to everyone by default, Jay's call). Guests are asked to sign in.

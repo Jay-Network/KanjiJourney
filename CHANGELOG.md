@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.124 — 2026-12-18
+
+- Web 0.28.1: the iPad page adds a big practice set in parts, because the app's import link is cut at 2,048 characters (BUG-036). Android and iPad are unchanged in this release.
+
 ## 1.4.123 — 2026-12-18
 
 - Web 0.28.0: battles with real players. Find a rival matches you with another signed-in player who is online now for a live battle on both screens; game names from a list, four stamps as the only words, Report and Block, and Add friend after the battle. Android and iPad are unchanged in this release.
