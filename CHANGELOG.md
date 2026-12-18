@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.134 — 2026-12-18
+
+- iPad and iPhone: game rounds no longer skip their first question (BUG-039). Starting a session already shows question 1; the Recognition, Vocabulary, Kana, Radical Recognition and Radical Builder screens then asked for the next one. Found by the rewritten unit tests, which now compile and run (19 of 20 passed before this fix). Not on TestFlight yet. Web and Android unchanged.
+
 ## 1.4.133 — 2026-12-18
 
 - iPad and iPhone: the game-mode, grade badge, empty-state and radical pictures show again instead of grey placeholders (BUG-038). They live in the Android assets (`images/` WebP, `radicals/` PNG); both iOS projects now bundle those folders, and the image loader also tries the `.webp` file. Not on TestFlight yet. Web and Android unchanged.

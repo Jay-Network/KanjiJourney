@@ -34,7 +34,7 @@ class KanaRecognitionViewModel: ObservableObject {
         Task {
             do {
                 try await engine.startKanaSession(kanaType: kanaType, questionCount: Int32(count))
-                await loadQuestion()
+                await loadQuestion(first: true)
             } catch {
                 errorMessage = "Failed to start session: \(error.localizedDescription)"
             }
@@ -86,14 +86,22 @@ class KanaRecognitionViewModel: ObservableObject {
         sessionResult = nil
     }
 
-    private func loadQuestion() async {
+    private func loadQuestion(first: Bool = false) async {
         guard let engine = gameEngine else { return }
         selectedAnswer = nil
         isCorrect = nil
         showResult = false
         xpGained = 0
 
-        if let question = try? await engine.nextQuestion() {
+        // Starting a session already puts question 1 on screen (GameEngine.showNextQuestion), so the first
+        // load reads it; asking the engine for the next one there skipped question 1 (BUG-039).
+        let question: Question?
+        if first {
+            question = engine.currentQuestion
+        } else {
+            question = try? await engine.nextQuestion()
+        }
+        if let question = question {
             currentQuestion = question
             questionNumber += 1
         } else {
