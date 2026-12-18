@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import practiceSet from "@/data/practice-set-a.json";
 
-// One tap on an iPad: opens the KanjiJourney app and adds Practice set A (187 kanji). A long kanjijourney://
-// link is not tappable in most texts and emails, so this short https page carries it (tutoringjay:1, 12-13).
-// Same form as the simulator run that imported all 187: kanji percent-encoded, commas left plain.
+// One tap on an iPad: opens the KanjiJourney app and adds Practice set A (every kanji of one student's notebook;
+// 187 on 12-13, 433 since 12-18). A long kanjijourney:// link is not tappable in most texts and emails, so this short
+// https page carries it (tutoringjay:1, 12-13). Same form as the simulator run that imported all 187: kanji
+// percent-encoded, commas left plain.
 const IMPORT_LINK = "kanjijourney://import?kanji=" +
   practiceSet.map(k => encodeURIComponent(k)).join(",") + "&source=tutoringjay";
 

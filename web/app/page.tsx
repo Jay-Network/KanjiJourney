@@ -2,11 +2,11 @@ import Link from "next/link";
 import LevelCard from "@/components/level-card";
 import AlbumProgress from "@/components/album-progress";
 import { getKanjiByLevel } from "@/lib/data";
-import practiceSet from "@/data/practice-set-a.json";
+import { PRACTICE_SETS } from "@/lib/practice-sets";
 
 const SETS = [
   { id: "n5", name: "N5", total: getKanjiByLevel(5).length },
-  { id: "practice-set-a", name: "Practice set A", total: practiceSet.length },
+  ...PRACTICE_SETS.map(p => ({ id: p.id, name: p.name, total: p.literals.length })),
 ];
 
 const activities = [

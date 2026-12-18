@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.119 — 2026-12-18
+
+- Web 0.26.0: notebook practice sets. Practice set A now holds every kanji of one student's JayBoard notebook (433, was 187) and Practice set B the other student's (27); the set picked on Album or Battle is remembered. Seven kanji added to the web data from KANJIDIC2 and KanjiVG. Android and iPad are unchanged in this release.
+
 ## 1.4.118 — 2026-12-17
 
 - Web 0.25.0: Jay's 12-17 kanji tile and battle rules (level badge, rarity colours, bars not numbers, decks side by side, attack animation, sentences with the rival's kanji, less text, no jumping layout), written into docs/DESIGN.md for every platform. Android and iPad follow at their next release.

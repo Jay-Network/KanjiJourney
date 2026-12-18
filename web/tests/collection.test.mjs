@@ -17,8 +17,8 @@ const pool = practice.map(literal => all.find(k => k.literal === literal));
 
 test("albums have complete, unique data and the app's N5 rarity distribution", () => {
   assert.equal(n5.length, 80);
-  assert.equal(practice.length, 187);
-  assert.equal(new Set(practice).size, 187);
+  assert.equal(practice.length, 433);
+  assert.equal(new Set(practice).size, 433);
   assert.ok(pool.every(k => k && k.meanings[0] && (k.onReadings[0] || k.kunReadings[0]) && k.strokeCount > 0));
   assert.equal(n5.filter(k => rarity(k) === "Common").length, 49);
   assert.equal(n5.filter(k => rarity(k) === "Uncommon").length, 31);

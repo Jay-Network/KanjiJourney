@@ -1,5 +1,13 @@
 # KanjiJourney Web changelog
 
+## 0.26.0 — 2026-12-18
+
+- Notebook practice sets (Jay 12-18 ~12:00, TutoringJay bot via tutoringjay:0 dlg-0f7b96c0: a deck each student can practice "From his JayBoard notebook", "Make it selectable", the same sets in the owner's account). Lists from tutoringjay:1 (every kanji up to each notebook's latest page, notebook order): Practice set A = 433 kanji (all 187 before are kept, so nothing caught is lost), Practice set B = 27 kanji (new). Public names stay letters (student-name guard).
+- The sets live in one list (lib/practice-sets.ts) used by Home, Album, Battle and Review; the album page now builds its sets with albumSets() like Battle.
+- The set picked on the Album or Battle tabs is remembered in this browser and opens next time on both pages (lib/set-choice.ts, key kanjijourney-set-v1); a link can name one: /album?set=practice-set-b.
+- Seven kanji the web had no data for (栃 誰 阜 蹴 垓 孝 撫) added to data/kanji/extra.json: meanings and readings from KANJIDIC2 (EDRDG, CC BY-SA 4.0), stroke paths and stroke types from KanjiVG r20260714, so they can be written and brushed.
+- The iPad one-tap page (/ipad) now adds the 433 kanji of Practice set A.
+
 ## 0.25.0 — 2026-12-17
 
 - Jay 12-17 ~11:58-12:03 while playing Battle (via tutoringjay:0 dlg-27218ac7; his words and the rules in docs/DESIGN.md "Kanji tiles and Battle"):

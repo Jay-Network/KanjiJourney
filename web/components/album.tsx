@@ -21,6 +21,7 @@ import { nextSentence, type ExampleSentence } from "@/lib/example-sentences";
 import { MILESTONE_KEY, owedDraws, pickRare, readUsed } from "@/lib/milestones";
 import { measureAll } from "@/lib/achievements";
 import { readMeasures } from "@/lib/measures";
+import { useSetChoice } from "./use-set-choice";
 
 type Set = { id: string; name: string; kanji: AlbumKanji[] };
 type Encounter = { kanji: AlbumKanji; questions: Question[]; step: number;
@@ -45,7 +46,7 @@ function Face({ kanji, large = false, badge }: { kanji: string; large?: boolean;
 }
 
 export default function Album({ sets }: { sets: Set[] }) {
-  const [setId, setSetId] = useState(sets[0].id);
+  const [setId, setSetId] = useSetChoice(sets.map(s => s.id));
   const selected = sets.find(s => s.id === setId)!;
   // Signed in: the album follows the player across phones (merged, never overwritten).
   const userId = useAuth().user?.id;
