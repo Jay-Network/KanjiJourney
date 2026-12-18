@@ -13,7 +13,7 @@ const n5 = JSON.parse(fs.readFileSync("data/kanji/n5.json"));
 const all = [1, 2, 3, 4, 5].flatMap(n => JSON.parse(fs.readFileSync(`data/kanji/n${n}.json`)))
   .concat(JSON.parse(fs.readFileSync("data/kanji/extra.json")));
 // A mixed pool for the question tests: every N4 kanji plus the ones outside the JLPT lists (no student's set here).
-const pool = JSON.parse(fs.readFileSync("data/kanji/n4.json")).concat(JSON.parse(fs.readFileSync("data/kanji/extra.json")));
+const pool = JSON.parse(fs.readFileSync("data/kanji/n4.json")).concat(JSON.parse(fs.readFileSync("data/kanji/extra.json")).slice(0, 13));
 
 test("albums have complete, unique data and the app's N5 rarity distribution", () => {
   assert.equal(n5.length, 80);

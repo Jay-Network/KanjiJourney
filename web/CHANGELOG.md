@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.27.1 — 2026-12-18
+
+- Practice sets grow with the notebooks (Jay 12-18 13:04, via tutoringjay:0: "we should keep their set separate and growing as we keep writing on JayBoard"). scripts/grow-set.mjs adds the new kanji in one grow file (jworks:154's daily notebook reader writes it) to its set on the sign-in hub through kanji_sets_grow (009: append-only, single kanji, an existing set, at most 100 a call, gated by a job key read from a registry file and never printed). The site needs no release when a set grows.
+- Dictionary data: 757 school (jouyou) and name (jinmeiyou) kanji that were missing are added to data/kanji/extra.json (meanings and readings from KANJIDIC2, EDRDG, CC BY-SA 4.0; stroke paths and types from KanjiVG r20260714 where they match the stroke count; 89 have no stroke paths and can be read but not written). 29 old-form variant code points without English meanings were left out. Server data only: /api/kanji serves a player's own set kanji from it.
+- Tests: the question pool is N4 plus the first 13 extra kanji.
+
 ## 0.27.0 — 2026-12-18
 
 - One main collection (Jay 12-18 13:04, TutoringJay bot via tutoringjay:0 dlg-ce4e9861: "we should keep their set separate and growing as we keep writing on JayBoard, but can't we have them grow their main KanjiJourney deck including those in their set?"). The practice set stays its own tab, private to its student. A kanji caught in it counts in the player's main collection: every set shows it at its best progress anywhere (lib/main-collection.ts, readMain), so a kanji caught in a practice set that is also in N5 shows as caught in N5 at the same level.

@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.122 — 2026-12-18
+
+- Web 0.27.1: dictionary data for 757 more school and name kanji, so kanji added to a practice set from class notebooks have meanings, readings and (where KanjiVG has them) strokes; and the script that adds a notebook's new kanji to its set. Android and iPad are unchanged in this release.
+
 ## 1.4.121 — 2026-12-18
 
 - Web 0.27.0: one main collection per player. A kanji is one kanji in every set: it shows at its best level wherever it appears, Home counts it once, and the battle deck offers every kanji the player caught. Android and iPad are unchanged in this release.

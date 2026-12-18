@@ -1,4 +1,7 @@
 [
+  { "version": "0.27.1", "date": "2026-12-18", "items": [
+    "Practice sets can now grow as new kanji are written in class."
+  ] },
   { "version": "0.27.0", "date": "2026-12-18", "items": [
     "Your kanji are one collection: a kanji you catch in one set shows at the same level everywhere it appears.",
     "Battle with any kanji you have caught, from any set."
