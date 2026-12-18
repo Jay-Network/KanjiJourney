@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.140 — 2026-12-18
+
+- iPad build for TestFlight with no prices (1.4.138) and the website's Home structure (1.4.139); BUG-040 verified in the simulator pictures; 20 of 20 unit tests pass on 1.4.138 (run 50404782442). Web and Android unchanged.
+
 ## 1.4.139 — 2026-12-18
 
 - iPad and iPhone Home in the website's structure and order (docs/DESIGN.md "Home order"): "Your kanji notebook.", the level card (level and tier, XP, the ink-outlined bar, next tier, days in a row and kanji collected, then Progress, Achievements and J Coins rows), My Kanji Album with the grade, kana and radical progress and the 書 tile, the practice list in the website's row style (Kanji Quiz, Vocabulary, Radicals, then Radical Builder, Writing, Hiragana, Katakana, Camera, Test Mode), then Reference closed. The page is one centred column like the website's. Grade Mastery, Word of the Day and the mode grids leave Home (Collect, Progress and the practice list cover them). Web and Android unchanged.
