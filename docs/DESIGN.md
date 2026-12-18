@@ -48,6 +48,24 @@ Text on accent is `#FFFDF7`. Contrast: ink on paper 12.6:1, muted on paper 5.2:1
 - **Bottom tabs**: card background, line on top, icon + label, selected = accent.
 - **Kanji face**: the website's face (kanji in Klee One with the small smile), used in collection cards and rewards.
 
+## Home order (website, iPad, Android: the same structure; tutoringjay:0, 2026-12-18)
+
+A student moving between the apps sees the same Home, top to bottom:
+
+1. **Title**: "Your kanji notebook." and "Meet a kanji. Learn its shape. / Make it part of your day."
+2. **Level card**: Level N · tier, XP at the right; the level bar (ink outline, paper track, accent fill); what is next;
+   days in a row | kanji collected; then one row per place to go, each with an arrow (website: Review, Achievements;
+   apps: Progress, Achievements, J Coins).
+3. **My Kanji Album →**: one line, its progress (website: the set; apps: grade, Hiragana, Katakana, Radicals, the old
+   Learning Path) and the 書 tile in an accent frame. Ink lines above and below.
+4. **Practice list**: rows of glyph, name, one line, arrow. The same name for the same activity: Battle, Kanji Quiz,
+   Vocabulary, Radicals; then what only that platform has (apps: Radical Builder, Writing, Hiragana, Katakana, Camera,
+   Test Mode).
+5. **Reference**, closed.
+
+No prices and no purchases anywhere in the apps; every mode is open (students use them; families were told there are
+no purchases).
+
 ## Order of work
 
 - Home keeps games and collection prominent. Browse, flashcards and kana reference sit inside a

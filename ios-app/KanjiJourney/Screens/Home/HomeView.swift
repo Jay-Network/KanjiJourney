@@ -354,41 +354,22 @@ private struct HomeViewBody: View {
         let state = viewModel.uiState
 
         ScrollView {
+            // Same structure and order as the website Home (docs/DESIGN.md "Home order"); HomeNotebook.swift.
             VStack(alignment: .leading, spacing: 0) {
-                profileCard(state: state)
-
-                if !state.isPremium && !state.isAdmin {
-                    // upgradeBanner: removed, the app has no purchases (AppContainer).
-                }
-
-                Spacer().frame(height: 12)
-                actionButtonsRow
-
-                if !state.gradeMasteryList.isEmpty {
-                    gradeMasterySection(mastery: state.gradeMasteryList)
-                }
-
-                Spacer().frame(height: 12)
-
-                if let wotd = state.wordOfTheDay {
-                    wordOfTheDayCard(wotd: wotd)
-                    Spacer().frame(height: 12)
-                }
-
-                learningPathSection(state: state)
-                Spacer().frame(height: 12)
-                kanaPracticeSection
+                HomeNotebookTitle()
+                HomeLevelCard(state: state, navigateTo: navigateTo)
+                Spacer().frame(height: 32)
+                HomeAlbumCard(state: state, navigateTo: navigateTo)
                 Spacer().frame(height: 8)
-                radicalModesSection(state: state)
-                Spacer().frame(height: 12)
-                kanjiStudyModesSection(state: state)
-                Spacer().frame(height: 8)
-                collectionButton(state: state)
-                Spacer().frame(height: 16)
+                HomePracticeList(navigateTo: navigateTo)
+                Spacer().frame(height: 20)
                 referenceSection(state: state)
-                Spacer().frame(height: 16)
+                Spacer().frame(height: 24)
             }
-            .padding(16)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 16)
+            .frame(maxWidth: 672)
+            .frame(maxWidth: .infinity)
         }
         .background(GlassColors.background)
         .navigationTitle("")

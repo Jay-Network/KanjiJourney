@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.139 — 2026-12-18
+
+- iPad and iPhone Home in the website's structure and order (docs/DESIGN.md "Home order"): "Your kanji notebook.", the level card (level and tier, XP, the ink-outlined bar, next tier, days in a row and kanji collected, then Progress, Achievements and J Coins rows), My Kanji Album with the grade, kana and radical progress and the 書 tile, the practice list in the website's row style (Kanji Quiz, Vocabulary, Radicals, then Radical Builder, Writing, Hiragana, Katakana, Camera, Test Mode), then Reference closed. The page is one centred column like the website's. Grade Mastery, Word of the Day and the mode grids leave Home (Collect, Progress and the practice list cover them). Web and Android unchanged.
+
 ## 1.4.138 — 2026-12-18
 
 - iPad and iPhone: no prices and no purchases. Every mode is open for everyone (the shared premium override is set at start-up, so every lock reads it); the Home "Upgrade to Premium $4.99/mo" banner, "Upgrade to unlock", "Premium" labels and the subscription screen's price and payment links are gone (that screen now just says every mode is open); the sign-in line reads "Every mode is open. No purchases in this app." Students are in the TestFlight group and families were told there are no purchases (tutoringjay:0, 12-18). An admin account still reads Admin. Web and Android unchanged.
