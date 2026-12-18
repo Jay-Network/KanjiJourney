@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.129 — 2026-12-18
+
+- Web 0.30.3: 83 more checked example sentences (N5 batches 02 to 04), 40 N5 kanji now have sentences. Android and iPad are unchanged in this release.
+
 ## 1.4.128 — 2026-12-18
 
 - Web 0.30.2: the Home level card's Review and Achievements rows each get their own line again (BUG-037). Android and iPad are unchanged in this release.

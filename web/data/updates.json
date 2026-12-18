@@ -1,4 +1,7 @@
 [
+  { "version": "0.30.3", "date": "2026-12-18", "items": [
+    "More example sentences: 40 beginner kanji now show real sentences on their album cards, up from 10."
+  ] },
   { "version": "0.30.2", "date": "2026-12-18", "items": [
     "Home: Review and Achievements are on their own lines again."
   ] },

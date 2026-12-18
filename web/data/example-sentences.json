@@ -19,6 +19,54 @@
    "checkedBy": "jdialogs:0"
   }
  ],
+ "三": [
+  {
+   "sentence": "三時に行きます。",
+   "reading": "さんじにいきます。",
+   "english": "I will go at three o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "三時まで話します。",
+   "reading": "さんじまではなします。",
+   "english": "I will talk until three o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "三時まで休みます。",
+   "reading": "さんじまでやすみます。",
+   "english": "I will take a break until three o'clock.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "上": [
+  {
+   "sentence": "上へ行きます。",
+   "reading": "うえへいきます。",
+   "english": "I am going up.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "本は上にあります。",
+   "reading": "ほんはうえにあります。",
+   "english": "The book is on top.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "上から見ます。",
+   "reading": "うえからみます。",
+   "english": "I will look from above.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "下": [
+  {
+   "sentence": "下から見ます。",
+   "reading": "したからみます。",
+   "english": "I will look from below.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
  "中": [
   {
    "sentence": "中国へ行きます。",
@@ -36,6 +84,26 @@
    "sentence": "中に入ります。",
    "reading": "なかにはいります。",
    "english": "I will go inside.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "九": [
+  {
+   "sentence": "九時に行きます。",
+   "reading": "くじにいきます。",
+   "english": "I will go at nine o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "九時に学校へ行きます。",
+   "reading": "くじにがっこうへいきます。",
+   "english": "I go to school at nine o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "九時に本を読みます。",
+   "reading": "くじにほんをよみます。",
+   "english": "I read a book at nine o'clock.",
    "checkedBy": "jdialogs:0"
   }
  ],
@@ -59,6 +127,26 @@
    "checkedBy": "jdialogs:0"
   }
  ],
+ "五": [
+  {
+   "sentence": "人が五人います。",
+   "reading": "ひとがごにんいます。",
+   "english": "There are five people.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "五時まで話します。",
+   "reading": "ごじまではなします。",
+   "english": "I will talk until five o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "五時に休みます。",
+   "reading": "ごじにやすみます。",
+   "english": "I will take a break at five o'clock.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
  "人": [
   {
    "sentence": "あの人は学生です",
@@ -76,6 +164,160 @@
    "sentence": "あの人はだれですか",
    "reading": "あのひとはだれですか",
    "english": "Who is that person?",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "今": [
+  {
+   "sentence": "今は六時です。",
+   "reading": "いまはろくじです。",
+   "english": "It is six o'clock now.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "今、日本へ行きます。",
+   "reading": "いま、にほんへいきます。",
+   "english": "I am going to Japan now.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "今、学校へ行きます。",
+   "reading": "いま、がっこうへいきます。",
+   "english": "I am going to school now.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "入": [
+  {
+   "sentence": "大学に入ります。",
+   "reading": "だいがくにはいります。",
+   "english": "I will enter university.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "おふろに入ります。",
+   "reading": "おふろにはいります。",
+   "english": "I will take a bath.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "みせに入ります。",
+   "reading": "みせにはいります。",
+   "english": "I enter the store.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "八": [
+  {
+   "sentence": "八時に学校へ行きます。",
+   "reading": "はちじにがっこうへいきます。",
+   "english": "I go to school at 8:00.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "八月に日本へ行きます。",
+   "reading": "はちがつににほんへいきます。",
+   "english": "I will go to Japan in August.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "八月は休みです。",
+   "reading": "はちがつはやすみです。",
+   "english": "August is a holiday.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "六": [
+  {
+   "sentence": "六分後に来ます。",
+   "reading": "ろっぷんごにきます。",
+   "english": "I will come in six minutes.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "六時に来ます。",
+   "reading": "ろくじにきます。",
+   "english": "I will come at 6:00.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "六日後に来ます。",
+   "reading": "むいかごにきます。",
+   "english": "I will come in six days.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "円": [
+  {
+   "sentence": "百円あります。",
+   "reading": "ひゃくえんあります。",
+   "english": "I have 100 yen.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "これは五円です。",
+   "reading": "これはごえんです。",
+   "english": "This is five yen.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "出": [
+  {
+   "sentence": "三時に出ます。",
+   "reading": "さんじにでます。",
+   "english": "I will leave at three o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "今日は三時に出ます。",
+   "reading": "きょうはさんじにでます。",
+   "english": "I will leave at three o'clock today.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "外に出ます。",
+   "reading": "そとにでます。",
+   "english": "I am going outside.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "分": [
+  {
+   "sentence": "三十分あります。",
+   "reading": "さんじゅっぷんあります。",
+   "english": "There are thirty minutes.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "五分休みます。",
+   "reading": "ごふんやすみます。",
+   "english": "I will take a five-minute break.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "三十分話します。",
+   "reading": "さんじゅっぷんはなします。",
+   "english": "I will speak for thirty minutes.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "前": [
+  {
+   "sentence": "三時前に食べます。",
+   "reading": "さんじまえにたべます。",
+   "english": "I will eat before three o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "六時前に学校へ行きます。",
+   "reading": "ろくじまえにがっこうへいきます。",
+   "english": "I go to school before six o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "三十分前に来ました。",
+   "reading": "さんじゅっぷんまえにきました。",
+   "english": "I arrived thirty minutes ago.",
    "checkedBy": "jdialogs:0"
   }
  ],
@@ -99,6 +341,26 @@
    "checkedBy": "jdialogs:0"
   }
  ],
+ "四": [
+  {
+   "sentence": "四時前に食べます。",
+   "reading": "よじまえにたべます。",
+   "english": "I will eat before four o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "四時まで休みます。",
+   "reading": "よじまでやすみます。",
+   "english": "I will be off until 4 o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "四時まで本を読みます。",
+   "reading": "よじまでほんをよみます。",
+   "english": "I will read a book until 4 o'clock.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
  "国": [
   {
    "sentence": "日本は大きい国です",
@@ -116,6 +378,26 @@
    "sentence": "中国は大きいです。",
    "reading": "ちゅうごくはおおきいです。",
    "english": "China is big.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "外": [
+  {
+   "sentence": "外は雨です。",
+   "reading": "そとはあめです。",
+   "english": "It is raining outside.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "外はいい天気です。",
+   "reading": "そとはいいてんきです。",
+   "english": "The weather outside is nice.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "外で食べます。",
+   "reading": "そとでたべます。",
+   "english": "I will eat outside.",
    "checkedBy": "jdialogs:0"
   }
  ],
@@ -139,6 +421,46 @@
    "checkedBy": "jdialogs:0"
   }
  ],
+ "子": [
+  {
+   "sentence": "女の子がいます。",
+   "reading": "おんなのこがいます。",
+   "english": "There is a girl.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "あの子は学生です。",
+   "reading": "あのこはがくせいです。",
+   "english": "That child is a student.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "子どもが二人います。",
+   "reading": "こどもがふたりいます。",
+   "english": "I have two children.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "学": [
+  {
+   "sentence": "学生は日本に行きます。",
+   "reading": "がくせいはにほんにいきます。",
+   "english": "The students go to Japan.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "学生は学校へ行きます。",
+   "reading": "がくせいはがっこうへいきます。",
+   "english": "The students go to school.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "学生は山を見ます。",
+   "reading": "がくせいはやまをみます。",
+   "english": "The student looks at the mountain.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
  "年": [
   {
    "sentence": "今年はいい年です。",
@@ -156,6 +478,26 @@
    "sentence": "来年は日本へ行きます。",
    "reading": "らいねんはにほんへいきます。",
    "english": "I will go to Japan next year.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "後": [
+  {
+   "sentence": "五分後に来ます。",
+   "reading": "ごふんごにきます。",
+   "english": "I will come in five minutes.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "三十分後に食べます。",
+   "reading": "さんじゅっぷんごにたべます。",
+   "english": "I will eat in thirty minutes.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "後で食べます。",
+   "reading": "あとでたべます。",
+   "english": "I will eat later.",
    "checkedBy": "jdialogs:0"
   }
  ],
@@ -179,6 +521,46 @@
    "checkedBy": "jdialogs:0"
   }
  ],
+ "時": [
+  {
+   "sentence": "今は三時です。",
+   "reading": "いまはさんじです。",
+   "english": "It is three o'clock now.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "五時に行きます。",
+   "reading": "ごじにいきます。",
+   "english": "I will go at five o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "十二時に食べます。",
+   "reading": "じゅうにじにたべます。",
+   "english": "I will eat at twelve o'clock.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "月": [
+  {
+   "sentence": "来月は休みです。",
+   "reading": "らいげつはやすみです。",
+   "english": "I am off next month.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "毎月本を読みます。",
+   "reading": "まいつきほんをよみます。",
+   "english": "I read books every month.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "来月は日本へ行きます。",
+   "reading": "らいげつはにほんへいきます。",
+   "english": "I will go to Japan next month.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
  "本": [
   {
    "sentence": "本を読みます",
@@ -196,6 +578,182 @@
    "sentence": "日本は東にあります。",
    "reading": "にほんはひがしにあります。",
    "english": "Japan is in the east.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "来": [
+  {
+   "sentence": "来年は大学生になります。",
+   "reading": "らいねんはだいがくせいになります。",
+   "english": "I will be a university student next year.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "来月の三日に来ます。",
+   "reading": "らいげつのみっかにきます。",
+   "english": "I will come on the 3rd of next month.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "東": [
+  {
+   "sentence": "東へ行きます。",
+   "reading": "ひがしへいきます。",
+   "english": "I am going east.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "日は東から出ます。",
+   "reading": "ひはひがしからでます。",
+   "english": "The sun rises from the east.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "学校は東にあります。",
+   "reading": "がっこうはひがしにあります。",
+   "english": "The school is in the east.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "気": [
+  {
+   "sentence": "電気をつけます。",
+   "reading": "でんきをつけます。",
+   "english": "I turn on the light.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "生": [
+  {
+   "sentence": "学生は本を読みます。",
+   "reading": "がくせいはほんをよみます。",
+   "english": "The student reads a book.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "先生は学校へ行きます。",
+   "reading": "せんせいはがっこうへいきます。",
+   "english": "The teacher goes to school.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "先生は本を読みます。",
+   "reading": "せんせいはほんをよみます。",
+   "english": "The teacher reads a book.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "行": [
+  {
+   "sentence": "十二時に行きます。",
+   "reading": "じゅうにじにいきます。",
+   "english": "I will go at twelve o'clock.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "一月三日に行きます。",
+   "reading": "いちがつみっかにいきます。",
+   "english": "I will go on January 3rd.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "学校へ行きます。",
+   "reading": "がっこうへいきます。",
+   "english": "I go to school.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "見": [
+  {
+   "sentence": "何を見ますか。",
+   "reading": "なにをみますか。",
+   "english": "What will you see?",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "月を見ます。",
+   "reading": "つきをみます。",
+   "english": "I look at the moon.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "テレビを見ます。",
+   "reading": "てれびをみます。",
+   "english": "I watch television.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "金": [
+  {
+   "sentence": "お金があります。",
+   "reading": "おかねがあります。",
+   "english": "I have money.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "金よう日に行きます。",
+   "reading": "きんようびにいきます。",
+   "english": "I will go on Friday.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "金よう日は休みます。",
+   "reading": "きんようびはやすみます。",
+   "english": "I will rest on Friday.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "長": [
+  {
+   "sentence": "長くなります。",
+   "reading": "ながくなります。",
+   "english": "It will be longer.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "長い時間話します。",
+   "reading": "ながいじかんはなします。",
+   "english": "I will speak for a long time.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "長い川があります。",
+   "reading": "ながいかわがあります。",
+   "english": "There is a long river.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "間": [
+  {
+   "sentence": "一時間後に食べます。",
+   "reading": "いちじかんごにたべます。",
+   "english": "I will eat in one hour.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "一時間休みます。",
+   "reading": "いちじかんやすみます。",
+   "english": "I will take a one-hour break.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "三十分間話します。",
+   "reading": "さんじゅっぷんかんはなします。",
+   "english": "I will speak for thirty minutes.",
+   "checkedBy": "jdialogs:0"
+  }
+ ],
+ "高": [
+  {
+   "sentence": "高い山があります。",
+   "reading": "たかいやまがあります。",
+   "english": "There is a high mountain.",
+   "checkedBy": "jdialogs:0"
+  },
+  {
+   "sentence": "この本は高いです。",
+   "reading": "このほんはたかいです。",
+   "english": "This book is expensive.",
    "checkedBy": "jdialogs:0"
   }
  ]

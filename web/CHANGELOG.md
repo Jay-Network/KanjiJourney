@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.30.3 — 2026-12-18
+
+- Example sentence stock (Jay 12-14, a sentence stock for each kanji): batches N5-02, N5-03 and N5-04 checked by jdialogs:0 imported with scripts/import-sentences.mjs (83 sentences, 0 skipped). The stock now holds 113 sentences for 40 N5 kanji (was 30 for 10); album cards show them.
+
 ## 0.30.2 — 2026-12-18
 
 - Home level card: Review and Achievements are two full rows again; they had run together on one line ("Review5 kanji today →Achievements3 of 19 →"). A global link rule sat outside the CSS layers and beat the links' own display class; it now lives in the base layer (BUG-037). The radicals "All radicals" link and the owner page's "Open" link get their intended full rows too.
