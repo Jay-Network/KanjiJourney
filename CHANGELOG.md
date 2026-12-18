@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.133 — 2026-12-18
+
+- iPad and iPhone: the game-mode, grade badge, empty-state and radical pictures show again instead of grey placeholders (BUG-038). They live in the Android assets (`images/` WebP, `radicals/` PNG); both iOS projects now bundle those folders, and the image loader also tries the `.webp` file. Not on TestFlight yet. Web and Android unchanged.
+
 ## 1.4.132 — 2026-12-18
 
 - iPad: one look with the website (docs/DESIGN.md, Jay 12-14 "They should always look the same"). The dark Glass theme becomes paper and ink: paper background, card surfaces with 1 px lines, ink text, seal red as the one accent, gold for J Coins only, corner radius 4, no gradients or glow; Zen Kaku Gothic New for text and Klee One for kanji (OFL fonts bundled); the app is light; every header is card-coloured; bottom tabs card with the accent for the selected tab; the main tabs' header shows the version and an Update button (opens TestFlight). About 120 hard-coded white or black colours across 30 screens moved to the tokens (white stays only on solid fills, scrims and the camera feed). Settings hides the Theme row until dark mode returns as a second token set. Not on TestFlight yet: simulator pictures first. Web and Android unchanged.

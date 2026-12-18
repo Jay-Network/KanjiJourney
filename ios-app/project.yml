@@ -33,6 +33,14 @@ targets:
           - "**/.DS_Store"
       - path: kanjijourney.db
         buildPhase: resources
+      # Mode, badge, empty-state and radical pictures, shared with Android (folder references keep the
+      # images/ and radicals/ paths that AssetImage and RadicalImage read).
+      - path: ../android-app/src/main/assets/images
+        type: folder
+        buildPhase: resources
+      - path: ../android-app/src/main/assets/radicals
+        type: folder
+        buildPhase: resources
 
     settings:
       base:

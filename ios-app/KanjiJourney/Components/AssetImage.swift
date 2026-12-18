@@ -31,6 +31,10 @@ struct AssetImage: View {
         if let path = Bundle.main.path(forResource: nameWithoutExt, ofType: ext.isEmpty ? "png" : ext, inDirectory: "images") {
             return UIImage(contentsOfFile: path)
         }
+        // The shared pictures ship as WebP (android-app/src/main/assets/images); screens ask for ".png" names.
+        if let path = Bundle.main.path(forResource: nameWithoutExt, ofType: "webp", inDirectory: "images") {
+            return UIImage(contentsOfFile: path)
+        }
         return nil
     }
 }
