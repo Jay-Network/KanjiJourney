@@ -149,6 +149,10 @@ final class AppContainer: ObservableObject {
         // User Session
         CrashDiagnostic.step("Creating UserSessionProviderImpl...")
         userSessionProvider = UserSessionProviderImpl(authRepository: authRepository)
+        // No purchases in the iPad and iPhone apps: every mode is open for everyone and no price or payment link is
+        // shown. Students are in the TestFlight group and families were told there are no purchases (tutoringjay:0,
+        // 2026-12-18). The shared override is what every premium check reads; iOS sets it nowhere else.
+        userSessionProvider.setAdminOverrideLevel(level: .premium)
         CrashDiagnostic.step("UserSessionProvider OK")
 
         // Use Cases

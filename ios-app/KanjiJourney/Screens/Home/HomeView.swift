@@ -358,7 +358,7 @@ private struct HomeViewBody: View {
                 profileCard(state: state)
 
                 if !state.isPremium && !state.isAdmin {
-                    upgradeBanner
+                    // upgradeBanner: removed, the app has no purchases (AppContainer).
                 }
 
                 Spacer().frame(height: 12)

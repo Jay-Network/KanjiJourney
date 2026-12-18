@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.138 — 2026-12-18
+
+- iPad and iPhone: no prices and no purchases. Every mode is open for everyone (the shared premium override is set at start-up, so every lock reads it); the Home "Upgrade to Premium $4.99/mo" banner, "Upgrade to unlock", "Premium" labels and the subscription screen's price and payment links are gone (that screen now just says every mode is open); the sign-in line reads "Every mode is open. No purchases in this app." Students are in the TestFlight group and families were told there are no purchases (tutoringjay:0, 12-18). An admin account still reads Admin. Web and Android unchanged.
+
 ## 1.4.137 — 2026-12-18
 
 - iPad: the Home level card shows its XP bar instead of a spinning loader (BUG-040; the level-1 progress value was negative and iOS 26 draws that as a spinner). Not on TestFlight yet (build 136 is in beta review). Web and Android unchanged.

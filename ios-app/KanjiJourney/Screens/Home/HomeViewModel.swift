@@ -133,7 +133,8 @@ class HomeViewModel: ObservableObject {
         let totalCount: Int64 = Int64(truncating: (try? await container.kanjiRepository.getKanjiCount()) ?? 0)
         let coinBalance = try? await container.jCoinRepository.getBalance(userId: userId)
         let wotd = try? await container.wordOfTheDayUseCase.getWordOfTheDay()
-        let effectiveLevel = container.userSessionProvider.getEffectiveLevel()
+        // Every mode is open (AppContainer); an admin account still reads Admin.
+        let effectiveLevel: UserLevel = container.userSessionProvider.isAdmin() ? .admin : container.userSessionProvider.getEffectiveLevel()
         let isPremium = effectiveLevel == .premium || effectiveLevel == .admin
 
         // Tier progression

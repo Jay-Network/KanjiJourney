@@ -186,7 +186,7 @@ struct LoginView: View {
 
                     Spacer(minLength: 6)
 
-                    Text("Recognition mode free. Preview other modes daily.")
+                    Text("Every mode is open. No purchases in this app.")
                         .font(KanjiJourneyTheme.labelSmall)
                         .foregroundColor(KanjiJourneyTheme.onSurfaceVariant)
                         .multilineTextAlignment(.center)
