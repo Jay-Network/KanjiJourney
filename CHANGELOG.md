@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.128 — 2026-12-18
+
+- Web 0.30.2: the Home level card's Review and Achievements rows each get their own line again (BUG-037). Android and iPad are unchanged in this release.
+
 ## 1.4.127 — 2026-12-18
 
 - Web 0.30.1: the four battle stamps in Japanese, from JDialogs, with the English below. Android and iPad are unchanged in this release.

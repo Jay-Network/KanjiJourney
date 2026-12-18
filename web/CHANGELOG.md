@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.30.2 — 2026-12-18
+
+- Home level card: Review and Achievements are two full rows again; they had run together on one line ("Review5 kanji today →Achievements3 of 19 →"). A global link rule sat outside the CSS layers and beat the links' own display class; it now lives in the base layer (BUG-037). The radicals "All radicals" link and the owner page's "Open" link get their intended full rows too.
+
 ## 0.30.1 — 2026-12-18
 
 - Battle stamps in Japanese (jdialogs:0, 12-18: as one child says it to another in a friendly game): よろしく！ (Hi!), ナイス！ (Nice one!), 見ててね！ (Watch this!), いい勝負だったね！ (Good game!). Each button shows the Japanese with the English below; the rival sees both.
