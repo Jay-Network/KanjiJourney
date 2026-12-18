@@ -1,5 +1,13 @@
 # KanjiJourney Web changelog
 
+## 0.28.0 — 2026-12-18
+
+- Battles with real players (Jay 12-14 and 12-18 12:14, via tutoringjay:0: "Isn't the whole point to battle with real people, let players make friends, and grow our community?"). On Battle, "A real player" is the first rival (picked first when signed in). Start battle: a signed-in player picks a game name once (two fixed word lists, never typed, never a real name), then Find a rival matches them with any other player online now (open to everyone by default, Jay's call). Guests are asked to sign in.
+- The battle runs on both screens with the same strikes: the Sentence strike uses the rival's kanji and goes only to the checker (the rival sees the hit or the miss, never the sentence); the Brush strike makes the other player write your kanji on their own screen to block it. Turns are taken in turn; the hub takes a move only on that player's turn and at the version they read (007), and a player quiet for 90 s on their turn loses.
+- Kids' rules: the only words players send each other are four stamps (Hi!, Nice one!, Watch this!, Good game!); every rival can be reported (unkind, cheating, something else) or blocked, and a blocked player is never matched again; after the battle both can tap Add friend, and they become friends only when both did. The owner's hub lists every match and report (kanji_matches_admin, kanji_reports_admin).
+- Parts shared by computer and live battles moved to components/battle-parts.tsx; the live rules are lib/live-battle.ts (tested), the hub calls lib/rival-cloud.ts. After a live battle the deck grows like after any battle, in the one main collection.
+- Correction to 0.27.1: 744 kanji were added to data/kanji/extra.json (757 is the file's total).
+
 ## 0.27.1 — 2026-12-18
 
 - Practice sets grow with the notebooks (Jay 12-18 13:04, via tutoringjay:0: "we should keep their set separate and growing as we keep writing on JayBoard"). scripts/grow-set.mjs adds the new kanji in one grow file (jworks:154's daily notebook reader writes it) to its set on the sign-in hub through kanji_sets_grow (009: append-only, single kanji, an existing set, at most 100 a call, gated by a job key read from a registry file and never printed). The site needs no release when a set grows.

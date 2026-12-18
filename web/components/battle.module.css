@@ -129,3 +129,26 @@
 .shakeLate { animation: shake .4s ease 1.05s; }
 .mine .lungeDown { animation-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .lungeUp, .lungeDown, .shake, .shakeLate { animation: none; } }
+
+/* Battles with real players (web 0.27.0). */
+.here { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #2E7D4F; }
+.bubble { position: absolute; top: 6px; right: 8px; padding: 3px 12px; border-radius: 14px; background: var(--ink); color: var(--card); font-size: 13px; font-weight: 600; }
+.liveTop { position: relative; }
+.wait { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 96px; padding: 12px; border: 1px dashed var(--line); border-radius: 3px; background: var(--card); color: var(--muted); font-size: 15px; text-align: center; }
+.dots { display: inline-flex; gap: 4px; flex: none; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .5; animation: dot 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes dot { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: 1; } }
+.stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.stamps button { min-height: 44px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); font-size: 14px; font-weight: 600; color: var(--ink); }
+.stamps button:disabled { opacity: .5; }
+.menu { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.menu summary { display: flex; align-items: center; justify-content: center; min-height: 44px; cursor: pointer; }
+.menu div { display: grid; gap: 8px; margin-top: 6px; }
+.menu button { min-height: 44px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); color: var(--ink); }
+.names { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.names button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); color: var(--ink); font-size: 14px; }
+.names button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--card); }
+.preview { margin-top: 14px; text-align: center; font-size: 22px; font-weight: 600; }

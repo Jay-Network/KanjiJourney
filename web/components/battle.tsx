@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rarity, xpForLevel, type Collection } from "@/lib/collection";
-import { checkSentence, sentenceStrike, SENTENCE_MAX, SENTENCE_SECONDS, type GradeAnswer } from "@/lib/sentence-battle";
+import { checkSentence, sentenceStrike, SENTENCE_MAX, SENTENCE_SECONDS } from "@/lib/sentence-battle";
 import { DECK_SIZE, MOVES, RIVALS, canUse, growDeck, newBattle, playerStrike, rivalBrush, rivalStrike, rivalTeam,
   rivalWantsBrush, rivalWrites,
-  strength, suggestDeck, validDeck, type Battle as Fight, type Fighter, type MoveKind, type Rival, type RivalId } from "@/lib/battle";
+  strength, suggestDeck, validDeck, type Battle as Fight, type MoveKind, type Rival, type RivalId } from "@/lib/battle";
 import { gradeFree } from "@/lib/quiz-bonus";
 import { samplePath, strokePaths, type Point } from "@/lib/writing";
 import { queueAlbumSync, syncAlbum, SYNCED_EVENT } from "@/lib/cloud";
@@ -15,22 +15,20 @@ import { useAuth } from "./auth-provider";
 import WritingPad from "./writing-pad";
 import { LevelBadge, rarityStyle } from "./kanji-mark";
 import styles from "./battle.module.css";
+import { askGrade, Lines, Side, type Anim, type Line } from "./battle-parts";
 import { useSetChoice } from "./use-set-choice";
 import { ALBUM_PREFIX, readMain } from "@/lib/main-collection";
 import type { AlbumKanji } from "@/lib/collection";
 import { usePrivateSets } from "./use-private-sets";
+import LiveBattle from "./live-battle";
 
 // Battle mode v1 (Jay 12-16: "I need battle mode with decks"). The rules live in lib/battle.ts; this is the
 // screen: pick a deck from your own kanji, pick a rival, then every strike is a kanji question. No coins.
 
-type Line = { text: string; tone?: "good" | "bad" };
 type Step = { at: "move" } | { at: "sentence"; until: number } | { at: "grading" }
   | { at: "defend"; lines: Line[] }
   | { at: "log"; lines: Line[] };
 type Game = { rival: Rival; deck: string[]; fight: Fight; step: Step };
-/** One strike to animate (Jay 12-17 ~12:00: "animate which kanji is attacking which. Just start simple"). */
-type Hit = { from: number; to: number; landed: boolean };
-type Anim = { key: number; player?: Hit; rival?: Hit };
 type Outcome = { result: "won" | "lost"; rival: Rival; deck: string[]; turns: number; lines: Line[];
   before: Collection; after: Collection; saved: boolean };
 
@@ -39,6 +37,8 @@ const MOVE_ORDER: MoveKind[] = ["sentence", "write"];
 const MAX_POWER = strength(10, "Legendary").power;
 
 // Original line marks for the three rivals.
+/** Two people: a battle with a real player. */
+const REAL_PLAYER_MARK = "M11 9.5a3.5 3.5 0 1 0 .01 0M4.5 29c0-5.5 2.9-9.5 6.5-9.5s6.5 4 6.5 9.5M23 9.5a3.5 3.5 0 1 0 .01 0M16.5 29c0-5.5 2.9-9.5 6.5-9.5s6.5 4 6.5 9.5";
 const MARKS: Record<RivalId, string> = {
   sprout: "M17 30V15M17 19C17 12 11 8 5 9C5 16 11 20 17 19M17 15C17 9 23 5 29 7C29 13 23 16 17 15",
   lantern: "M17 3V7M11 7H23M10 11H24V25H10ZM10 18H24M17 11V25M13 25V30H21V25",
@@ -72,52 +72,17 @@ export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
   </main>;
 }
 
-function Side({ title, team, index, mine = false, anim }: { title: string; team: Fighter[]; index: number; mine?: boolean; anim?: Anim }) {
-  // The player's deck sits below the rival's: its attacks go up, the rival's come down.
-  const attack = mine ? anim?.player : anim?.rival, hitBy = mine ? anim?.rival : anim?.player;
-  const late = !mine;   // the rival answers after the player's strike
-  return <section className={`${styles.side} ${mine ? styles.mine : ""}`} aria-label={`${title}: ${team[index].literal}`}>
-    <strong className={styles.sideName}>{title}</strong>
-    <div className={styles.row}>
-      {team.map((f, i) => {
-        const moves = attack?.from === i ? (mine ? styles.lungeUp : styles.lungeDown) : "";
-        const shakes = hitBy?.to === i && hitBy.landed ? (late ? styles.shake : styles.shakeLate) : "";
-        return <div key={`${f.literal}-${anim?.key ?? 0}`} style={rarityStyle(f.rarity)}
-          className={`${styles.unit} ${i === index && f.hp > 0 ? styles.now : ""} ${f.hp === 0 ? styles.out : ""} ${moves} ${shakes}`}>
-          <span className={styles.tile}><span className={styles.glyph} lang="ja">{f.literal}</span><LevelBadge level={f.level} rarity={f.rarity} /></span>
-          <progress className={styles.hp} max={f.maxHp} value={f.hp} aria-label={`${f.literal} health`} />
-        </div>;
-      })}
-    </div>
-  </section>;
-}
-
-/** Asks this site's server, which asks Gemma. Any failure is "unavailable", never a guessed grade. */
-async function askGrade(kanji: string, sentence: string): Promise<GradeAnswer> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  try {
-    const res = await fetch("/api/battle/grade", { method: "POST", signal: controller.signal,
-      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kanji, sentence }) });
-    const v = await res.json() as GradeAnswer;
-    return res.ok && v?.state === "graded" ? v : { state: "unavailable" };
-  } catch { return { state: "unavailable" }; }
-  finally { clearTimeout(timer); }
-}
-
-function Lines({ lines }: { lines: Line[] }) {
-  return <div className={styles.log}>
-    {lines.map((l, i) => <p key={i} className={l.tone ? styles[l.tone] : undefined}>{l.text}</p>)}
-  </div>;
-}
-
 function BattleSet({ set, pool, home, onFighting }: {
   set: AlbumSet; pool: AlbumKanji[]; home: Map<string, string>; onFighting: (on: boolean) => void;
 }) {
   const [collection, setCollection] = useState<Collection>({});
   const [ready, setReady] = useState(false);
   const [deck, setDeck] = useState<string[] | null>(null);
-  const [rivalId, setRivalId] = useState<RivalId>("sprout");
+  // Battling real players is the centre of the game (Jay 12-18 12:14): signed in, "A real player" is picked first.
+  const signedIn = Boolean(useAuth().user);
+  const [picked, setRivalId] = useState<RivalId | "live" | null>(null);
+  const rivalId = picked ?? (signedIn ? "live" : "sprout");
+  const [liveDeck, setLiveDeck] = useState<string[] | null>(null);
   const [game, setGame] = useState<Game | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [strokes, setStrokes] = useState<Point[][]>([]);
@@ -151,7 +116,7 @@ function BattleSet({ set, pool, home, onFighting }: {
     .map(k => ({ kanji: k, level: collection[k.literal].level, kind: rarity(k), ...strength(collection[k.literal].level, rarity(k)) }))
     .sort((a, b) => b.level - a.level || b.power - a.power || b.maxHp - a.maxHp), [mine, collection]);
   const chosen = (deck ?? suggestDeck(mine, collection)).filter(literal => collection[literal]);
-  const rival = RIVALS.find(r => r.id === rivalId)!;
+  const rival = RIVALS.find(r => r.id === rivalId) ?? RIVALS[0];
 
   const stepKey = game ? `${game.step.at}:${game.fight.turn}` : outcome ? "result" : "setup";
   useEffect(() => {
@@ -160,6 +125,25 @@ function BattleSet({ set, pool, home, onFighting }: {
     if (stepKey !== "setup") focus.current?.focus();
   }, [stepKey]);
 
+  /** After any battle: the deck grows, each kanji saved back to a set that holds it (this one if it can). */
+  function grow(deck: string[], result: "won" | "lost") {
+    let before = collection;
+    try { before = readMain(localStorage, pool); } catch { /* keep this visit's album */ }
+    const after = growDeck(before, deck, result);
+    let saved = true;
+    try {
+      for (const literal of deck) {
+        const storeKey = ALBUM_PREFIX + (set.kanji.some(k => k.literal === literal) ? set.id : home.get(literal) ?? set.id);
+        let store: Record<string, unknown> = {};
+        try { store = JSON.parse(localStorage.getItem(storeKey) ?? "{}") ?? {}; } catch { /* a broken store starts again */ }
+        localStorage.setItem(storeKey, JSON.stringify({ ...store, [literal]: after[literal] }));
+      }
+      queueAlbumSync();
+    } catch { saved = false; }
+    setCollection(after);
+    return { before, after, saved };
+  }
+
   function toggle(literal: string) {
     setDeck(chosen.includes(literal) ? chosen.filter(l => l !== literal)
       : chosen.length < DECK_SIZE ? [...chosen, literal] : chosen);
@@ -167,6 +151,12 @@ function BattleSet({ set, pool, home, onFighting }: {
 
   function start() {
     if (!validDeck(chosen, mine, collection)) return;
+    if (rivalId === "live") {
+      void fetch("/api/battle/warm", { method: "POST" }).catch(() => {});
+      setLiveDeck(chosen);
+      onFighting(true);
+      return;
+    }
     const team = rivalTeam(usable, rival, chosen);
     if (!team.length) return;
     setOutcome(null);
@@ -215,20 +205,7 @@ function BattleSet({ set, pool, home, onFighting }: {
 
 
   function finish(current: Game, fight: Fight, lines: Line[]) {
-    let before = collection;
-    try { before = readMain(localStorage, pool); } catch { /* keep this visit's album */ }
-    const after = growDeck(before, current.deck, fight.over!);
-    let saved = true;
-    try {
-      // Each grown kanji goes back to a set that holds it: this one if it can, else where it was caught.
-      for (const literal of current.deck) {
-        const storeKey = ALBUM_PREFIX + (set.kanji.some(k => k.literal === literal) ? set.id : home.get(literal) ?? set.id);
-        let store: Record<string, unknown> = {};
-        try { store = JSON.parse(localStorage.getItem(storeKey) ?? "{}") ?? {}; } catch { /* a broken store starts again */ }
-        localStorage.setItem(storeKey, JSON.stringify({ ...store, [literal]: after[literal] }));
-      }
-      queueAlbumSync();
-    } catch { saved = false; }
+    const { before, after, saved } = grow(current.deck, fight.over!);
     setCollection(after);
     setOutcome({ result: fight.over!, rival: current.rival, deck: current.deck, turns: fight.turn, lines, before, after, saved });
     setGame(null);
@@ -320,6 +297,8 @@ function BattleSet({ set, pool, home, onFighting }: {
   });
 
   if (!ready) return null;
+  if (liveDeck) return <LiveBattle deck={liveDeck} levels={Object.fromEntries(liveDeck.map(l => [l, collection[l]?.level ?? 1]))}
+    kanji={byLiteral} grow={grow} onLeave={() => { setLiveDeck(null); onFighting(false); }} />;
   // Always mounted through the fight and the result, so a screen reader hears each turn.
   const live = <p key="said" className={styles.quiet} aria-live="polite">{said}</p>;
 
@@ -446,6 +425,10 @@ function BattleSet({ set, pool, home, onFighting }: {
     <section className={styles.block} aria-labelledby="rival-title">
       <h2 id="rival-title">Your rival</h2>
       <div className={styles.rivals}>
+        <button type="button" className={styles.rival} aria-pressed={rivalId === "live"} onClick={() => setRivalId("live")}>
+          <svg className={styles.mark} viewBox="0 0 34 34" aria-hidden="true"><path d={REAL_PLAYER_MARK} /></svg>
+          <span><strong>A real player</strong><span>Someone online now. Live turns.</span></span>
+        </button>
         {RIVALS.map(r => <button type="button" key={r.id} className={styles.rival} aria-pressed={rivalId === r.id}
           onClick={() => setRivalId(r.id)}>
           <svg className={styles.mark} viewBox="0 0 34 34" aria-hidden="true"><path d={MARKS[r.id]} /></svg>
@@ -461,6 +444,7 @@ function BattleSet({ set, pool, home, onFighting }: {
       <p>Sentence strike: write a Japanese sentence with your rival&apos;s kanji before the clock runs out. It is checked live: a correct sentence hits, a more natural one hits harder. If it can&apos;t be checked in time, a sentence that uses the kanji counts as a basic hit, and the battle says so.</p>
       <p>Brush strike, once per battle: your rival must write your kanji. If it can&apos;t, you hit for double power. Your rival has one too: write its kanji to block it.</p>
       <p>Higher-level and rarer kanji have more health and power. After a battle every kanji in your deck grows: more for a win.</p>
+      <p>A real player: someone else who is online now, signed in. You see only the game name they picked, never a real name. Your sentences go only to the checker; your rival sees the hit or the miss. The only words players send each other are four stamps. Every rival can be reported or blocked.</p>
       <p>A few kanji have no stroke data yet and stay out of decks.</p>
     </details>
   </>;

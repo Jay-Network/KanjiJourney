@@ -1,0 +1,45 @@
+import { authClient } from "./auth";
+import type { DeckEntry, StampId } from "./live-battle";
+
+// Calls to the sign-in hub for battles with real players (006_kanji_friends.sql, 007_kanji_matches.sql, applied by
+// jayhub:110 12-18). Every call is a database function that answers only about the caller; no table is read directly.
+// A call that fails answers null: the screen keeps polling, it is safe to call again.
+
+async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T | null> {
+  const client = authClient();
+  if (!client) return null;
+  try {
+    const { data, error } = await client.rpc(fn, args);
+    return error ? null : (data as T);
+  } catch { return null; }
+}
+/** For functions that answer nothing: did the call go through? */
+async function run(fn: string, args?: Record<string, unknown>): Promise<boolean> {
+  const client = authClient();
+  if (!client) return false;
+  try { return !(await client.rpc(fn, args)).error; } catch { return false; }
+}
+const first = <T,>(rows: T[] | null) => (Array.isArray(rows) ? rows[0] ?? null : null);
+
+export type Me = { name: string | null; friend_code: string };
+export type Found = { match_id: number | null; status: "matched" | "waiting" | "pick_name" | "closed" };
+export type MatchRow = {
+  rival_name: string; i_am_a: boolean; my_deck: DeckEntry[]; rival_deck: DeckEntry[]; state: unknown; my_turn: boolean;
+  version: number; status: "live" | "over"; i_won: boolean | null; end_reason: "won" | "left" | "timeout" | "blocked" | null;
+  rival_stamp: StampId | null; rival_stamp_at: string | null; rival_here: boolean; friends: boolean;
+};
+
+export const me = async () => first(await call<Me[]>("kanji_me"));
+export const setName = (name: string) => run("kanji_set_name", { p_name: name });
+export const findRival = async (deck: DeckEntry[]) => first(await call<Found[]>("kanji_find_rival", { p_deck: deck }));
+export const stopFinding = () => run("kanji_stop_finding");
+export const getMatch = async (id: number) => first(await call<MatchRow[]>("kanji_match", { p_id: id }));
+/** The new version, or null when it was not my turn any more or the version moved on (read the match again). */
+export const sendMove = (id: number, version: number, state: unknown, pass: boolean, over: boolean | null) =>
+  call<number>("kanji_match_move", { p_id: id, p_version: version, p_state: state, p_pass: pass, p_over: over });
+export const sendStamp = (id: number, stamp: StampId) => run("kanji_match_stamp", { p_id: id, p_stamp: stamp });
+export const leaveMatch = (id: number) => run("kanji_match_leave", { p_id: id });
+export const addFriendAfter = (id: number) => call<"friends" | "waiting" | "blocked">("kanji_match_friend", { p_id: id });
+export const blockRival = (id: number) => run("kanji_match_block", { p_id: id });
+export const reportRival = (id: number, reason: "unkind" | "cheating" | "other") =>
+  run("kanji_match_report", { p_id: id, p_reason: reason });

@@ -1,4 +1,9 @@
 [
+  { "version": "0.28.0", "date": "2026-12-18", "items": [
+    "New: battle real players! Pick \"A real player\" on Battle to find someone online now.",
+    "You get a game name from a list. Players never see real names, and send each other only four stamps.",
+    "After a battle you can add your rival as a friend. You can report or block anyone."
+  ] },
   { "version": "0.27.1", "date": "2026-12-18", "items": [
     "Practice sets can now grow as new kanji are written in class."
   ] },

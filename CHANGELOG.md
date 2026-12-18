@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.123 — 2026-12-18
+
+- Web 0.28.0: battles with real players. Find a rival matches you with another signed-in player who is online now for a live battle on both screens; game names from a list, four stamps as the only words, Report and Block, and Add friend after the battle. Android and iPad are unchanged in this release.
+
 ## 1.4.122 — 2026-12-18
 
 - Web 0.27.1: dictionary data for 757 more school and name kanji, so kanji added to a practice set from class notebooks have meanings, readings and (where KanjiVG has them) strokes; and the script that adds a notebook's new kanji to its set. Android and iPad are unchanged in this release.
