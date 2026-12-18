@@ -20,7 +20,8 @@ import { useSetChoice } from "./use-set-choice";
 import { ALBUM_PREFIX, readMain } from "@/lib/main-collection";
 import type { AlbumKanji } from "@/lib/collection";
 import { usePrivateSets } from "./use-private-sets";
-import LiveBattle from "./live-battle";
+import LiveBattle, { type FriendPick } from "./live-battle";
+import { setDeck as publishDeck } from "@/lib/rival-cloud";
 
 // Battle mode v1 (Jay 12-16: "I need battle mode with decks"). The rules live in lib/battle.ts; this is the
 // screen: pick a deck from your own kanji, pick a rival, then every strike is a kanji question. No coins.
@@ -50,7 +51,8 @@ export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
   // N5 for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
   const own = usePrivateSets();
   const sets = useMemo(() => [...open, ...own], [open, own]);
-  const [setId, setSetId] = useSetChoice(sets.map(s => s.id), own[0]?.id);
+  // A student opens on his own set; the owner, who sees every student's set, opens on N5.
+  const [setId, setSetId] = useSetChoice(sets.map(s => s.id), useAuth().owner ? undefined : own[0]?.id);
   const [fighting, setFighting] = useState(false);
   const selected = sets.find(s => s.id === setId) ?? sets[0];
   // One main collection (Jay 12-18 13:04): the deck comes from every kanji the player caught, in any set; each
@@ -62,7 +64,7 @@ export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
   useEffect(() => { if (userId) void syncAlbum(); }, [userId]);
   return <main className={styles.page}>
     <div className={styles.shell}>
-      <div className={styles.heading}><h1>Battle</h1><Link href="/" aria-label="All activities">⌂</Link></div>
+      <div className={styles.heading}><h1>Battle</h1><span><Link href="/friends" className={styles.friendsLink}>Friends</Link><Link href="/" aria-label="All activities">⌂</Link></span></div>
       {!fighting && <div className={styles.tabs} role="group" aria-label="Choose an album">
         {sets.map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
           onClick={() => setSetId(s.id)}>{s.name}</button>)}
@@ -80,8 +82,14 @@ function BattleSet({ set, pool, home, onFighting }: {
   const [deck, setDeck] = useState<string[] | null>(null);
   // Battling real players is the centre of the game (Jay 12-18 12:14): signed in, "A real player" is picked first.
   const signedIn = Boolean(useAuth().user);
-  const [picked, setRivalId] = useState<RivalId | "live" | null>(null);
-  const rivalId = picked ?? (signedIn ? "live" : "sprout");
+  // Opened from the Friends page (/battle?friend=<link>&name=<game name>): that friend is the rival offered first.
+  const [friend, setFriend] = useState<FriendPick | null>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search), link = Number(q.get("friend")), name = q.get("name");
+    if (link > 0 && name) queueMicrotask(() => setFriend({ link, name: name.slice(0, 40) }));
+  }, []);
+  const [picked, setRivalId] = useState<RivalId | "live" | "friend" | null>(null);
+  const rivalId = picked ?? (signedIn ? (friend ? "friend" : "live") : "sprout");
   const [liveDeck, setLiveDeck] = useState<string[] | null>(null);
   const [game, setGame] = useState<Game | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -151,7 +159,9 @@ function BattleSet({ set, pool, home, onFighting }: {
 
   function start() {
     if (!validDeck(chosen, mine, collection)) return;
-    if (rivalId === "live") {
+    // The deck friends see on their Friends page (006): the last one used.
+    if (signedIn) void publishDeck(chosen.map(l => ({ k: l, lv: collection[l]?.level ?? 1 })));
+    if (rivalId === "live" || rivalId === "friend") {
       void fetch("/api/battle/warm", { method: "POST" }).catch(() => {});
       setLiveDeck(chosen);
       onFighting(true);
@@ -298,7 +308,8 @@ function BattleSet({ set, pool, home, onFighting }: {
 
   if (!ready) return null;
   if (liveDeck) return <LiveBattle deck={liveDeck} levels={Object.fromEntries(liveDeck.map(l => [l, collection[l]?.level ?? 1]))}
-    kanji={byLiteral} grow={grow} onLeave={() => { setLiveDeck(null); onFighting(false); }} />;
+    kanji={byLiteral} grow={grow} friend={rivalId === "friend" && friend ? friend : undefined}
+    onLeave={() => { setLiveDeck(null); onFighting(false); }} />;
   // Always mounted through the fight and the result, so a screen reader hears each turn.
   const live = <p key="said" className={styles.quiet} aria-live="polite">{said}</p>;
 
@@ -425,6 +436,10 @@ function BattleSet({ set, pool, home, onFighting }: {
     <section className={styles.block} aria-labelledby="rival-title">
       <h2 id="rival-title">Your rival</h2>
       <div className={styles.rivals}>
+        {friend && <button type="button" className={styles.rival} aria-pressed={rivalId === "friend"} onClick={() => setRivalId("friend")}>
+          <svg className={styles.mark} viewBox="0 0 34 34" aria-hidden="true"><path d={REAL_PLAYER_MARK} /></svg>
+          <span><strong>Your friend {friend.name}</strong><span>Live turns, when they press Battle too.</span></span>
+        </button>}
         <button type="button" className={styles.rival} aria-pressed={rivalId === "live"} onClick={() => setRivalId("live")}>
           <svg className={styles.mark} viewBox="0 0 34 34" aria-hidden="true"><path d={REAL_PLAYER_MARK} /></svg>
           <span><strong>A real player</strong><span>Someone online now. Live turns.</span></span>

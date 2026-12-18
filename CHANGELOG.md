@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.125 — 2026-12-18
+
+- Web 0.29.0: Friends page. Your game name, your friend code, add a friend by code, accept or decline, your friends with their deck and who is online, and Battle a friend live. Android and iPad are unchanged in this release.
+
 ## 1.4.124 — 2026-12-18
 
 - Web 0.28.1: the iPad page adds a big practice set in parts, because the app's import link is cut at 2,048 characters (BUG-036). Android and iPad are unchanged in this release.

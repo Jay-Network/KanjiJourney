@@ -6,7 +6,7 @@ import { rarity, xpForLevel, type AlbumKanji, type Collection } from "@/lib/coll
 import { checkSentence, sentenceStrike, SENTENCE_MAX, SENTENCE_SECONDS } from "@/lib/sentence-battle";
 import { current, newLiveState, other, overFor, readLiveState, resolveBrush, sentence, startBrush, NAME_ANIMALS, NAME_WORDS,
   STAMPS, type DeckEntry, type LiveState, type LiveStep, type Side as Team, type StampId } from "@/lib/live-battle";
-import { addFriendAfter, blockRival, findRival, getMatch, leaveMatch, me as readMe, reportRival, sendMove, sendStamp,
+import { addFriendAfter, blockRival, findFriend, findRival, getMatch, leaveMatch, me as readMe, reportRival, sendMove, sendStamp,
   setName, stopFinding, type MatchRow } from "@/lib/rival-cloud";
 import { gradeFree } from "@/lib/quiz-bonus";
 import { samplePath, strokePaths, type Point } from "@/lib/writing";
@@ -28,8 +28,12 @@ const FIND_EVERY = 2000, MATCH_EVERY = 1500;
 
 type Grow = (deck: string[], result: "won" | "lost") => { before: Collection; after: Collection; saved: boolean };
 
-export default function LiveBattle({ deck, levels, kanji, grow, onLeave }: {
+export type FriendPick = { link: number; name: string };
+
+export default function LiveBattle({ deck, levels, kanji, grow, onLeave, friend }: {
   deck: string[]; levels: Record<string, number>; kanji: Map<string, AlbumKanji>; grow: Grow; onLeave: () => void;
+  /** Battle this one friend (010), not a random rival. */
+  friend?: FriendPick;
 }) {
   const { user, loading } = useAuth();
   const [phase, setPhase] = useState<Phase | null>(null);
@@ -61,13 +65,13 @@ export default function LiveBattle({ deck, levels, kanji, grow, onLeave }: {
     <button type="button" className={styles.plain} onClick={onLeave}>Back</button></div>;
   if (!phase) return <p className={styles.cue}>One moment…</p>;
   if (phase.at === "name") return <PickName onDone={() => setPhase({ at: "finding", since: Date.now() })} onLeave={onLeave} />;
-  if (phase.at === "finding") return <Finding entries={entries} since={phase.since}
+  if (phase.at === "finding") return <Finding entries={entries} since={phase.since} friend={friend}
     onMatch={id => setPhase({ at: "match", id })} onLeave={onLeave} onName={() => setPhase({ at: "name" })} />;
   return <Match id={phase.id} deck={deck} kanji={kanji} grow={grow} onLeave={onLeave}
     onAgain={() => setPhase({ at: "finding", since: Date.now() })} />;
 }
 
-function PickName({ onDone, onLeave }: { onDone: () => void; onLeave: () => void }) {
+export function PickName({ onDone, onLeave }: { onDone: () => void; onLeave: () => void }) {
   const [word, setWord] = useState<string>(() => NAME_WORDS[Math.floor(Math.random() * NAME_WORDS.length)]);
   const [animal, setAnimal] = useState<string>(() => NAME_ANIMALS[Math.floor(Math.random() * NAME_ANIMALS.length)]);
   const [saving, setSaving] = useState(false);
@@ -96,8 +100,8 @@ function PickName({ onDone, onLeave }: { onDone: () => void; onLeave: () => void
   </section>;
 }
 
-function Finding({ entries, since, onMatch, onLeave, onName }: {
-  entries: DeckEntry[]; since: number; onMatch: (id: number) => void; onLeave: () => void; onName: () => void;
+function Finding({ entries, since, friend, onMatch, onLeave, onName }: {
+  entries: DeckEntry[]; since: number; friend?: FriendPick; onMatch: (id: number) => void; onLeave: () => void; onName: () => void;
 }) {
   const [waited, setWaited] = useState(0);
   const [closed, setClosed] = useState(false);
@@ -108,22 +112,23 @@ function Finding({ entries, since, onMatch, onLeave, onName }: {
   useEffect(() => {
     let gone = false;
     async function look() {
-      const found = await findRival(entries);
+      const found = friend ? await findFriend(entries, friend.link) : await findRival(entries);
       if (gone || !found) return;   // a failed call is safe to repeat on the next tick
       if (found.status === "matched" && found.match_id) { gone = true; done.current.onMatch(found.match_id); }
       else if (found.status === "pick_name") { gone = true; done.current.onName(); }
-      else if (found.status === "closed") setClosed(true);
+      else if (found.status === "closed" || found.status === "not_friends") setClosed(true);
     }
     void look();
     const tick = setInterval(() => { setWaited(Math.floor((Date.now() - since) / 1000)); void look(); }, FIND_EVERY);
     return () => { gone = true; clearInterval(tick); void stopFinding(); };
-  }, [entries, since]);
-  if (closed) return <div className={styles.empty}><strong>Battles with other players are turned off</strong>
+  }, [entries, since, friend]);
+  if (closed) return <div className={styles.empty}><strong>{friend ? `You can't battle ${friend.name} right now` : "Battles with other players are turned off"}</strong>
     <button type="button" className={styles.plain} onClick={onLeave}>Back</button></div>;
   return <section className={styles.block} aria-labelledby="finding-title">
-    <h2 id="finding-title" ref={heading} tabIndex={-1}>Finding a rival</h2>
+    <h2 id="finding-title" ref={heading} tabIndex={-1}>{friend ? `Calling ${friend.name}` : "Finding a rival"}</h2>
     <div className={styles.wait} role="status"><span className={styles.dots} aria-hidden="true"><i /><i /><i /></span>
-      {waited < 30 ? "Looking for a player who is online now…" : "Nobody else is here yet. Keep looking, or come back soon."}</div>
+      {friend ? `Waiting for ${friend.name} to press Battle too…`
+        : waited < 30 ? "Looking for a player who is online now…" : "Nobody else is here yet. Keep looking, or come back soon."}</div>
     <div className={styles.deck} aria-label="Your deck">
       {entries.map(e => <span key={e.k} className={styles.tile} lang="ja">{e.k}</span>)}
     </div>

@@ -51,7 +51,8 @@ export default function Album({ sets: open }: { sets: Set[] }) {
   // N5 for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
   const own = usePrivateSets();
   const sets = useMemo(() => [...open, ...own], [open, own]);
-  const [setId, setSetId] = useSetChoice(sets.map(s => s.id), own[0]?.id);
+  // A student opens on his own set; the owner, who sees every student's set, opens on N5.
+  const [setId, setSetId] = useSetChoice(sets.map(s => s.id), useAuth().owner ? undefined : own[0]?.id);
   const selected = sets.find(s => s.id === setId) ?? sets[0];
   // Signed in: the album follows the player across phones (merged, never overwritten).
   const userId = useAuth().user?.id;

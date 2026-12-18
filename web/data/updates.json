@@ -1,4 +1,8 @@
 [
+  { "version": "0.29.0", "date": "2026-12-18", "items": [
+    "New: Friends. Share your friend code, add friends, and battle them live.",
+    "When a friend calls you to battle, you see it on your Friends page."
+  ] },
   { "version": "0.28.1", "date": "2026-12-18", "items": [
     "iPad page: a big practice set is added in parts. Tap each part once."
   ] },

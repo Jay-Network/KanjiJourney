@@ -22,7 +22,7 @@ async function run(fn: string, args?: Record<string, unknown>): Promise<boolean>
 const first = <T,>(rows: T[] | null) => (Array.isArray(rows) ? rows[0] ?? null : null);
 
 export type Me = { name: string | null; friend_code: string };
-export type Found = { match_id: number | null; status: "matched" | "waiting" | "pick_name" | "closed" };
+export type Found = { match_id: number | null; status: "matched" | "waiting" | "pick_name" | "closed" | "not_friends" };
 export type MatchRow = {
   rival_name: string; i_am_a: boolean; my_deck: DeckEntry[]; rival_deck: DeckEntry[]; state: unknown; my_turn: boolean;
   version: number; status: "live" | "over"; i_won: boolean | null; end_reason: "won" | "left" | "timeout" | "blocked" | null;
@@ -43,3 +43,16 @@ export const addFriendAfter = (id: number) => call<"friends" | "waiting" | "bloc
 export const blockRival = (id: number) => run("kanji_match_block", { p_id: id });
 export const reportRival = (id: number, reason: "unkind" | "cheating" | "other") =>
   run("kanji_match_report", { p_id: id, p_reason: reason });
+
+// Friends (006) and battling one friend (010).
+export type FriendRow = { id: number; name: string; state: "friends" | "asks_you" | "you_asked"; deck: DeckEntry[] | null; here: boolean; since: string };
+export type AddAnswer = "sent" | "friends" | "not_found" | "self" | "already" | "pick_name" | "slow_down";
+export const friendsList = () => call<FriendRow[]>("kanji_friends_list");
+export const addFriend = (code: string) => call<AddAnswer>("kanji_add_friend", { p_code: code });
+export const answerFriend = (id: number, yes: boolean) => run("kanji_answer_friend", { p_id: id, p_yes: yes });
+export const removeFriend = (id: number) => run("kanji_remove_friend", { p_id: id });
+export const renewCode = () => call<string>("kanji_renew_code");
+export const setDeck = (deck: DeckEntry[]) => run("kanji_set_deck", { p_deck: deck });
+export const battleCalls = () => call<{ id: number; name: string }[]>("kanji_battle_calls");
+export const findFriend = async (deck: DeckEntry[], link: number) =>
+  first(await call<Found[]>("kanji_find_friend", { p_deck: deck, p_link: link }));

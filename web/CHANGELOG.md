@@ -1,5 +1,13 @@
 # KanjiJourney Web changelog
 
+## 0.29.0 — 2026-12-18
+
+- Friends page at /friends, linked from Battle (Jay 12-14: "add others as friends so they can battle with real people and make friends"; plan and picture approved 12-18 via tutoringjay:0). It shows your game name (Change picks another from the lists), your friend code (New code stops the old one), and Add a friend by code, with a plain answer for every case: wrong code, own code, already friends, too many tries. Requests to you have Accept and No, and requests you sent can be cancelled. Your friends show their last battle deck and a green dot when they are online now. Remove asks once.
+- Battle a friend live: Battle on a friend opens Battle with "Your friend <name>" picked first, and Start battle calls them. The friend sees "<name> wants to battle!" on their Friends page and presses Battle back; then it is the same live battle as with any real player. The hub's 010 (jayhub:110, live 14:33): kanji_find_friend waits for that friend only, kanji_battle_calls lists friends waiting for you, and Find a rival never takes a player who is calling a friend.
+- Every battle start publishes the deck your friends see (kanji_set_deck).
+- Kids' rule closed at the hub (011, jayhub:110, 14:36): a blocked player can't send a friend request by code.
+- The owner's Album and Battle open on N5, not on a student's set (a student still opens on his own set). Found by jayhub:31's real two-account battle on 0.28.1, which matched in seconds and played through Brush strike, block, leave, result and friends.
+
 ## 0.28.1 — 2026-12-18
 
 - iPad page: a practice set goes to the iPad app in parts, each link under 1,900 characters ("Open part 1 of 3 (180 kanji)"); the app skips kanji it already has, so tapping every part is safe. Found by the simulator import of the 433-kanji set (run 50351564545 attempt 2): the one 4,376-character link arrived cut to its first 2,047 characters, 202 kanji (BUG-036). lib/import-link.ts with tests.

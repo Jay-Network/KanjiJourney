@@ -130,7 +130,9 @@
 .mine .lungeDown { animation-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .lungeUp, .lungeDown, .shake, .shakeLate { animation: none; } }
 
-/* Battles with real players (web 0.27.0). */
+/* Battles with real players (web 0.28.0) and friends (0.29.0). */
+.heading span { display: inline-flex; align-items: center; }
+.heading .friendsLink { min-width: 0; padding: 0 8px; font-size: 14px; color: var(--accent); }
 .here { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #2E7D4F; }
 .bubble { position: absolute; top: 6px; right: 8px; padding: 3px 12px; border-radius: 14px; background: var(--ink); color: var(--card); font-size: 13px; font-weight: 600; }
 .liveTop { position: relative; }
