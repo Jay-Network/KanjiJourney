@@ -92,7 +92,7 @@ private struct PreviewableGameModeButtonView: View {
                                 .foregroundColor(hasTrials ? GlassColors.textPrimary : GlassColors.textMuted)
                             Text(hasTrials ? "Preview (\(remaining) left)" : "Upgrade to unlock")
                                 .font(GlassTypography.labelSmall)
-                                .foregroundColor(hasTrials ? GlassColors.textSecondary : KanjiJourneyTheme.coinGold)
+                                .foregroundColor(hasTrials ? GlassColors.textSecondary : KanjiJourneyTheme.accent)
                         }
                         Spacer()
                     }
@@ -453,7 +453,7 @@ private struct HomeViewBody: View {
                             .fontWeight(.bold)
                         Text("\((state.profile?.totalXp ?? 0)) XP")
                             .font(GlassTypography.bodyMedium)
-                            .foregroundColor(KanjiJourneyTheme.coinGold)
+                            .foregroundColor(KanjiJourneyTheme.accent)
                     }
                     .accessibilityElement(children: .combine)
                     Spacer()
@@ -491,14 +491,14 @@ private struct HomeViewBody: View {
 
     private var upgradeBanner: some View {
         Button(action: { navigateTo(.subscription) }) {
-            GlassCard(borderColor: KanjiJourneyTheme.coinGold.opacity(0.40)) {
+            GlassCard(borderColor: KanjiJourneyTheme.accent.opacity(0.40)) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Upgrade to Premium").font(GlassTypography.labelLarge).fontWeight(.bold).foregroundColor(KanjiJourneyTheme.coinGold)
-                        Text("Unlock all modes, J Coins & more").font(GlassTypography.labelSmall).foregroundColor(KanjiJourneyTheme.coinGold.opacity(0.7))
+                        Text("Upgrade to Premium").font(GlassTypography.labelLarge).fontWeight(.bold).foregroundColor(KanjiJourneyTheme.accent)
+                        Text("Unlock all modes, J Coins & more").font(GlassTypography.labelSmall).foregroundColor(GlassColors.textSecondary)
                     }
                     Spacer()
-                    Text("$4.99/mo").font(GlassTypography.titleMedium).fontWeight(.bold).foregroundColor(KanjiJourneyTheme.coinGold)
+                    Text("$4.99/mo").font(GlassTypography.titleMedium).fontWeight(.bold).foregroundColor(KanjiJourneyTheme.accent)
                 }
                 .padding(12)
             }
@@ -515,8 +515,8 @@ private struct HomeViewBody: View {
                 }
             }
             Button(action: { navigateTo(.achievements) }) {
-                GlassCard(borderColor: KanjiJourneyTheme.coinGold.opacity(0.28)) {
-                    Text("Achievements").font(GlassTypography.labelLarge).foregroundColor(KanjiJourneyTheme.coinGold).frame(maxWidth: .infinity).frame(height: 48)
+                GlassCard {
+                    Text("Achievements").font(GlassTypography.labelLarge).foregroundColor(GlassColors.textPrimary).frame(maxWidth: .infinity).frame(height: 48)
                 }
             }
         }
@@ -536,15 +536,15 @@ private struct HomeViewBody: View {
 
     private func wordOfTheDayCard(wotd: Vocabulary) -> some View {
         Button(action: { navigateTo(.wordDetail(wordId: wotd.id)) }) {
-            GlassCard(borderColor: KanjiJourneyTheme.coinGold.opacity(0.28)) {
+            GlassCard {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Word of the Day").font(GlassTypography.labelMedium).foregroundColor(KanjiJourneyTheme.coinGold)
+                        Text("Word of the Day").font(GlassTypography.labelMedium).foregroundColor(KanjiJourneyTheme.accent)
                         Text(wotd.reading).font(GlassTypography.bodySmall).foregroundColor(GlassColors.textSecondary)
                         Text(wotd.primaryMeaning).font(GlassTypography.bodyMedium).foregroundColor(GlassColors.textPrimary)
                     }
                     Spacer()
-                    KanjiText(text: wotd.kanjiForm, font: .system(size: 40, weight: .bold))
+                    KanjiText(text: wotd.kanjiForm, font: GlassTypography.kanji(44), color: GlassColors.textPrimary)
                 }
                 .padding(16)
             }
@@ -613,9 +613,9 @@ private struct HomeViewBody: View {
         DisclosureGroup(isExpanded: $isReferenceExpanded) {
             VStack(alignment: .leading, spacing: 8) {
                 Button(action: { navigateTo(.flashcards) }) {
-                    GlassCard(borderColor: KanjiJourneyTheme.coinGold.opacity(0.28)) {
+                    GlassCard {
                         Text(state.flashcardDeckCount > 0 ? "Flashcards (\(state.flashcardDeckCount))" : "Flashcards")
-                            .font(GlassTypography.labelLarge).foregroundColor(KanjiJourneyTheme.coinGold).frame(maxWidth: .infinity).frame(height: 48)
+                            .font(GlassTypography.labelLarge).foregroundColor(GlassColors.textPrimary).frame(maxWidth: .infinity).frame(height: 48)
                     }
                 }
                 mainTabSelector(state: state)
@@ -658,7 +658,7 @@ private struct HomeViewBody: View {
                 ForEach(KanjiSortMode.allCases, id: \.self) { mode in
                     let isSelected = mode == state.kanjiSortMode
                     Button(action: { viewModel.selectSortMode(mode) }) {
-                        GlassChip(selected: isSelected, selectedColor: KanjiJourneyTheme.coinGold) {
+                        GlassChip(selected: isSelected, selectedColor: KanjiJourneyTheme.accent) {
                             Text(mode.rawValue).font(GlassTypography.labelSmall)
                                 .foregroundColor(isSelected ? GlassColors.textPrimary : GlassColors.textMuted)
                         }

@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.135 — 2026-12-18
+
+- iPad and iPhone, after looking at the 1.4.132-133 simulator pictures: gold now marks J Coins only (XP, Premium, "Upgrade to unlock" and Word of the Day use the accent; Achievements and Reference > Flashcards are plain ink cards like Progress); the Word of the Day kanji is in Klee One; selected filter chips on Home, Study and Collect use the accent; the Collect tab's two buttons have 4-point corners instead of capsules. BUG-038 verified (pictures show). Not on TestFlight yet.
+
 ## 1.4.134 — 2026-12-18
 
 - iPad and iPhone: game rounds no longer skip their first question (BUG-039). Starting a session already shows question 1; the Recognition, Vocabulary, Kana, Radical Recognition and Radical Builder screens then asked for the next one. Found by the rewritten unit tests, which now compile and run (19 of 20 passed before this fix). Not on TestFlight yet. Web and Android unchanged.

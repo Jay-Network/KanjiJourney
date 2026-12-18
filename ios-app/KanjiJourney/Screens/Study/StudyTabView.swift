@@ -142,7 +142,7 @@ private struct StudyTabViewContent: View {
                     HStack(spacing: 8) {
                         ForEach(KanaFilter.allCases, id: \.self) { filter in
                             let isSelected = filter == state.kanaFilter
-                            GlassChip(selected: isSelected, selectedColor: Color(hex: 0xE91E63)) {
+                            GlassChip(selected: isSelected, selectedColor: KanjiJourneyTheme.accent) {
                                 Text(filter.rawValue)
                                     .font(GlassTypography.labelLarge)
                                     .foregroundColor(isSelected ? GlassColors.textPrimary : GlassColors.textSecondary)

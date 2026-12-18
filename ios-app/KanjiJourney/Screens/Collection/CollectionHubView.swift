@@ -50,6 +50,7 @@ private struct CollectionHubContent: View {
                             .frame(height: 44)
                     }
                     .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.roundedRectangle(radius: 4))
                     .tint(KanjiJourneyTheme.wash)
 
                     Button(action: { navigateTo(.collection) }) {
@@ -60,6 +61,7 @@ private struct CollectionHubContent: View {
                             .frame(height: 44)
                     }
                     .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.roundedRectangle(radius: 4))
                     .tint(KanjiJourneyTheme.accent)
                 }
                 .padding(.bottom, 4)
@@ -106,7 +108,7 @@ private struct CollectionHubContent: View {
                 ForEach(KanjiSortMode.allCases, id: \.self) { mode in
                     let isSelected = mode == state.kanjiSortMode
                     Button(action: { viewModel.selectSortMode(mode) }) {
-                        GlassChip(selected: isSelected, selectedColor: KanjiJourneyTheme.tertiary) {
+                        GlassChip(selected: isSelected, selectedColor: KanjiJourneyTheme.accent) {
                             Text(mode.rawValue)
                                 .font(GlassTypography.labelSmall)
                                 .foregroundColor(isSelected ? GlassColors.textPrimary : GlassColors.textSecondary)
