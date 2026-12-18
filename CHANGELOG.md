@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.121 — 2026-12-18
+
+- Web 0.27.0: one main collection per player. A kanji is one kanji in every set: it shows at its best level wherever it appears, Home counts it once, and the battle deck offers every kanji the player caught. Android and iPad are unchanged in this release.
+
 ## 1.4.120 — 2026-12-18
 
 - Web 0.26.1: each practice set shows only to its own student, signed in with Google, and to the owner; guests and everyone else see N5 only. The set lists left the site and this repo for the sign-in hub (008_kanji_sets.sql, jayhub:110). Android and iPad are unchanged in this release.

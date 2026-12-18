@@ -4,7 +4,7 @@ import AlbumProgress from "@/components/album-progress";
 import { getKanjiByLevel } from "@/lib/data";
 
 const SETS = [
-  { id: "n5", name: "N5", total: getKanjiByLevel(5).length },
+  { id: "n5", name: "N5", literals: getKanjiByLevel(5).map(k => k.literal) },
 ];
 
 const activities = [

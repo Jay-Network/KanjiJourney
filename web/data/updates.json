@@ -1,4 +1,8 @@
 [
+  { "version": "0.27.0", "date": "2026-12-18", "items": [
+    "Your kanji are one collection: a kanji you catch in one set shows at the same level everywhere it appears.",
+    "Battle with any kanji you have caught, from any set."
+  ] },
   { "version": "0.26.1", "date": "2026-12-18", "items": [
     "A practice set from class shows only to its own student after signing in with Google. Everyone else plays N5."
   ] },

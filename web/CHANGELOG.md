@@ -1,5 +1,12 @@
 # KanjiJourney Web changelog
 
+## 0.27.0 — 2026-12-18
+
+- One main collection (Jay 12-18 13:04, TutoringJay bot via tutoringjay:0 dlg-ce4e9861: "we should keep their set separate and growing as we keep writing on JayBoard, but can't we have them grow their main KanjiJourney deck including those in their set?"). The practice set stays its own tab, private to its student. A kanji caught in it counts in the player's main collection: every set shows it at its best progress anywhere (lib/main-collection.ts, readMain), so a kanji caught in a practice set that is also in N5 shows as caught in N5 at the same level.
+- Home: XP, Kanji collected, Achievements and the per-set bars count each kanji once, from the main collection (before, a kanji in two sets counted twice).
+- Battle: your deck offers every kanji you caught, in any set; the rival's team still comes from the set tab you are on. After a battle each kanji's growth is saved to a set that holds it.
+- Live battles with real players move to 0.28.0.
+
 ## 0.26.1 — 2026-12-18
 
 - Practice sets are private (Jay 12-18 13:02 and 13:07, TutoringJay bot via tutoringjay:0 dlg-ce4e9861: "Make sure <student> doesn't see the other student's set, and vice versa. Only I see everyone's"; "<student> signs in and sees his set, period"). A set shows only to its student's own Google sign-in and to the owner; guests and everyone else see N5 only. No links or tokens.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { gainXp, growthText, questionFor, rarity, RARITIES, readCollection, train, xpForLevel,
+import { gainXp, growthText, questionFor, rarity, RARITIES, train, xpForLevel,
   type AlbumKanji, type Collection, type Question } from "@/lib/collection";
 import styles from "./album.module.css";
 import { LevelBadge, rarityStyle } from "./kanji-mark";
@@ -22,6 +22,7 @@ import { MILESTONE_KEY, owedDraws, pickRare, readUsed } from "@/lib/milestones";
 import { measureAll } from "@/lib/achievements";
 import { readMeasures } from "@/lib/measures";
 import { useSetChoice } from "./use-set-choice";
+import { ALBUM_PREFIX, readMain } from "@/lib/main-collection";
 import { usePrivateSets } from "./use-private-sets";
 
 type Set = { id: string; name: string; kanji: AlbumKanji[] };
@@ -95,7 +96,7 @@ function AlbumSet({ set }: { set: Set }) {
   useEffect(() => {
     function load() {
       try {
-        setCollection(readCollection(localStorage.getItem(key), set.kanji));
+        setCollection(readMain(localStorage, set.kanji));
         setSaveError("");
       } catch {
         setSaveError("Your saved album could not be opened. New catches will stay here for this visit.");
@@ -106,7 +107,7 @@ function AlbumSet({ set }: { set: Set }) {
       setReady(true);
     }
     load();
-    const sync = (event: StorageEvent) => { if ((event.key === key || event.key === statsKey) && !pending.current) load(); };
+    const sync = (event: StorageEvent) => { if ((event.key?.startsWith(ALBUM_PREFIX) || event.key === statsKey) && !pending.current) load(); };
     const synced = () => { if (!pending.current) load(); };
     window.addEventListener("storage", sync);
     window.addEventListener(SYNCED_EVENT, synced);
@@ -161,7 +162,7 @@ function AlbumSet({ set }: { set: Set }) {
 
   function save(literal: string, correct?: boolean, practiceXp = 0, guidedClean = false) {
     let current = collection;
-    try { current = { ...readCollection(localStorage.getItem(key), set.kanji), ...pending.current }; }
+    try { current = { ...readMain(localStorage, set.kanji), ...pending.current }; }
     catch { /* Keep this visit's progress if storage is unavailable. */ }
     const previous = current[literal] ?? { level: 1, xp: 0 };
     const earned = practiceXp ? gainXp(previous, practiceXp) : correct === undefined ? previous : train(previous, correct);

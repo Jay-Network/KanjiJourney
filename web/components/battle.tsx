@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { rarity, readCollection, xpForLevel, type Collection } from "@/lib/collection";
+import { rarity, xpForLevel, type Collection } from "@/lib/collection";
 import { checkSentence, sentenceStrike, SENTENCE_MAX, SENTENCE_SECONDS, type GradeAnswer } from "@/lib/sentence-battle";
 import { DECK_SIZE, MOVES, RIVALS, canUse, growDeck, newBattle, playerStrike, rivalBrush, rivalStrike, rivalTeam,
   rivalWantsBrush, rivalWrites,
@@ -16,6 +16,8 @@ import WritingPad from "./writing-pad";
 import { LevelBadge, rarityStyle } from "./kanji-mark";
 import styles from "./battle.module.css";
 import { useSetChoice } from "./use-set-choice";
+import { ALBUM_PREFIX, readMain } from "@/lib/main-collection";
+import type { AlbumKanji } from "@/lib/collection";
 import { usePrivateSets } from "./use-private-sets";
 
 // Battle mode v1 (Jay 12-16: "I need battle mode with decks"). The rules live in lib/battle.ts; this is the
@@ -51,6 +53,10 @@ export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
   const [setId, setSetId] = useSetChoice(sets.map(s => s.id), own[0]?.id);
   const [fighting, setFighting] = useState(false);
   const selected = sets.find(s => s.id === setId) ?? sets[0];
+  // One main collection (Jay 12-18 13:04): the deck comes from every kanji the player caught, in any set; each
+  // kanji's growth is saved to a set that holds it.
+  const pool = useMemo(() => [...new Map(sets.flatMap(s => s.kanji).map(k => [k.literal, k])).values()], [sets]);
+  const home = useMemo(() => new Map(sets.flatMap(s => s.kanji.map(k => [k.literal, s.id] as const)).reverse()), [sets]);
   // Signed in: bring this player's album over first, so the deck is the one they built on any phone.
   const userId = useAuth().user?.id;
   useEffect(() => { if (userId) void syncAlbum(); }, [userId]);
@@ -61,7 +67,7 @@ export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
         {sets.map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
           onClick={() => setSetId(s.id)}>{s.name}</button>)}
       </div>}
-      <BattleSet key={setId} set={selected} onFighting={setFighting} />
+      <BattleSet key={setId} set={selected} pool={pool} home={home} onFighting={setFighting} />
     </div>
   </main>;
 }
@@ -105,8 +111,9 @@ function Lines({ lines }: { lines: Line[] }) {
   </div>;
 }
 
-function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolean) => void }) {
-  const key = `kanjijourney-album-v1:${set.id}`;
+function BattleSet({ set, pool, home, onFighting }: {
+  set: AlbumSet; pool: AlbumKanji[]; home: Map<string, string>; onFighting: (on: boolean) => void;
+}) {
   const [collection, setCollection] = useState<Collection>({});
   const [ready, setReady] = useState(false);
   const [deck, setDeck] = useState<string[] | null>(null);
@@ -124,23 +131,26 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
 
   useEffect(() => {
     function load() {
-      try { setCollection(readCollection(localStorage.getItem(key), set.kanji)); } catch { setCollection({}); }
+      try { setCollection(readMain(localStorage, pool)); } catch { setCollection({}); }
       setReady(true);
     }
     load();
-    const sync = (event: StorageEvent) => { if (event.key === key) load(); };
+    const sync = (event: StorageEvent) => { if (event.key?.startsWith(ALBUM_PREFIX)) load(); };
     window.addEventListener("storage", sync);
     window.addEventListener(SYNCED_EVENT, load);
     return () => { window.removeEventListener("storage", sync); window.removeEventListener(SYNCED_EVENT, load); };
-  }, [key, set.kanji]);
+  }, [pool]);
 
-  const byLiteral = useMemo(() => new Map(set.kanji.map(k => [k.literal, k])), [set.kanji]);
+  const byLiteral = useMemo(() => new Map(pool.map(k => [k.literal, k])), [pool]);
   // Brush strikes need stroke data (each side writes the other's kanji), so kanji without it stay out of both teams.
-  const usable = useMemo(() => set.kanji.filter(k => { const n = strokePaths(k.strokeSvg).length; return n > 0 && n <= 30; }), [set.kanji]);
-  const owned = useMemo(() => usable.filter(k => collection[k.literal])
+  const writable = (k: AlbumKanji) => { const n = strokePaths(k.strokeSvg).length; return n > 0 && n <= 30; };
+  // The rival's team comes from this set; your deck from every kanji you caught.
+  const usable = useMemo(() => set.kanji.filter(writable), [set.kanji]);
+  const mine = useMemo(() => pool.filter(writable), [pool]);
+  const owned = useMemo(() => mine.filter(k => collection[k.literal])
     .map(k => ({ kanji: k, level: collection[k.literal].level, kind: rarity(k), ...strength(collection[k.literal].level, rarity(k)) }))
-    .sort((a, b) => b.level - a.level || b.power - a.power || b.maxHp - a.maxHp), [usable, collection]);
-  const chosen = (deck ?? suggestDeck(usable, collection)).filter(literal => collection[literal]);
+    .sort((a, b) => b.level - a.level || b.power - a.power || b.maxHp - a.maxHp), [mine, collection]);
+  const chosen = (deck ?? suggestDeck(mine, collection)).filter(literal => collection[literal]);
   const rival = RIVALS.find(r => r.id === rivalId)!;
 
   const stepKey = game ? `${game.step.at}:${game.fight.turn}` : outcome ? "result" : "setup";
@@ -156,7 +166,7 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
   }
 
   function start() {
-    if (!validDeck(chosen, usable, collection)) return;
+    if (!validDeck(chosen, mine, collection)) return;
     const team = rivalTeam(usable, rival, chosen);
     if (!team.length) return;
     setOutcome(null);
@@ -206,10 +216,19 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
 
   function finish(current: Game, fight: Fight, lines: Line[]) {
     let before = collection;
-    try { before = readCollection(localStorage.getItem(key), set.kanji); } catch { /* keep this visit's album */ }
+    try { before = readMain(localStorage, pool); } catch { /* keep this visit's album */ }
     const after = growDeck(before, current.deck, fight.over!);
     let saved = true;
-    try { localStorage.setItem(key, JSON.stringify(after)); queueAlbumSync(); } catch { saved = false; }
+    try {
+      // Each grown kanji goes back to a set that holds it: this one if it can, else where it was caught.
+      for (const literal of current.deck) {
+        const storeKey = ALBUM_PREFIX + (set.kanji.some(k => k.literal === literal) ? set.id : home.get(literal) ?? set.id);
+        let store: Record<string, unknown> = {};
+        try { store = JSON.parse(localStorage.getItem(storeKey) ?? "{}") ?? {}; } catch { /* a broken store starts again */ }
+        localStorage.setItem(storeKey, JSON.stringify({ ...store, [literal]: after[literal] }));
+      }
+      queueAlbumSync();
+    } catch { saved = false; }
     setCollection(after);
     setOutcome({ result: fight.over!, rival: current.rival, deck: current.deck, turns: fight.turn, lines, before, after, saved });
     setGame(null);
@@ -435,7 +454,7 @@ function BattleSet({ set, onFighting }: { set: AlbumSet; onFighting: (on: boolea
       </div>
     </section>
     <div className={styles.startBar}>
-      <button type="button" className={styles.go} disabled={!validDeck(chosen, usable, collection)} onClick={start}>Start battle</button>
+      <button type="button" className={styles.go} disabled={!validDeck(chosen, mine, collection)} onClick={start}>Start battle</button>
     </div>
     <details className={styles.info}>
       <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="How battles work">i</summary>

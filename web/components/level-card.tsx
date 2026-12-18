@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { blobFromStorage } from "@/lib/album-sync";
+import { mainCollection } from "@/lib/main-collection";
 import { SYNCED_EVENT } from "@/lib/cloud";
 import { DAYS_KEY, levelProgress, localDay, nextTitle, readDays, streak, title, totalXp } from "@/lib/player";
 import { measureAll } from "@/lib/achievements";
@@ -14,8 +15,9 @@ type Card = { xp: number; kanji: number; streak: number; earned?: number; of?: n
 
 function read(): Card {
   const blob = blobFromStorage(localStorage);
-  const collections = Object.values(blob.sets).map(s => s.collection);
-  return { xp: totalXp(collections), kanji: collections.reduce((n, c) => n + Object.keys(c).length, 0),
+  // One main collection: a kanji caught in two sets counts once, at its best progress (Jay 12-18 13:04).
+  const collections = [mainCollection(Object.values(blob.sets).map(s => s.collection))];
+  return { xp: totalXp(collections), kanji: Object.keys(collections[0]).length,
     streak: streak(readDays(localStorage.getItem(DAYS_KEY)), localDay()), ...earned(),
     ...studySummary(readStudy(localStorage.getItem(STUDY_KEY)), localDay()), review: reviewCount(collections) };
 }
