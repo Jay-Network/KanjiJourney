@@ -476,7 +476,9 @@ private struct HomeViewBody: View {
                             .foregroundColor(GlassColors.textSecondary)
                     }
                 }
-                ProgressView(value: Double((state.profile?.xpProgress ?? 0)))
+                // xpProgress is negative at level 1 (shared level math starts level 1 at 50 XP), and iOS 26 draws a
+                // negative value as a spinner instead of a bar (BUG-040); the Learning Path bars clamp the same way.
+                ProgressView(value: Double(min(max(state.profile?.xpProgress ?? 0, 0), 1)))
                     .accessibilityLabel("Level progress")
                     .tint(GlassBrand.current)
                 if let nextName = state.nextTierName, let nextLevel = state.nextTierLevel {

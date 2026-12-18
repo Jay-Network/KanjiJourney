@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.137 — 2026-12-18
+
+- iPad: the Home level card shows its XP bar instead of a spinning loader (BUG-040; the level-1 progress value was negative and iOS 26 draws that as a spinner). Not on TestFlight yet (build 136 is in beta review). Web and Android unchanged.
+
 ## 1.4.136 — 2026-12-18
 
 - iPad build for TestFlight with the shared look (1.4.132-135) and the fixes found on the way: pictures back (BUG-038) and every game round starts at question 1 (BUG-039, verified: 20 of 20 unit tests pass, run 50391654616). DESIGN.md records the one-look status. Web and Android unchanged.
