@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: "KanjiJourney — Learn Kanji",
   description:
     "Practice kanji with quizzes, flashcards, vocabulary and kana. Free, no account needed.",
+  icons: {
+    icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({

@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.144 — 2026-12-18
+
+- Web 0.32.1: the 旅路 (tabiji) app icon on kanji.tutoringjay.com (home-screen icon, favicon, manifest). Android gets it in its own release.
+
 ## 1.4.143 — 2026-12-18
 
 - iPad and iPhone: the new KanjiJourney app icon (旅路, by jworks:81, approved by Jay 12-18 20:50) in every size of the app icon set, made from the kit's 1024 master (no transparency). The screens test now also keeps a picture of the simulator home screen with the icon. Not on TestFlight yet. Web and Android unchanged in this commit.

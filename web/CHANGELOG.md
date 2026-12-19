@@ -1,5 +1,8 @@
 # KanjiJourney Web changelog
 
+## 0.32.1 — 2026-12-18
+
+- App icon 旅路 (tabiji) from jworks:81's kit (Jay asked 18:19 for icons on every app, approved the set 20:50; dlg-4deb5478): apple-touch-icon (180), favicon (ico 16/32/48 and a 32 px png), web manifest (app/manifest.ts) with 192 and 512 icons and a 512 maskable one, display standalone, paper background. Replaces the default Next.js favicon; the site served no icon before.
 ## 0.32.0 — 2026-12-18
 
 - Word Decks (Jay 12-18 18:44: "prepare advanced decks for categories ... <student> and I want to learn physics terms. Especially quantum."): /decks lists them; Physics (149 words in 11 sections), Quantum physics (62 words in 6 sections), Math (143), Programming (144) and English grammar terms (150), plus six JDialogs interpreting fields (Semiconductors 88, Embedded systems and automation 67, Medicine: clinical 71, Medical devices and life science 50, Manufacturing, robotics, 3D printing 56, Business, board and finance 61), in two groups, basic to advanced, each word with its reading, English and level; terms, readings and levels checked by jdialogs:0, then reviewed by the physics tutor (tutoringjay:4). Practice 10 words at a time, Japanese first or English first (rows are direction-neutral, ready for EigoJourney). Each kanji in a word links to its own card (/kanji/<kanji>): meanings, readings, strokes, its school grade, how it is written, a link into the album and the deck words that use it. Home: a Word Decks row, and a small "More from Jay" row with Books and the Tuesday dinner (Boston J Lounge), Jay's community plan, rung 1.

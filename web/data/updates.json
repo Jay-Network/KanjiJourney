@@ -1,4 +1,7 @@
 [
+  { "version": "0.32.1", "date": "2026-12-18", "items": [
+    "A new app icon: 旅路 (tabiji, journey). Add KanjiJourney to your home screen to see it."
+  ] },
   { "version": "0.32.0", "date": "2026-12-18", "items": [
     "Word Decks: physics, quantum, math, programming and English grammar words, and the fields JDialogs interprets in, basic to advanced.",
     "Practise a deck Japanese first or English first, and tap any kanji in a word to meet it."
