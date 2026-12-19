@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.142 — 2026-12-18
+
+- Web 0.32.0: Word Decks, eleven decks checked by JDialogs: five TutoringJay subjects (Physics 149, Quantum physics 62, Math 143, Programming 144, English grammar terms 150 words) and six interpreting fields (semiconductors, embedded systems, clinical medicine, medical devices, manufacturing and robotics, business and finance), practised either way round; a card for every kanji; More from Jay links on Home. Android and iPad are unchanged in this release.
+
 ## 1.4.141 — 2026-12-18
 
 - Web 0.31.0: kanji follow the school grades, the way Japanese children learn them (Grade 1 to Grade 6, then Junior high); JLPT N5-N1 stays as an extra option. Android and iPad are unchanged in this release.

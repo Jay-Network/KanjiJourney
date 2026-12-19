@@ -1,0 +1,618 @@
+[
+{
+"subcategory": "Materials and physics",
+"term_ja": "半導体",
+"reading": "はんどうたい",
+"en": "semiconductor",
+"level": 1
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "導体",
+"reading": "どうたい",
+"en": "conductor",
+"level": 1
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "絶縁体",
+"reading": "ぜつえんたい",
+"en": "insulator",
+"level": 1
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "結晶",
+"reading": "けっしょう",
+"en": "crystal",
+"level": 1
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "単結晶",
+"reading": "たんけっしょう",
+"en": "single crystal",
+"level": 2
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "多結晶",
+"reading": "たけっしょう",
+"en": "polycrystal",
+"level": 2
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "不純物",
+"reading": "ふじゅんぶつ",
+"en": "impurity",
+"level": 1
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "不純物添加",
+"reading": "ふじゅんぶつてんか",
+"en": "doping",
+"level": 2
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "電子",
+"reading": "でんし",
+"en": "electron",
+"level": 1
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "正孔",
+"reading": "せいこう",
+"en": "hole (charge carrier)",
+"level": 2
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "禁制帯幅",
+"reading": "きんせいたいはば",
+"en": "band gap",
+"level": 3
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "価電子帯",
+"reading": "かでんしたい",
+"en": "valence band",
+"level": 3
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "伝導帯",
+"reading": "でんどうたい",
+"en": "conduction band",
+"level": 3
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "移動度",
+"reading": "いどうど",
+"en": "carrier mobility",
+"level": 3
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "化合物半導体",
+"reading": "かごうぶつはんどうたい",
+"en": "compound semiconductor",
+"level": 2
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "窒化ガリウム",
+"reading": "ちっかガリウム",
+"en": "gallium nitride",
+"level": 2
+},
+{
+"subcategory": "Materials and physics",
+"term_ja": "炭化ケイ素",
+"reading": "たんかケイそ",
+"en": "silicon carbide",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "前工程",
+"reading": "まえこうてい",
+"en": "front-end process",
+"level": 1
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "後工程",
+"reading": "あとこうてい",
+"en": "back-end process",
+"level": 1
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "工程",
+"reading": "こうてい",
+"en": "process step",
+"level": 1
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "製造装置",
+"reading": "せいぞうそうち",
+"en": "manufacturing equipment",
+"level": 1
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "洗浄",
+"reading": "せんじょう",
+"en": "cleaning",
+"level": 1
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "成膜",
+"reading": "せいまく",
+"en": "film deposition",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "薄膜",
+"reading": "はくまく",
+"en": "thin film",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "酸化膜",
+"reading": "さんかまく",
+"en": "oxide film",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "化学気相成長",
+"reading": "かがくきそうせいちょう",
+"en": "chemical vapor deposition",
+"level": 3
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "熱処理",
+"reading": "ねつしょり",
+"en": "heat treatment (annealing)",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "拡散",
+"reading": "かくさん",
+"en": "diffusion",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "イオン注入",
+"reading": "イオンちゅうにゅう",
+"en": "ion implantation",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "平坦化",
+"reading": "へいたんか",
+"en": "planarization",
+"level": 3
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "化学機械研磨",
+"reading": "かがくきかいけんま",
+"en": "chemical mechanical polishing",
+"level": 3
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "配線",
+"reading": "はいせん",
+"en": "wiring (interconnect)",
+"level": 1
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "微細化",
+"reading": "びさいか",
+"en": "scaling (miniaturization)",
+"level": 1
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "微細加工",
+"reading": "びさいかこう",
+"en": "microfabrication",
+"level": 2
+},
+{
+"subcategory": "Wafer process",
+"term_ja": "清浄度",
+"reading": "せいじょうど",
+"en": "cleanliness class",
+"level": 3
+},
+{
+"subcategory": "Lithography",
+"term_ja": "露光",
+"reading": "ろこう",
+"en": "exposure",
+"level": 1
+},
+{
+"subcategory": "Lithography",
+"term_ja": "露光装置",
+"reading": "ろこうそうち",
+"en": "lithography scanner",
+"level": 2
+},
+{
+"subcategory": "Lithography",
+"term_ja": "回路パターン",
+"reading": "かいろパターン",
+"en": "circuit pattern",
+"level": 1
+},
+{
+"subcategory": "Lithography",
+"term_ja": "線幅",
+"reading": "せんはば",
+"en": "line width",
+"level": 2
+},
+{
+"subcategory": "Lithography",
+"term_ja": "解像度",
+"reading": "かいぞうど",
+"en": "resolution",
+"level": 2
+},
+{
+"subcategory": "Lithography",
+"term_ja": "感光性樹脂",
+"reading": "かんこうせいじゅし",
+"en": "photoresist",
+"level": 3
+},
+{
+"subcategory": "Lithography",
+"term_ja": "極端紫外線",
+"reading": "きょくたんしがいせん",
+"en": "extreme ultraviolet (EUV)",
+"level": 3
+},
+{
+"subcategory": "Lithography",
+"term_ja": "重ね合わせ精度",
+"reading": "かさねあわせせいど",
+"en": "overlay accuracy",
+"level": 3
+},
+{
+"subcategory": "Devices",
+"term_ja": "集積回路",
+"reading": "しゅうせきかいろ",
+"en": "integrated circuit",
+"level": 1
+},
+{
+"subcategory": "Devices",
+"term_ja": "素子",
+"reading": "そし",
+"en": "device (element)",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "論理回路",
+"reading": "ろんりかいろ",
+"en": "logic circuit",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "電界効果トランジスタ",
+"reading": "でんかいこうかトランジスタ",
+"en": "field-effect transistor",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "閾値電圧",
+"reading": "しきいちでんあつ",
+"en": "threshold voltage",
+"level": 3
+},
+{
+"subcategory": "Devices",
+"term_ja": "漏れ電流",
+"reading": "もれでんりゅう",
+"en": "leakage current",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "消費電力",
+"reading": "しょうひでんりょく",
+"en": "power consumption",
+"level": 1
+},
+{
+"subcategory": "Devices",
+"term_ja": "耐圧",
+"reading": "たいあつ",
+"en": "breakdown voltage",
+"level": 3
+},
+{
+"subcategory": "Devices",
+"term_ja": "不揮発性メモリ",
+"reading": "ふきはつせいメモリ",
+"en": "non-volatile memory",
+"level": 3
+},
+{
+"subcategory": "Devices",
+"term_ja": "パワー半導体",
+"reading": "パワーはんどうたい",
+"en": "power semiconductor",
+"level": 1
+},
+{
+"subcategory": "Devices",
+"term_ja": "発光ダイオード",
+"reading": "はっこうダイオード",
+"en": "light-emitting diode",
+"level": 1
+},
+{
+"subcategory": "Devices",
+"term_ja": "受光素子",
+"reading": "じゅこうそし",
+"en": "photodetector",
+"level": 3
+},
+{
+"subcategory": "Devices",
+"term_ja": "撮像素子",
+"reading": "さつぞうそし",
+"en": "image sensor",
+"level": 2
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "実装",
+"reading": "じっそう",
+"en": "packaging (mounting)",
+"level": 1
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "基板",
+"reading": "きばん",
+"en": "substrate (board)",
+"level": 1
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "封止",
+"reading": "ふうし",
+"en": "encapsulation",
+"level": 3
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "接合",
+"reading": "せつごう",
+"en": "bonding (junction)",
+"level": 2
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "個片化",
+"reading": "こへんか",
+"en": "singulation (dicing)",
+"level": 3
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "積層",
+"reading": "せきそう",
+"en": "stacking",
+"level": 2
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "放熱",
+"reading": "ほうねつ",
+"en": "heat dissipation",
+"level": 2
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "熱抵抗",
+"reading": "ねつていこう",
+"en": "thermal resistance",
+"level": 3
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "検査",
+"reading": "けんさ",
+"en": "inspection",
+"level": 1
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "電気的特性",
+"reading": "でんきてきとくせい",
+"en": "electrical characteristics",
+"level": 2
+},
+{
+"subcategory": "Packaging and test",
+"term_ja": "信頼性試験",
+"reading": "しんらいせいしけん",
+"en": "reliability test",
+"level": 2
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "歩留まり",
+"reading": "ぶどまり",
+"en": "yield",
+"level": 1
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "不良品",
+"reading": "ふりょうひん",
+"en": "defective product",
+"level": 1
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "欠陥",
+"reading": "けっかん",
+"en": "defect",
+"level": 1
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "異物",
+"reading": "いぶつ",
+"en": "foreign particle",
+"level": 2
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "故障解析",
+"reading": "こしょうかいせき",
+"en": "failure analysis",
+"level": 2
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "品質管理",
+"reading": "ひんしつかんり",
+"en": "quality control",
+"level": 1
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "工程能力",
+"reading": "こうていのうりょく",
+"en": "process capability",
+"level": 3
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "統計的工程管理",
+"reading": "とうけいてきこうていかんり",
+"en": "statistical process control",
+"level": 3
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "寿命",
+"reading": "じゅみょう",
+"en": "lifetime",
+"level": 1
+},
+{
+"subcategory": "Quality and yield",
+"term_ja": "静電気放電",
+"reading": "せいでんきほうでん",
+"en": "electrostatic discharge",
+"level": 2
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "設計",
+"reading": "せっけい",
+"en": "design",
+"level": 1
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "試作",
+"reading": "しさく",
+"en": "prototype",
+"level": 1
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "量産",
+"reading": "りょうさん",
+"en": "mass production",
+"level": 1
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "受託製造",
+"reading": "じゅたくせいぞう",
+"en": "contract manufacturing (foundry)",
+"level": 2
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "設備投資",
+"reading": "せつびとうし",
+"en": "capital expenditure",
+"level": 1
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "稼働率",
+"reading": "かどうりつ",
+"en": "utilization rate",
+"level": 2
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "供給網",
+"reading": "きょうきゅうもう",
+"en": "supply chain",
+"level": 2
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "先端半導体",
+"reading": "せんたんはんどうたい",
+"en": "advanced semiconductors",
+"level": 1
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "補助金",
+"reading": "ほじょきん",
+"en": "subsidy",
+"level": 1
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "輸出規制",
+"reading": "ゆしゅつきせい",
+"en": "export controls",
+"level": 2
+},
+{
+"subcategory": "Industry and business",
+"term_ja": "経済安全保障",
+"reading": "けいざいあんぜんほしょう",
+"en": "economic security",
+"level": 3
+}
+]

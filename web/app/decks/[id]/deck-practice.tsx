@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from "react";
+import type { DeckRow } from "@/lib/decks";
+
+const LEVELS = [{ level: 0, name: "All" }, { level: 1, name: "Basic" }, { level: 2, name: "Intermediate" }, { level: 3, name: "Advanced" }];
+const ROUND = 10;
+
+type Round = { queue: DeckRow[]; done: number; total: number; shown: boolean };
+
+/** Practice cards for a deck, either way round: the Japanese word first (a tap shows its reading and meaning) or the
+ *  English first (a tap shows the Japanese and its reading). "Again" brings a card back at the end. */
+export default function DeckPractice({ rows }: { rows: DeckRow[] }) {
+  const [level, setLevel] = useState(0);
+  const [japaneseFirst, setJapaneseFirst] = useState(true);
+  const [round, setRound] = useState<Round | null>(null);
+
+  function start() {
+    const pool = rows.filter(r => !level || r.level === level);
+    const queue = [...pool].sort(() => Math.random() - 0.5).slice(0, ROUND);
+    setRound({ queue, done: 0, total: queue.length, shown: false });
+  }
+
+  function answer(again: boolean) {
+    if (!round) return;
+    const [card, ...rest] = round.queue;
+    setRound({ queue: again ? [...rest, card] : rest, done: round.done + (again ? 0 : 1), total: round.total, shown: false });
+  }
+
+  const card = round?.queue[0];
+  return <section aria-label="Practice" className="mt-6 border border-line bg-card p-5">
+    {!round && <>
+      <h2 className="font-semibold">Practice</h2>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Choose a level">
+        {LEVELS.map(l => <button key={l.level} type="button" aria-pressed={level === l.level} onClick={() => setLevel(l.level)}
+          className={`rounded-sm px-3 text-sm ${level === l.level ? "bg-accent text-card" : "border border-line text-muted"}`}>{l.name}</button>)}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Which side first">
+        {[true, false].map(ja => <button key={String(ja)} type="button" aria-pressed={japaneseFirst === ja} onClick={() => setJapaneseFirst(ja)}
+          className={`rounded-sm px-3 text-sm ${japaneseFirst === ja ? "bg-ink text-card" : "border border-line text-muted"}`}>{ja ? "Japanese first" : "English first"}</button>)}
+      </div>
+      <button type="button" onClick={start} className="mt-4 w-full rounded-sm bg-accent px-4 font-semibold text-card">
+        Practice {Math.min(ROUND, rows.filter(r => !level || r.level === level).length)} words
+      </button>
+    </>}
+    {round && card && <>
+      <p className="text-xs text-muted">{round.done} of {round.total}</p>
+      <progress className="level-bar mt-1 block h-1.5 w-full" max={round.total} value={round.done} aria-label={`${round.done} of ${round.total} words`} />
+      {japaneseFirst
+        ? <p lang="ja" className="font-kanji mt-6 text-center text-4xl leading-snug">{card.term_ja}</p>
+        : <p className="mt-6 text-center text-3xl leading-snug">{card.en}</p>}
+      {round.shown
+        ? <div className="mt-3 text-center">
+            {japaneseFirst
+              ? <><p lang="ja" className="text-lg text-muted">{card.reading}</p><p className="mt-1 text-lg">{card.en}</p></>
+              : <><p lang="ja" className="font-kanji text-3xl">{card.term_ja}</p><p lang="ja" className="mt-1 text-lg text-muted">{card.reading}</p></>}
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <button type="button" onClick={() => answer(true)} className="rounded-sm border border-line px-4">Again</button>
+              <button type="button" onClick={() => answer(false)} className="rounded-sm bg-accent px-4 font-semibold text-card">Got it</button>
+            </div>
+          </div>
+        : <button type="button" onClick={() => setRound({ ...round, shown: true })} className="mt-6 w-full rounded-sm border border-ink px-4">{japaneseFirst ? "Show reading and meaning" : "Show the Japanese"}</button>}
+    </>}
+    {round && !card && <div className="text-center">
+      <p className="font-semibold">Done: {round.total} words</p>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <button type="button" onClick={start} className="rounded-sm bg-accent px-4 font-semibold text-card">Another 10</button>
+        <button type="button" onClick={() => setRound(null)} className="rounded-sm border border-line px-4">Choose a level</button>
+      </div>
+    </div>}
+  </section>;
+}

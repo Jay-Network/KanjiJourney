@@ -1,0 +1,352 @@
+[
+{
+"subcategory": "Regulation",
+"term_ja": "医療機器",
+"reading": "いりょうきき",
+"en": "medical device",
+"level": 1
+},
+{
+"subcategory": "Regulation",
+"term_ja": "体外診断用医薬品",
+"reading": "たいがいしんだんよういやくひん",
+"en": "in vitro diagnostic",
+"level": 3
+},
+{
+"subcategory": "Regulation",
+"term_ja": "承認",
+"reading": "しょうにん",
+"en": "approval",
+"level": 1
+},
+{
+"subcategory": "Regulation",
+"term_ja": "認証",
+"reading": "にんしょう",
+"en": "certification",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "薬事申請",
+"reading": "やくじしんせい",
+"en": "regulatory submission",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "規制当局",
+"reading": "きせいとうきょく",
+"en": "regulatory authority",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "医薬品医療機器総合機構",
+"reading": "いやくひんいりょうききそうごうきこう",
+"en": "Pharmaceuticals and Medical Devices Agency (PMDA)",
+"level": 3
+},
+{
+"subcategory": "Regulation",
+"term_ja": "添付文書",
+"reading": "てんぷぶんしょ",
+"en": "package insert",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "使用目的",
+"reading": "しようもくてき",
+"en": "intended use",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "適応",
+"reading": "てきおう",
+"en": "indication",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "禁忌",
+"reading": "きんき",
+"en": "contraindication",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "クラス分類",
+"reading": "クラスぶんるい",
+"en": "device classification",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "市販後調査",
+"reading": "しはんごちょうさ",
+"en": "post-market surveillance",
+"level": 3
+},
+{
+"subcategory": "Regulation",
+"term_ja": "不具合報告",
+"reading": "ふぐあいほうこく",
+"en": "adverse incident report",
+"level": 2
+},
+{
+"subcategory": "Regulation",
+"term_ja": "回収",
+"reading": "かいしゅう",
+"en": "recall",
+"level": 1
+},
+{
+"subcategory": "Regulation",
+"term_ja": "製造販売業者",
+"reading": "せいぞうはんばいぎょうしゃ",
+"en": "marketing authorization holder",
+"level": 3
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "品質管理監督システム",
+"reading": "ひんしつかんりかんとくシステム",
+"en": "quality management system",
+"level": 3
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "設計管理",
+"reading": "せっけいかんり",
+"en": "design control",
+"level": 3
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "リスク管理",
+"reading": "リスクかんり",
+"en": "risk management",
+"level": 2
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "使用性",
+"reading": "しようせい",
+"en": "usability",
+"level": 3
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "使用性評価",
+"reading": "しようせいひょうか",
+"en": "usability evaluation",
+"level": 3
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "人間工学",
+"reading": "にんげんこうがく",
+"en": "human factors (ergonomics)",
+"level": 2
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "滅菌",
+"reading": "めっきん",
+"en": "sterilization",
+"level": 2
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "生体適合性",
+"reading": "せいたいてきごうせい",
+"en": "biocompatibility",
+"level": 3
+},
+{
+"subcategory": "Design and quality",
+"term_ja": "耐久性",
+"reading": "たいきゅうせい",
+"en": "durability",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "埋込み型",
+"reading": "うめこみがた",
+"en": "implantable",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "植込み型除細動器",
+"reading": "うえこみがたじょさいどうき",
+"en": "implantable cardioverter-defibrillator",
+"level": 3
+},
+{
+"subcategory": "Devices",
+"term_ja": "人工関節",
+"reading": "じんこうかんせつ",
+"en": "artificial joint",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "手術支援ロボット",
+"reading": "しゅじゅつしえんロボット",
+"en": "surgical robot",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "画像診断装置",
+"reading": "がぞうしんだんそうち",
+"en": "imaging system",
+"level": 2
+},
+{
+"subcategory": "Devices",
+"term_ja": "遠隔医療",
+"reading": "えんかくいりょう",
+"en": "telemedicine",
+"level": 2
+},
+{
+"subcategory": "Life science",
+"term_ja": "細胞",
+"reading": "さいぼう",
+"en": "cell",
+"level": 1
+},
+{
+"subcategory": "Life science",
+"term_ja": "遺伝子",
+"reading": "いでんし",
+"en": "gene",
+"level": 1
+},
+{
+"subcategory": "Life science",
+"term_ja": "遺伝子治療",
+"reading": "いでんしちりょう",
+"en": "gene therapy",
+"level": 2
+},
+{
+"subcategory": "Life science",
+"term_ja": "再生医療",
+"reading": "さいせいいりょう",
+"en": "regenerative medicine",
+"level": 2
+},
+{
+"subcategory": "Life science",
+"term_ja": "幹細胞",
+"reading": "かんさいぼう",
+"en": "stem cell",
+"level": 2
+},
+{
+"subcategory": "Life science",
+"term_ja": "人工多能性幹細胞",
+"reading": "じんこうたのうせいかんさいぼう",
+"en": "induced pluripotent stem cell",
+"level": 3
+},
+{
+"subcategory": "Life science",
+"term_ja": "抗体",
+"reading": "こうたい",
+"en": "antibody",
+"level": 1
+},
+{
+"subcategory": "Life science",
+"term_ja": "抗原",
+"reading": "こうげん",
+"en": "antigen",
+"level": 2
+},
+{
+"subcategory": "Life science",
+"term_ja": "免疫",
+"reading": "めんえき",
+"en": "immunity",
+"level": 1
+},
+{
+"subcategory": "Life science",
+"term_ja": "たんぱく質",
+"reading": "たんぱくしつ",
+"en": "protein",
+"level": 1
+},
+{
+"subcategory": "Life science",
+"term_ja": "酵素",
+"reading": "こうそ",
+"en": "enzyme",
+"level": 1
+},
+{
+"subcategory": "Life science",
+"term_ja": "受容体",
+"reading": "じゅようたい",
+"en": "receptor",
+"level": 2
+},
+{
+"subcategory": "Life science",
+"term_ja": "細胞培養",
+"reading": "さいぼうばいよう",
+"en": "cell culture",
+"level": 2
+},
+{
+"subcategory": "Life science",
+"term_ja": "配列解析",
+"reading": "はいれつかいせき",
+"en": "sequencing",
+"level": 3
+},
+{
+"subcategory": "Drug development",
+"term_ja": "創薬",
+"reading": "そうやく",
+"en": "drug discovery",
+"level": 2
+},
+{
+"subcategory": "Drug development",
+"term_ja": "前臨床試験",
+"reading": "ぜんりんしょうしけん",
+"en": "preclinical study",
+"level": 2
+},
+{
+"subcategory": "Drug development",
+"term_ja": "動物実験",
+"reading": "どうぶつじっけん",
+"en": "animal study",
+"level": 1
+},
+{
+"subcategory": "Drug development",
+"term_ja": "生物製剤",
+"reading": "せいぶつせいざい",
+"en": "biologic",
+"level": 3
+},
+{
+"subcategory": "Drug development",
+"term_ja": "後発医薬品",
+"reading": "こうはついやくひん",
+"en": "generic drug",
+"level": 2
+}
+]

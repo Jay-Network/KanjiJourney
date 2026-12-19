@@ -1,4 +1,7 @@
 [
+  { "version": "0.32.0", "date": "2026-12-18", "items": [
+    "Word Decks: physics, quantum physics, math, programming and English grammar words, and the fields JDialogs interprets in, basic to advanced, practised Japanese first or English first. Tap any kanji in a word to meet it."
+  ] },
   { "version": "0.31.0", "date": "2026-12-18", "items": [
     "Kanji now follow the school grades, the way Japanese children learn them: Grade 1 to Grade 6, then Junior high. JLPT N5 to N1 is still there as an extra option."
   ] },

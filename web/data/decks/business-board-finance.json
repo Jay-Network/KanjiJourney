@@ -1,0 +1,429 @@
+[
+{
+"subcategory": "Board and governance",
+"term_ja": "取締役会",
+"reading": "とりしまりやくかい",
+"en": "board of directors",
+"level": 1
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "取締役",
+"reading": "とりしまりやく",
+"en": "director",
+"level": 1
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "社外取締役",
+"reading": "しゃがいとりしまりやく",
+"en": "outside director",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "代表取締役",
+"reading": "だいひょうとりしまりやく",
+"en": "representative director",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "監査役",
+"reading": "かんさやく",
+"en": "corporate auditor",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "監査等委員会",
+"reading": "かんさとういいんかい",
+"en": "audit and supervisory committee",
+"level": 3
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "指名委員会",
+"reading": "しめいいいんかい",
+"en": "nominating committee",
+"level": 3
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "報酬委員会",
+"reading": "ほうしゅういいんかい",
+"en": "compensation committee",
+"level": 3
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "株主総会",
+"reading": "かぶぬしそうかい",
+"en": "shareholders' meeting",
+"level": 1
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "株主",
+"reading": "かぶぬし",
+"en": "shareholder",
+"level": 1
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "議決権",
+"reading": "ぎけつけん",
+"en": "voting right",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "決議",
+"reading": "けつぎ",
+"en": "resolution",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "議案",
+"reading": "ぎあん",
+"en": "agenda item",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "議事録",
+"reading": "ぎじろく",
+"en": "minutes",
+"level": 1
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "企業統治",
+"reading": "きぎょうとうち",
+"en": "corporate governance",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "内部統制",
+"reading": "ないぶとうせい",
+"en": "internal control",
+"level": 3
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "法令遵守",
+"reading": "ほうれいじゅんしゅ",
+"en": "compliance",
+"level": 2
+},
+{
+"subcategory": "Board and governance",
+"term_ja": "利益相反",
+"reading": "りえきそうはん",
+"en": "conflict of interest",
+"level": 3
+},
+{
+"subcategory": "Strategy",
+"term_ja": "経営戦略",
+"reading": "けいえいせんりゃく",
+"en": "management strategy",
+"level": 1
+},
+{
+"subcategory": "Strategy",
+"term_ja": "中期経営計画",
+"reading": "ちゅうきけいえいけいかく",
+"en": "mid-term management plan",
+"level": 2
+},
+{
+"subcategory": "Strategy",
+"term_ja": "事業",
+"reading": "じぎょう",
+"en": "business",
+"level": 1
+},
+{
+"subcategory": "Strategy",
+"term_ja": "事業部",
+"reading": "じぎょうぶ",
+"en": "business division",
+"level": 1
+},
+{
+"subcategory": "Strategy",
+"term_ja": "子会社",
+"reading": "こがいしゃ",
+"en": "subsidiary",
+"level": 1
+},
+{
+"subcategory": "Strategy",
+"term_ja": "合併",
+"reading": "がっぺい",
+"en": "merger",
+"level": 2
+},
+{
+"subcategory": "Strategy",
+"term_ja": "買収",
+"reading": "ばいしゅう",
+"en": "acquisition",
+"level": 2
+},
+{
+"subcategory": "Strategy",
+"term_ja": "提携",
+"reading": "ていけい",
+"en": "alliance",
+"level": 2
+},
+{
+"subcategory": "Results",
+"term_ja": "売上高",
+"reading": "うりあげだか",
+"en": "net sales (revenue)",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "営業利益",
+"reading": "えいぎょうりえき",
+"en": "operating profit",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "経常利益",
+"reading": "けいじょうりえき",
+"en": "ordinary profit",
+"level": 2
+},
+{
+"subcategory": "Results",
+"term_ja": "純利益",
+"reading": "じゅんりえき",
+"en": "net income",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "利益率",
+"reading": "りえきりつ",
+"en": "profit margin",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "業績",
+"reading": "ぎょうせき",
+"en": "business results",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "業績予想",
+"reading": "ぎょうせきよそう",
+"en": "earnings forecast",
+"level": 2
+},
+{
+"subcategory": "Results",
+"term_ja": "決算",
+"reading": "けっさん",
+"en": "financial results",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "四半期",
+"reading": "しはんき",
+"en": "quarter",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "前年同期比",
+"reading": "ぜんねんどうきひ",
+"en": "year on year",
+"level": 2
+},
+{
+"subcategory": "Results",
+"term_ja": "増収増益",
+"reading": "ぞうしゅうぞうえき",
+"en": "higher sales and profit",
+"level": 3
+},
+{
+"subcategory": "Results",
+"term_ja": "赤字",
+"reading": "あかじ",
+"en": "loss (in the red)",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "黒字",
+"reading": "くろじ",
+"en": "profit (in the black)",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "見通し",
+"reading": "みとおし",
+"en": "outlook",
+"level": 1
+},
+{
+"subcategory": "Results",
+"term_ja": "予算",
+"reading": "よさん",
+"en": "budget",
+"level": 1
+},
+{
+"subcategory": "Accounting",
+"term_ja": "貸借対照表",
+"reading": "たいしゃくたいしょうひょう",
+"en": "balance sheet",
+"level": 2
+},
+{
+"subcategory": "Accounting",
+"term_ja": "損益計算書",
+"reading": "そんえきけいさんしょ",
+"en": "income statement",
+"level": 2
+},
+{
+"subcategory": "Accounting",
+"term_ja": "資産",
+"reading": "しさん",
+"en": "assets",
+"level": 1
+},
+{
+"subcategory": "Accounting",
+"term_ja": "負債",
+"reading": "ふさい",
+"en": "liabilities",
+"level": 1
+},
+{
+"subcategory": "Accounting",
+"term_ja": "純資産",
+"reading": "じゅんしさん",
+"en": "net assets",
+"level": 2
+},
+{
+"subcategory": "Accounting",
+"term_ja": "自己資本比率",
+"reading": "じこしほんひりつ",
+"en": "equity ratio",
+"level": 3
+},
+{
+"subcategory": "Accounting",
+"term_ja": "減価償却",
+"reading": "げんかしょうきゃく",
+"en": "depreciation",
+"level": 2
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "株価",
+"reading": "かぶか",
+"en": "share price",
+"level": 1
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "時価総額",
+"reading": "じかそうがく",
+"en": "market capitalization",
+"level": 2
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "配当",
+"reading": "はいとう",
+"en": "dividend",
+"level": 1
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "自己株式取得",
+"reading": "じこかぶしきしゅとく",
+"en": "share buyback",
+"level": 3
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "資本コスト",
+"reading": "しほんコスト",
+"en": "cost of capital",
+"level": 3
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "資本効率",
+"reading": "しほんこうりつ",
+"en": "capital efficiency",
+"level": 3
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "自己資本利益率",
+"reading": "じこしほんりえきりつ",
+"en": "return on equity",
+"level": 3
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "為替",
+"reading": "かわせ",
+"en": "foreign exchange",
+"level": 1
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "円安",
+"reading": "えんやす",
+"en": "weak yen",
+"level": 1
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "投資家",
+"reading": "とうしか",
+"en": "investor",
+"level": 1
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "機関投資家",
+"reading": "きかんとうしか",
+"en": "institutional investor",
+"level": 2
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "有価証券報告書",
+"reading": "ゆうかしょうけんほうこくしょ",
+"en": "annual securities report",
+"level": 3
+},
+{
+"subcategory": "Markets and investors",
+"term_ja": "適時開示",
+"reading": "てきじかいじ",
+"en": "timely disclosure",
+"level": 3
+}
+]

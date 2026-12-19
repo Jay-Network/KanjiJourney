@@ -1,0 +1,1003 @@
+[
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "自然数",
+"reading": "しぜんすう",
+"en": "natural number",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "整数",
+"reading": "せいすう",
+"en": "integer",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "加法",
+"reading": "かほう",
+"en": "addition",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "減法",
+"reading": "げんぽう",
+"en": "subtraction",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "乗法",
+"reading": "じょうほう",
+"en": "multiplication",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "除法",
+"reading": "じょほう",
+"en": "division",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "和",
+"reading": "わ",
+"en": "sum",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "差",
+"reading": "さ",
+"en": "difference",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "積",
+"reading": "せき",
+"en": "product",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "商",
+"reading": "しょう",
+"en": "quotient",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "余り",
+"reading": "あまり",
+"en": "remainder",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "倍数",
+"reading": "ばいすう",
+"en": "multiple",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "約数",
+"reading": "やくすう",
+"en": "divisor",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "素数",
+"reading": "そすう",
+"en": "prime number",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "最大公約数",
+"reading": "さいだいこうやくすう",
+"en": "greatest common divisor",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "最小公倍数",
+"reading": "さいしょうこうばいすう",
+"en": "least common multiple",
+"level": 1
+},
+{
+"subcategory": "Arithmetic and numbers",
+"term_ja": "小数",
+"reading": "しょうすう",
+"en": "decimal",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "分数",
+"reading": "ぶんすう",
+"en": "fraction",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "分子",
+"reading": "ぶんし",
+"en": "numerator",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "分母",
+"reading": "ぶんぼ",
+"en": "denominator",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "仮分数",
+"reading": "かぶんすう",
+"en": "improper fraction",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "約分",
+"reading": "やくぶん",
+"en": "reducing a fraction",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "公分母",
+"reading": "こうぶんぼ",
+"en": "common denominator",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "比",
+"reading": "ひ",
+"en": "ratio",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "百分率",
+"reading": "ひゃくぶんりつ",
+"en": "percentage",
+"level": 1
+},
+{
+"subcategory": "Fractions, ratios and percent",
+"term_ja": "平均",
+"reading": "へいきん",
+"en": "average",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "直線",
+"reading": "ちょくせん",
+"en": "straight line",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "線分",
+"reading": "せんぶん",
+"en": "line segment",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "角",
+"reading": "かく",
+"en": "angle",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "直角",
+"reading": "ちょっかく",
+"en": "right angle",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "平行",
+"reading": "へいこう",
+"en": "parallel",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "垂直",
+"reading": "すいちょく",
+"en": "perpendicular",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "三角形",
+"reading": "さんかくけい",
+"en": "triangle",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "円",
+"reading": "えん",
+"en": "circle",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "半径",
+"reading": "はんけい",
+"en": "radius",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "直径",
+"reading": "ちょっけい",
+"en": "diameter",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "面積",
+"reading": "めんせき",
+"en": "area",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "体積",
+"reading": "たいせき",
+"en": "volume",
+"level": 1
+},
+{
+"subcategory": "Geometry",
+"term_ja": "円周率",
+"reading": "えんしゅうりつ",
+"en": "pi",
+"level": 1
+},
+{
+"subcategory": "Algebra",
+"term_ja": "負の数",
+"reading": "ふのかず",
+"en": "negative number",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "絶対値",
+"reading": "ぜったいち",
+"en": "absolute value",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "変数",
+"reading": "へんすう",
+"en": "variable",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "係数",
+"reading": "けいすう",
+"en": "coefficient",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "式",
+"reading": "しき",
+"en": "expression",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "方程式",
+"reading": "ほうていしき",
+"en": "equation",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "不等式",
+"reading": "ふとうしき",
+"en": "inequality",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "一次方程式",
+"reading": "いちじほうていしき",
+"en": "linear equation",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "連立方程式",
+"reading": "れんりつほうていしき",
+"en": "simultaneous equations",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "平方根",
+"reading": "へいほうこん",
+"en": "square root",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "指数",
+"reading": "しすう",
+"en": "exponent",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "展開",
+"reading": "てんかい",
+"en": "expansion",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "因数分解",
+"reading": "いんすうぶんかい",
+"en": "factorization",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "二次方程式",
+"reading": "にじほうていしき",
+"en": "quadratic equation",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "解の公式",
+"reading": "かいのこうしき",
+"en": "quadratic formula",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "判別式",
+"reading": "はんべつしき",
+"en": "discriminant",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "有理数",
+"reading": "ゆうりすう",
+"en": "rational number",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "無理数",
+"reading": "むりすう",
+"en": "irrational number",
+"level": 2
+},
+{
+"subcategory": "Algebra",
+"term_ja": "実数",
+"reading": "じっすう",
+"en": "real number",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "関数",
+"reading": "かんすう",
+"en": "function",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "座標",
+"reading": "ざひょう",
+"en": "coordinates",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "正比例",
+"reading": "せいひれい",
+"en": "direct proportion",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "反比例",
+"reading": "はんひれい",
+"en": "inverse proportion",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "傾き",
+"reading": "かたむき",
+"en": "slope",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "切片",
+"reading": "せっぺん",
+"en": "intercept",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "一次関数",
+"reading": "いちじかんすう",
+"en": "linear function",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "二次関数",
+"reading": "にじかんすう",
+"en": "quadratic function",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "放物線",
+"reading": "ほうぶつせん",
+"en": "parabola",
+"level": 2
+},
+{
+"subcategory": "Functions and graphs",
+"term_ja": "頂点",
+"reading": "ちょうてん",
+"en": "vertex",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "二等辺三角形",
+"reading": "にとうへんさんかくけい",
+"en": "isosceles triangle",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "正三角形",
+"reading": "せいさんかくけい",
+"en": "equilateral triangle",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "直角三角形",
+"reading": "ちょっかくさんかくけい",
+"en": "right triangle",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "平行四辺形",
+"reading": "へいこうしへんけい",
+"en": "parallelogram",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "多角形",
+"reading": "たかくけい",
+"en": "polygon",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "合同",
+"reading": "ごうどう",
+"en": "congruent",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "相似",
+"reading": "そうじ",
+"en": "similar (figures)",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "三平方の定理",
+"reading": "さんへいほうのていり",
+"en": "Pythagorean theorem",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "円周",
+"reading": "えんしゅう",
+"en": "circumference",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "接線",
+"reading": "せっせん",
+"en": "tangent line",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "角柱",
+"reading": "かくちゅう",
+"en": "prism",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "円柱",
+"reading": "えんちゅう",
+"en": "cylinder",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "円錐",
+"reading": "えんすい",
+"en": "cone",
+"level": 2
+},
+{
+"subcategory": "Geometry",
+"term_ja": "球",
+"reading": "きゅう",
+"en": "sphere",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "データ",
+"reading": "データ",
+"en": "data",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "中央値",
+"reading": "ちゅうおうち",
+"en": "median",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "最頻値",
+"reading": "さいひんち",
+"en": "mode",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "範囲",
+"reading": "はんい",
+"en": "range (of data)",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "ヒストグラム",
+"reading": "ヒストグラム",
+"en": "histogram",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "確率",
+"reading": "かくりつ",
+"en": "probability",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "標本",
+"reading": "ひょうほん",
+"en": "sample",
+"level": 2
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "母集団",
+"reading": "ぼしゅうだん",
+"en": "population (statistics)",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "集合",
+"reading": "しゅうごう",
+"en": "set",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "和集合",
+"reading": "わしゅうごう",
+"en": "union",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "共通部分",
+"reading": "きょうつうぶぶん",
+"en": "intersection",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "命題",
+"reading": "めいだい",
+"en": "proposition",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "証明",
+"reading": "しょうめい",
+"en": "proof",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "定理",
+"reading": "ていり",
+"en": "theorem",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "逆",
+"reading": "ぎゃく",
+"en": "converse",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "対偶",
+"reading": "たいぐう",
+"en": "contrapositive",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "必要条件",
+"reading": "ひつようじょうけん",
+"en": "necessary condition",
+"level": 2
+},
+{
+"subcategory": "Sets and logic",
+"term_ja": "十分条件",
+"reading": "じゅうぶんじょうけん",
+"en": "sufficient condition",
+"level": 2
+},
+{
+"subcategory": "Trigonometry",
+"term_ja": "正弦",
+"reading": "せいげん",
+"en": "sine",
+"level": 3
+},
+{
+"subcategory": "Trigonometry",
+"term_ja": "余弦",
+"reading": "よげん",
+"en": "cosine",
+"level": 3
+},
+{
+"subcategory": "Trigonometry",
+"term_ja": "正接",
+"reading": "せいせつ",
+"en": "tangent (trigonometry)",
+"level": 3
+},
+{
+"subcategory": "Trigonometry",
+"term_ja": "三角関数",
+"reading": "さんかくかんすう",
+"en": "trigonometric function",
+"level": 3
+},
+{
+"subcategory": "Trigonometry",
+"term_ja": "ラジアン",
+"reading": "ラジアン",
+"en": "radian",
+"level": 3
+},
+{
+"subcategory": "Trigonometry",
+"term_ja": "正弦定理",
+"reading": "せいげんていり",
+"en": "law of sines",
+"level": 3
+},
+{
+"subcategory": "Trigonometry",
+"term_ja": "余弦定理",
+"reading": "よげんていり",
+"en": "law of cosines",
+"level": 3
+},
+{
+"subcategory": "Advanced functions",
+"term_ja": "複素数",
+"reading": "ふくそすう",
+"en": "complex number",
+"level": 3
+},
+{
+"subcategory": "Advanced functions",
+"term_ja": "虚数単位",
+"reading": "きょすうたんい",
+"en": "imaginary unit",
+"level": 3
+},
+{
+"subcategory": "Advanced functions",
+"term_ja": "指数関数",
+"reading": "しすうかんすう",
+"en": "exponential function",
+"level": 3
+},
+{
+"subcategory": "Advanced functions",
+"term_ja": "対数",
+"reading": "たいすう",
+"en": "logarithm",
+"level": 3
+},
+{
+"subcategory": "Advanced functions",
+"term_ja": "対数関数",
+"reading": "たいすうかんすう",
+"en": "logarithmic function",
+"level": 3
+},
+{
+"subcategory": "Advanced functions",
+"term_ja": "逆関数",
+"reading": "ぎゃくかんすう",
+"en": "inverse function",
+"level": 3
+},
+{
+"subcategory": "Sequences",
+"term_ja": "数列",
+"reading": "すうれつ",
+"en": "sequence",
+"level": 3
+},
+{
+"subcategory": "Sequences",
+"term_ja": "等差数列",
+"reading": "とうさすうれつ",
+"en": "arithmetic sequence",
+"level": 3
+},
+{
+"subcategory": "Sequences",
+"term_ja": "等比数列",
+"reading": "とうひすうれつ",
+"en": "geometric sequence",
+"level": 3
+},
+{
+"subcategory": "Sequences",
+"term_ja": "級数",
+"reading": "きゅうすう",
+"en": "series",
+"level": 3
+},
+{
+"subcategory": "Sequences",
+"term_ja": "漸化式",
+"reading": "ぜんかしき",
+"en": "recurrence relation",
+"level": 3
+},
+{
+"subcategory": "Sequences",
+"term_ja": "数学的帰納法",
+"reading": "すうがくてききのうほう",
+"en": "mathematical induction",
+"level": 3
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "順列",
+"reading": "じゅんれつ",
+"en": "permutation",
+"level": 3
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "組合せ",
+"reading": "くみあわせ",
+"en": "combination",
+"level": 3
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "期待値",
+"reading": "きたいち",
+"en": "expected value",
+"level": 3
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "分散",
+"reading": "ぶんさん",
+"en": "variance",
+"level": 3
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "標準偏差",
+"reading": "ひょうじゅんへんさ",
+"en": "standard deviation",
+"level": 3
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "正規分布",
+"reading": "せいきぶんぷ",
+"en": "normal distribution",
+"level": 3
+},
+{
+"subcategory": "Statistics and probability",
+"term_ja": "相関",
+"reading": "そうかん",
+"en": "correlation",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "極限",
+"reading": "きょくげん",
+"en": "limit",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "収束",
+"reading": "しゅうそく",
+"en": "convergence",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "発散",
+"reading": "はっさん",
+"en": "divergence",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "導関数",
+"reading": "どうかんすう",
+"en": "derivative",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "微分",
+"reading": "びぶん",
+"en": "differentiation",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "極値",
+"reading": "きょくち",
+"en": "extreme value",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "積分",
+"reading": "せきぶん",
+"en": "integral",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "不定積分",
+"reading": "ふていせきぶん",
+"en": "indefinite integral",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "定積分",
+"reading": "ていせきぶん",
+"en": "definite integral",
+"level": 3
+},
+{
+"subcategory": "Calculus",
+"term_ja": "微分方程式",
+"reading": "びぶんほうていしき",
+"en": "differential equation",
+"level": 3
+},
+{
+"subcategory": "Vectors and matrices",
+"term_ja": "ベクトル",
+"reading": "ベクトル",
+"en": "vector",
+"level": 3
+},
+{
+"subcategory": "Vectors and matrices",
+"term_ja": "内積",
+"reading": "ないせき",
+"en": "inner product (dot product)",
+"level": 3
+},
+{
+"subcategory": "Vectors and matrices",
+"term_ja": "行列",
+"reading": "ぎょうれつ",
+"en": "matrix",
+"level": 3
+},
+{
+"subcategory": "Vectors and matrices",
+"term_ja": "行列式",
+"reading": "ぎょうれつしき",
+"en": "determinant",
+"level": 3
+},
+{
+"subcategory": "Vectors and matrices",
+"term_ja": "逆行列",
+"reading": "ぎゃくぎょうれつ",
+"en": "inverse matrix",
+"level": 3
+},
+{
+"subcategory": "Vectors and matrices",
+"term_ja": "固有値",
+"reading": "こゆうち",
+"en": "eigenvalue",
+"level": 3
+},
+{
+"subcategory": "Vectors and matrices",
+"term_ja": "固有ベクトル",
+"reading": "こゆうベクトル",
+"en": "eigenvector",
+"level": 3
+}
+]

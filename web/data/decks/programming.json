@@ -1,0 +1,1010 @@
+[
+{
+"subcategory": "Basics",
+"term_ja": "プログラム",
+"reading": "プログラム",
+"en": "program",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "プログラミング言語",
+"reading": "プログラミングげんご",
+"en": "programming language",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "ソースコード",
+"reading": "ソースコード",
+"en": "source code",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "変数",
+"reading": "へんすう",
+"en": "variable",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "定数",
+"reading": "ていすう",
+"en": "constant",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "値",
+"reading": "あたい",
+"en": "value",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "代入",
+"reading": "だいにゅう",
+"en": "assignment",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "データ型",
+"reading": "データがた",
+"en": "data type",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "整数",
+"reading": "せいすう",
+"en": "integer",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "浮動小数点数",
+"reading": "ふどうしょうすうてんすう",
+"en": "floating-point number",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "文字列",
+"reading": "もじれつ",
+"en": "string",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "真偽値",
+"reading": "しんぎち",
+"en": "Boolean value",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "演算子",
+"reading": "えんざんし",
+"en": "operator",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "式",
+"reading": "しき",
+"en": "expression",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "文",
+"reading": "ぶん",
+"en": "statement",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "コメント",
+"reading": "コメント",
+"en": "comment",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "入力",
+"reading": "にゅうりょく",
+"en": "input",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "出力",
+"reading": "しゅつりょく",
+"en": "output",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "構文",
+"reading": "こうぶん",
+"en": "syntax",
+"level": 1
+},
+{
+"subcategory": "Basics",
+"term_ja": "予約語",
+"reading": "よやくご",
+"en": "reserved word",
+"level": 2
+},
+{
+"subcategory": "Control flow",
+"term_ja": "条件",
+"reading": "じょうけん",
+"en": "condition",
+"level": 1
+},
+{
+"subcategory": "Control flow",
+"term_ja": "条件分岐",
+"reading": "じょうけんぶんき",
+"en": "conditional branch",
+"level": 1
+},
+{
+"subcategory": "Control flow",
+"term_ja": "比較演算子",
+"reading": "ひかくえんざんし",
+"en": "comparison operator",
+"level": 2
+},
+{
+"subcategory": "Control flow",
+"term_ja": "論理演算子",
+"reading": "ろんりえんざんし",
+"en": "logical operator",
+"level": 2
+},
+{
+"subcategory": "Control flow",
+"term_ja": "ループ",
+"reading": "ループ",
+"en": "loop",
+"level": 1
+},
+{
+"subcategory": "Control flow",
+"term_ja": "反復",
+"reading": "はんぷく",
+"en": "iteration",
+"level": 2
+},
+{
+"subcategory": "Control flow",
+"term_ja": "入れ子ループ",
+"reading": "いれこループ",
+"en": "nested loop",
+"level": 2
+},
+{
+"subcategory": "Control flow",
+"term_ja": "無限ループ",
+"reading": "むげんループ",
+"en": "infinite loop",
+"level": 1
+},
+{
+"subcategory": "Control flow",
+"term_ja": "添字",
+"reading": "そえじ",
+"en": "index",
+"level": 2
+},
+{
+"subcategory": "Control flow",
+"term_ja": "カウンタ",
+"reading": "カウンタ",
+"en": "counter",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "関数",
+"reading": "かんすう",
+"en": "function",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "引数",
+"reading": "ひきすう",
+"en": "argument",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "仮引数",
+"reading": "かりひきすう",
+"en": "parameter",
+"level": 2
+},
+{
+"subcategory": "Functions",
+"term_ja": "戻り値",
+"reading": "もどりち",
+"en": "return value",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "関数呼び出し",
+"reading": "かんすうよびだし",
+"en": "function call",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "スコープ",
+"reading": "スコープ",
+"en": "scope",
+"level": 2
+},
+{
+"subcategory": "Functions",
+"term_ja": "ローカル変数",
+"reading": "ローカルへんすう",
+"en": "local variable",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "グローバル変数",
+"reading": "グローバルへんすう",
+"en": "global variable",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "再帰",
+"reading": "さいき",
+"en": "recursion",
+"level": 2
+},
+{
+"subcategory": "Functions",
+"term_ja": "停止条件",
+"reading": "ていしじょうけん",
+"en": "base case",
+"level": 2
+},
+{
+"subcategory": "Functions",
+"term_ja": "副作用",
+"reading": "ふくさよう",
+"en": "side effect",
+"level": 2
+},
+{
+"subcategory": "Functions",
+"term_ja": "モジュール",
+"reading": "モジュール",
+"en": "module",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "ライブラリ",
+"reading": "ライブラリ",
+"en": "library",
+"level": 1
+},
+{
+"subcategory": "Functions",
+"term_ja": "インポート",
+"reading": "インポート",
+"en": "import",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "配列",
+"reading": "はいれつ",
+"en": "array",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "リスト",
+"reading": "リスト",
+"en": "list",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "要素",
+"reading": "ようそ",
+"en": "element",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "辞書型",
+"reading": "じしょがた",
+"en": "dictionary",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "キー",
+"reading": "キー",
+"en": "key",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "集合",
+"reading": "しゅうごう",
+"en": "set",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "タプル",
+"reading": "タプル",
+"en": "tuple",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "可変",
+"reading": "かへん",
+"en": "mutable",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "不変",
+"reading": "ふへん",
+"en": "immutable",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "スタック",
+"reading": "スタック",
+"en": "stack",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "キュー",
+"reading": "キュー",
+"en": "queue",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "連結リスト",
+"reading": "れんけつリスト",
+"en": "linked list",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "木構造",
+"reading": "きこうぞう",
+"en": "tree",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "二分木",
+"reading": "にぶんぎ",
+"en": "binary tree",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "ノード",
+"reading": "ノード",
+"en": "node",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "根",
+"reading": "ね",
+"en": "root",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "グラフ",
+"reading": "グラフ",
+"en": "graph",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "エッジ",
+"reading": "エッジ",
+"en": "edge",
+"level": 1
+},
+{
+"subcategory": "Data structures",
+"term_ja": "ハッシュテーブル",
+"reading": "ハッシュテーブル",
+"en": "hash table",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "ハッシュ関数",
+"reading": "ハッシュかんすう",
+"en": "hash function",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "衝突",
+"reading": "しょうとつ",
+"en": "collision",
+"level": 2
+},
+{
+"subcategory": "Data structures",
+"term_ja": "優先度付きキュー",
+"reading": "ゆうせんどつきキュー",
+"en": "priority queue",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "アルゴリズム",
+"reading": "アルゴリズム",
+"en": "algorithm",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "探索",
+"reading": "たんさく",
+"en": "search",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "線形探索",
+"reading": "せんけいたんさく",
+"en": "linear search",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "二分探索",
+"reading": "にぶんたんさく",
+"en": "binary search",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "ソート",
+"reading": "ソート",
+"en": "sorting",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "選択ソート",
+"reading": "せんたくソート",
+"en": "selection sort",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "マージソート",
+"reading": "マージソート",
+"en": "merge sort",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "クイックソート",
+"reading": "クイックソート",
+"en": "quicksort",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "時間計算量",
+"reading": "じかんけいさんりょう",
+"en": "time complexity",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "空間計算量",
+"reading": "くうかんけいさんりょう",
+"en": "space complexity",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "O記法",
+"reading": "オーきほう",
+"en": "Big-O notation",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "最悪の場合",
+"reading": "さいあくのばあい",
+"en": "worst case",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "平均的な場合",
+"reading": "へいきんてきなばあい",
+"en": "average case",
+"level": 1
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "貪欲法",
+"reading": "どんよくほう",
+"en": "greedy algorithm",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "分割統治法",
+"reading": "ぶんかつとうちほう",
+"en": "divide and conquer",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "動的計画法",
+"reading": "どうてきけいかくほう",
+"en": "dynamic programming",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "幅優先探索",
+"reading": "はばゆうせんたんさく",
+"en": "breadth-first search",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "深さ優先探索",
+"reading": "ふかゆうせんたんさく",
+"en": "depth-first search",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "最短経路",
+"reading": "さいたんけいろ",
+"en": "shortest path",
+"level": 2
+},
+{
+"subcategory": "Algorithms",
+"term_ja": "バックトラッキング",
+"reading": "バックトラッキング",
+"en": "backtracking",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "オブジェクト",
+"reading": "オブジェクト",
+"en": "object",
+"level": 1
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "クラス",
+"reading": "クラス",
+"en": "class",
+"level": 1
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "インスタンス",
+"reading": "インスタンス",
+"en": "instance",
+"level": 1
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "属性",
+"reading": "ぞくせい",
+"en": "attribute",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "メソッド",
+"reading": "メソッド",
+"en": "method",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "コンストラクタ",
+"reading": "コンストラクタ",
+"en": "constructor",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "継承",
+"reading": "けいしょう",
+"en": "inheritance",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "カプセル化",
+"reading": "カプセルか",
+"en": "encapsulation",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "ポリモーフィズム",
+"reading": "ポリモーフィズム",
+"en": "polymorphism",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "インターフェース",
+"reading": "インターフェース",
+"en": "interface",
+"level": 2
+},
+{
+"subcategory": "Object-oriented programming",
+"term_ja": "抽象化",
+"reading": "ちゅうしょうか",
+"en": "abstraction",
+"level": 2
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "バグ",
+"reading": "バグ",
+"en": "bug",
+"level": 1
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "デバッグ",
+"reading": "デバッグ",
+"en": "debugging",
+"level": 1
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "エラーメッセージ",
+"reading": "エラーメッセージ",
+"en": "error message",
+"level": 1
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "構文エラー",
+"reading": "こうぶんエラー",
+"en": "syntax error",
+"level": 1
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "実行時エラー",
+"reading": "じっこうじエラー",
+"en": "runtime error",
+"level": 1
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "例外",
+"reading": "れいがい",
+"en": "exception",
+"level": 2
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "例外処理",
+"reading": "れいがいしょり",
+"en": "exception handling",
+"level": 2
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "テストケース",
+"reading": "テストケース",
+"en": "test case",
+"level": 1
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "単体テスト",
+"reading": "たんたいテスト",
+"en": "unit test",
+"level": 2
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "エッジケース",
+"reading": "エッジケース",
+"en": "edge case",
+"level": 2
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "リファクタリング",
+"reading": "リファクタリング",
+"en": "refactoring",
+"level": 2
+},
+{
+"subcategory": "Errors and testing",
+"term_ja": "バージョン管理",
+"reading": "バージョンかんり",
+"en": "version control",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "コンパイラ",
+"reading": "コンパイラ",
+"en": "compiler",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "インタプリタ",
+"reading": "インタプリタ",
+"en": "interpreter",
+"level": 2
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "メモリ",
+"reading": "メモリ",
+"en": "memory",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "参照",
+"reading": "さんしょう",
+"en": "reference",
+"level": 2
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "ガベージコレクション",
+"reading": "ガベージコレクション",
+"en": "garbage collection",
+"level": 2
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "二進数",
+"reading": "にしんすう",
+"en": "binary number",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "ビット",
+"reading": "ビット",
+"en": "bit",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "バイト",
+"reading": "バイト",
+"en": "byte",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "ファイル",
+"reading": "ファイル",
+"en": "file",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "オペレーティングシステム",
+"reading": "オペレーティングシステム",
+"en": "operating system",
+"level": 1
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "プロセス",
+"reading": "プロセス",
+"en": "process",
+"level": 2
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "スレッド",
+"reading": "スレッド",
+"en": "thread",
+"level": 2
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "並行性",
+"reading": "へいこうせい",
+"en": "concurrency",
+"level": 3
+},
+{
+"subcategory": "Systems and memory",
+"term_ja": "並列処理",
+"reading": "へいれつしょり",
+"en": "parallel processing",
+"level": 2
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "ネットワーク",
+"reading": "ネットワーク",
+"en": "network",
+"level": 1
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "サーバ",
+"reading": "サーバ",
+"en": "server",
+"level": 1
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "クライアント",
+"reading": "クライアント",
+"en": "client",
+"level": 1
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "データベース",
+"reading": "データベース",
+"en": "database",
+"level": 1
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "クエリ",
+"reading": "クエリ",
+"en": "query",
+"level": 2
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "テーブル",
+"reading": "テーブル",
+"en": "table",
+"level": 2
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "API",
+"reading": "エーピーアイ",
+"en": "API",
+"level": 2
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "暗号化",
+"reading": "あんごうか",
+"en": "encryption",
+"level": 1
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "認証",
+"reading": "にんしょう",
+"en": "authentication",
+"level": 1
+},
+{
+"subcategory": "Networks and databases",
+"term_ja": "キャッシュ",
+"reading": "キャッシュ",
+"en": "cache",
+"level": 1
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "抽象データ型",
+"reading": "ちゅうしょうデータがた",
+"en": "abstract data type",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "ならし解析",
+"reading": "ならしかいせき",
+"en": "amortized analysis",
+"level": 3
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "負荷率",
+"reading": "ふかりつ",
+"en": "load factor",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "確率的アルゴリズム",
+"reading": "かくりつてきアルゴリズム",
+"en": "probabilistic algorithm",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "分散システム",
+"reading": "ぶんさんシステム",
+"en": "distributed system",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "計算可能性",
+"reading": "けいさんかのうせい",
+"en": "computability",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "停止問題",
+"reading": "ていしもんだい",
+"en": "halting problem",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "NP完全",
+"reading": "エヌピーかんぜん",
+"en": "NP-complete",
+"level": 3
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "有限オートマトン",
+"reading": "ゆうげんオートマトン",
+"en": "finite automaton",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "正規表現",
+"reading": "せいきひょうげん",
+"en": "regular expression",
+"level": 2
+},
+{
+"subcategory": "Advanced theory",
+"term_ja": "型推論",
+"reading": "かたすいろん",
+"en": "type inference",
+"level": 3
+}
+]

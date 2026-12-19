@@ -1,0 +1,471 @@
+[
+{
+"subcategory": "Embedded basics",
+"term_ja": "組込みシステム",
+"reading": "くみこみシステム",
+"en": "embedded system",
+"level": 1
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "制御",
+"reading": "せいぎょ",
+"en": "control",
+"level": 1
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "制御装置",
+"reading": "せいぎょそうち",
+"en": "controller",
+"level": 1
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "演算",
+"reading": "えんざん",
+"en": "computation",
+"level": 1
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "中央処理装置",
+"reading": "ちゅうおうしょりそうち",
+"en": "central processing unit",
+"level": 2
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "記憶装置",
+"reading": "きおくそうち",
+"en": "storage device",
+"level": 1
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "主記憶",
+"reading": "しゅきおく",
+"en": "main memory",
+"level": 2
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "起動",
+"reading": "きどう",
+"en": "boot (startup)",
+"level": 1
+},
+{
+"subcategory": "Embedded basics",
+"term_ja": "仮想化",
+"reading": "かそうか",
+"en": "virtualization",
+"level": 2
+},
+{
+"subcategory": "Real-time",
+"term_ja": "実時間処理",
+"reading": "じつじかんしょり",
+"en": "real-time processing",
+"level": 2
+},
+{
+"subcategory": "Real-time",
+"term_ja": "割り込み",
+"reading": "わりこみ",
+"en": "interrupt",
+"level": 1
+},
+{
+"subcategory": "Real-time",
+"term_ja": "割り込み処理",
+"reading": "わりこみしょり",
+"en": "interrupt handling",
+"level": 2
+},
+{
+"subcategory": "Real-time",
+"term_ja": "優先度",
+"reading": "ゆうせんど",
+"en": "priority",
+"level": 1
+},
+{
+"subcategory": "Real-time",
+"term_ja": "優先度逆転",
+"reading": "ゆうせんどぎゃくてん",
+"en": "priority inversion",
+"level": 3
+},
+{
+"subcategory": "Real-time",
+"term_ja": "排他制御",
+"reading": "はいたせいぎょ",
+"en": "mutual exclusion",
+"level": 2
+},
+{
+"subcategory": "Real-time",
+"term_ja": "同期",
+"reading": "どうき",
+"en": "synchronization",
+"level": 1
+},
+{
+"subcategory": "Real-time",
+"term_ja": "非同期",
+"reading": "ひどうき",
+"en": "asynchronous",
+"level": 2
+},
+{
+"subcategory": "Real-time",
+"term_ja": "周期",
+"reading": "しゅうき",
+"en": "cycle (period)",
+"level": 1
+},
+{
+"subcategory": "Real-time",
+"term_ja": "応答時間",
+"reading": "おうとうじかん",
+"en": "response time",
+"level": 1
+},
+{
+"subcategory": "Real-time",
+"term_ja": "遅延",
+"reading": "ちえん",
+"en": "latency (delay)",
+"level": 1
+},
+{
+"subcategory": "Real-time",
+"term_ja": "揺らぎ",
+"reading": "ゆらぎ",
+"en": "jitter",
+"level": 3
+},
+{
+"subcategory": "Real-time",
+"term_ja": "決定論的",
+"reading": "けっていろんてき",
+"en": "deterministic",
+"level": 3
+},
+{
+"subcategory": "Real-time",
+"term_ja": "時間制約",
+"reading": "じかんせいやく",
+"en": "timing constraint",
+"level": 2
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "入出力",
+"reading": "にゅうしゅつりょく",
+"en": "input/output",
+"level": 1
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "通信",
+"reading": "つうしん",
+"en": "communication",
+"level": 1
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "通信規約",
+"reading": "つうしんきやく",
+"en": "communication protocol",
+"level": 3
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "産業用イーサネット",
+"reading": "さんぎょうようイーサネット",
+"en": "industrial Ethernet",
+"level": 2
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "信号",
+"reading": "しんごう",
+"en": "signal",
+"level": 1
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "電源",
+"reading": "でんげん",
+"en": "power supply",
+"level": 1
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "回路",
+"reading": "かいろ",
+"en": "circuit",
+"level": 1
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "検出",
+"reading": "けんしゅつ",
+"en": "detection",
+"level": 1
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "計測",
+"reading": "けいそく",
+"en": "measurement",
+"level": 1
+},
+{
+"subcategory": "Hardware and I/O",
+"term_ja": "変換器",
+"reading": "へんかんき",
+"en": "converter",
+"level": 2
+},
+{
+"subcategory": "Automation",
+"term_ja": "自動化",
+"reading": "じどうか",
+"en": "automation",
+"level": 1
+},
+{
+"subcategory": "Automation",
+"term_ja": "工作機械",
+"reading": "こうさくきかい",
+"en": "machine tool",
+"level": 2
+},
+{
+"subcategory": "Automation",
+"term_ja": "数値制御",
+"reading": "すうちせいぎょ",
+"en": "numerical control",
+"level": 2
+},
+{
+"subcategory": "Automation",
+"term_ja": "運動制御",
+"reading": "うんどうせいぎょ",
+"en": "motion control",
+"level": 2
+},
+{
+"subcategory": "Automation",
+"term_ja": "位置決め",
+"reading": "いちぎめ",
+"en": "positioning",
+"level": 2
+},
+{
+"subcategory": "Automation",
+"term_ja": "軸",
+"reading": "じく",
+"en": "axis",
+"level": 1
+},
+{
+"subcategory": "Automation",
+"term_ja": "多軸制御",
+"reading": "たじくせいぎょ",
+"en": "multi-axis control",
+"level": 3
+},
+{
+"subcategory": "Automation",
+"term_ja": "フィードバック制御",
+"reading": "フィードバックせいぎょ",
+"en": "feedback control",
+"level": 2
+},
+{
+"subcategory": "Automation",
+"term_ja": "制御周期",
+"reading": "せいぎょしゅうき",
+"en": "control cycle",
+"level": 2
+},
+{
+"subcategory": "Automation",
+"term_ja": "監視制御",
+"reading": "かんしせいぎょ",
+"en": "supervisory control",
+"level": 3
+},
+{
+"subcategory": "Automation",
+"term_ja": "稼働",
+"reading": "かどう",
+"en": "operation (running)",
+"level": 1
+},
+{
+"subcategory": "Automation",
+"term_ja": "停止",
+"reading": "ていし",
+"en": "stop",
+"level": 1
+},
+{
+"subcategory": "Automation",
+"term_ja": "非常停止",
+"reading": "ひじょうていし",
+"en": "emergency stop",
+"level": 1
+},
+{
+"subcategory": "Safety and reliability",
+"term_ja": "安全規格",
+"reading": "あんぜんきかく",
+"en": "safety standard",
+"level": 2
+},
+{
+"subcategory": "Safety and reliability",
+"term_ja": "機能安全",
+"reading": "きのうあんぜん",
+"en": "functional safety",
+"level": 3
+},
+{
+"subcategory": "Safety and reliability",
+"term_ja": "冗長性",
+"reading": "じょうちょうせい",
+"en": "redundancy",
+"level": 3
+},
+{
+"subcategory": "Safety and reliability",
+"term_ja": "障害",
+"reading": "しょうがい",
+"en": "fault (failure)",
+"level": 1
+},
+{
+"subcategory": "Safety and reliability",
+"term_ja": "保守",
+"reading": "ほしゅ",
+"en": "maintenance",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "仕様",
+"reading": "しよう",
+"en": "specification",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "要件定義",
+"reading": "ようけんていぎ",
+"en": "requirements definition",
+"level": 2
+},
+{
+"subcategory": "Development",
+"term_ja": "開発環境",
+"reading": "かいはつかんきょう",
+"en": "development environment",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "実機",
+"reading": "じっき",
+"en": "target hardware",
+"level": 2
+},
+{
+"subcategory": "Development",
+"term_ja": "検証",
+"reading": "けんしょう",
+"en": "verification",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "評価",
+"reading": "ひょうか",
+"en": "evaluation",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "移植",
+"reading": "いしょく",
+"en": "porting",
+"level": 2
+},
+{
+"subcategory": "Development",
+"term_ja": "互換性",
+"reading": "ごかんせい",
+"en": "compatibility",
+"level": 2
+},
+{
+"subcategory": "Development",
+"term_ja": "性能",
+"reading": "せいのう",
+"en": "performance",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "最適化",
+"reading": "さいてきか",
+"en": "optimization",
+"level": 2
+},
+{
+"subcategory": "Development",
+"term_ja": "不具合",
+"reading": "ふぐあい",
+"en": "bug (defect)",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "更新",
+"reading": "こうしん",
+"en": "update",
+"level": 1
+},
+{
+"subcategory": "Development",
+"term_ja": "導入",
+"reading": "どうにゅう",
+"en": "deployment (adoption)",
+"level": 1
+},
+{
+"subcategory": "Business",
+"term_ja": "使用許諾",
+"reading": "しようきょだく",
+"en": "license",
+"level": 3
+},
+{
+"subcategory": "Business",
+"term_ja": "保守契約",
+"reading": "ほしゅけいやく",
+"en": "maintenance contract",
+"level": 2
+},
+{
+"subcategory": "Business",
+"term_ja": "技術支援",
+"reading": "ぎじゅつしえん",
+"en": "technical support",
+"level": 1
+}
+]

@@ -1,0 +1,1045 @@
+[
+{
+"subcategory": "Measurement",
+"term_ja": "単位",
+"reading": "たんい",
+"en": "unit",
+"level": 1
+},
+{
+"subcategory": "Measurement",
+"term_ja": "質量",
+"reading": "しつりょう",
+"en": "mass",
+"level": 1
+},
+{
+"subcategory": "Measurement",
+"term_ja": "体積",
+"reading": "たいせき",
+"en": "volume",
+"level": 1
+},
+{
+"subcategory": "Measurement",
+"term_ja": "密度",
+"reading": "みつど",
+"en": "density",
+"level": 1
+},
+{
+"subcategory": "Measurement",
+"term_ja": "スカラー",
+"reading": "スカラー",
+"en": "scalar",
+"level": 2
+},
+{
+"subcategory": "Measurement",
+"term_ja": "ベクトル",
+"reading": "ベクトル",
+"en": "vector",
+"level": 2
+},
+{
+"subcategory": "Measurement",
+"term_ja": "次元解析",
+"reading": "じげんかいせき",
+"en": "dimensional analysis",
+"level": 3
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "変位",
+"reading": "へんい",
+"en": "displacement",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "速さ",
+"reading": "はやさ",
+"en": "speed",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "速度",
+"reading": "そくど",
+"en": "velocity",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "加速度",
+"reading": "かそくど",
+"en": "acceleration",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "力",
+"reading": "ちから",
+"en": "force",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "重さ",
+"reading": "おもさ",
+"en": "weight",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "摩擦力",
+"reading": "まさつりょく",
+"en": "friction",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "重力",
+"reading": "じゅうりょく",
+"en": "gravity",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "慣性",
+"reading": "かんせい",
+"en": "inertia",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "自由落下",
+"reading": "じゆうらっか",
+"en": "free fall",
+"level": 1
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "合力",
+"reading": "ごうりょく",
+"en": "net force",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "垂直抗力",
+"reading": "すいちょくこうりょく",
+"en": "normal force",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "張力",
+"reading": "ちょうりょく",
+"en": "tension",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "空気抵抗",
+"reading": "くうきていこう",
+"en": "air resistance",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "放物運動",
+"reading": "ほうぶつうんどう",
+"en": "projectile motion",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "ニュートンの運動の法則",
+"reading": "ニュートンのうんどうのほうそく",
+"en": "Newton's laws of motion",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "静止摩擦力",
+"reading": "せいしまさつりょく",
+"en": "static friction",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "動摩擦力",
+"reading": "どうまさつりょく",
+"en": "kinetic friction",
+"level": 2
+},
+{
+"subcategory": "Motion and Forces",
+"term_ja": "基準系",
+"reading": "きじゅんけい",
+"en": "reference frame",
+"level": 3
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "エネルギー",
+"reading": "エネルギー",
+"en": "energy",
+"level": 1
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "仕事",
+"reading": "しごと",
+"en": "work",
+"level": 1
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "仕事率",
+"reading": "しごとりつ",
+"en": "power",
+"level": 1
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "運動エネルギー",
+"reading": "うんどうエネルギー",
+"en": "kinetic energy",
+"level": 1
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "位置エネルギー",
+"reading": "いちエネルギー",
+"en": "potential energy",
+"level": 1
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "弾性エネルギー",
+"reading": "だんせいエネルギー",
+"en": "elastic potential energy",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "エネルギー保存則",
+"reading": "エネルギーほぞんそく",
+"en": "conservation of energy",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "力学的エネルギー",
+"reading": "りきがくてきエネルギー",
+"en": "mechanical energy",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "運動量",
+"reading": "うんどうりょう",
+"en": "momentum",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "力積",
+"reading": "りきせき",
+"en": "impulse",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "運動量保存則",
+"reading": "うんどうりょうほぞんそく",
+"en": "conservation of momentum",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "弾性衝突",
+"reading": "だんせいしょうとつ",
+"en": "elastic collision",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "非弾性衝突",
+"reading": "ひだんせいしょうとつ",
+"en": "inelastic collision",
+"level": 2
+},
+{
+"subcategory": "Energy and Momentum",
+"term_ja": "重心",
+"reading": "じゅうしん",
+"en": "center of mass",
+"level": 2
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "軌道",
+"reading": "きどう",
+"en": "orbit",
+"level": 1
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "円運動",
+"reading": "えんうんどう",
+"en": "circular motion",
+"level": 2
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "向心力",
+"reading": "こうしんりょく",
+"en": "centripetal force",
+"level": 2
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "角速度",
+"reading": "かくそくど",
+"en": "angular velocity",
+"level": 2
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "力のモーメント",
+"reading": "ちからのモーメント",
+"en": "torque",
+"level": 2
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "万有引力",
+"reading": "ばんゆういんりょく",
+"en": "universal gravitation",
+"level": 2
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "重力場",
+"reading": "じゅうりょくば",
+"en": "gravitational field",
+"level": 2
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "慣性モーメント",
+"reading": "かんせいモーメント",
+"en": "moment of inertia",
+"level": 3
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "角運動量",
+"reading": "かくうんどうりょう",
+"en": "angular momentum",
+"level": 3
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "脱出速度",
+"reading": "だっしゅつそくど",
+"en": "escape velocity",
+"level": 3
+},
+{
+"subcategory": "Rotation and Gravity",
+"term_ja": "ケプラーの法則",
+"reading": "ケプラーのほうそく",
+"en": "Kepler's laws",
+"level": 3
+},
+{
+"subcategory": "Fluids",
+"term_ja": "圧力",
+"reading": "あつりょく",
+"en": "pressure",
+"level": 1
+},
+{
+"subcategory": "Fluids",
+"term_ja": "気圧",
+"reading": "きあつ",
+"en": "atmospheric pressure",
+"level": 1
+},
+{
+"subcategory": "Fluids",
+"term_ja": "浮力",
+"reading": "ふりょく",
+"en": "buoyancy",
+"level": 1
+},
+{
+"subcategory": "Fluids",
+"term_ja": "アルキメデスの原理",
+"reading": "アルキメデスのげんり",
+"en": "Archimedes' principle",
+"level": 2
+},
+{
+"subcategory": "Fluids",
+"term_ja": "パスカルの原理",
+"reading": "パスカルのげんり",
+"en": "Pascal's principle",
+"level": 2
+},
+{
+"subcategory": "Fluids",
+"term_ja": "粘性",
+"reading": "ねんせい",
+"en": "viscosity",
+"level": 3
+},
+{
+"subcategory": "Fluids",
+"term_ja": "ベルヌーイの定理",
+"reading": "ベルヌーイのていり",
+"en": "Bernoulli's principle",
+"level": 3
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "波",
+"reading": "なみ",
+"en": "wave",
+"level": 1
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "振幅",
+"reading": "しんぷく",
+"en": "amplitude",
+"level": 1
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "波長",
+"reading": "はちょう",
+"en": "wavelength",
+"level": 1
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "振動数",
+"reading": "しんどうすう",
+"en": "frequency",
+"level": 1
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "周期",
+"reading": "しゅうき",
+"en": "period",
+"level": 1
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "音波",
+"reading": "おんぱ",
+"en": "sound wave",
+"level": 1
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "横波",
+"reading": "よこなみ",
+"en": "transverse wave",
+"level": 2
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "縦波",
+"reading": "たてなみ",
+"en": "longitudinal wave",
+"level": 2
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "共鳴",
+"reading": "きょうめい",
+"en": "resonance",
+"level": 2
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "定常波",
+"reading": "ていじょうは",
+"en": "standing wave",
+"level": 2
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "干渉",
+"reading": "かんしょう",
+"en": "interference",
+"level": 2
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "回折",
+"reading": "かいせつ",
+"en": "diffraction",
+"level": 2
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "ドップラー効果",
+"reading": "ドップラーこうか",
+"en": "Doppler effect",
+"level": 2
+},
+{
+"subcategory": "Waves and Sound",
+"term_ja": "単振動",
+"reading": "たんしんどう",
+"en": "simple harmonic motion",
+"level": 3
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "反射",
+"reading": "はんしゃ",
+"en": "reflection",
+"level": 1
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "屈折",
+"reading": "くっせつ",
+"en": "refraction",
+"level": 1
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "レンズ",
+"reading": "レンズ",
+"en": "lens",
+"level": 1
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "焦点距離",
+"reading": "しょうてんきょり",
+"en": "focal length",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "凸レンズ",
+"reading": "とつレンズ",
+"en": "convex lens",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "凹レンズ",
+"reading": "おうレンズ",
+"en": "concave lens",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "実像",
+"reading": "じつぞう",
+"en": "real image",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "虚像",
+"reading": "きょぞう",
+"en": "virtual image",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "屈折率",
+"reading": "くっせつりつ",
+"en": "index of refraction",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "分散",
+"reading": "ぶんさん",
+"en": "dispersion",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "電磁スペクトル",
+"reading": "でんじスペクトル",
+"en": "electromagnetic spectrum",
+"level": 2
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "全反射",
+"reading": "ぜんはんしゃ",
+"en": "total internal reflection",
+"level": 3
+},
+{
+"subcategory": "Light and Optics",
+"term_ja": "偏光",
+"reading": "へんこう",
+"en": "polarization",
+"level": 3
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱",
+"reading": "ねつ",
+"en": "heat",
+"level": 1
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱伝導",
+"reading": "ねつでんどう",
+"en": "conduction",
+"level": 1
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "対流",
+"reading": "たいりゅう",
+"en": "convection",
+"level": 1
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱放射",
+"reading": "ねつほうしゃ",
+"en": "thermal radiation",
+"level": 2
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱平衡",
+"reading": "ねつへいこう",
+"en": "thermal equilibrium",
+"level": 2
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "比熱容量",
+"reading": "ひねつようりょう",
+"en": "specific heat capacity",
+"level": 2
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "潜熱",
+"reading": "せんねつ",
+"en": "latent heat",
+"level": 2
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱膨張",
+"reading": "ねつぼうちょう",
+"en": "thermal expansion",
+"level": 2
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "絶対零度",
+"reading": "ぜったいれいど",
+"en": "absolute zero",
+"level": 2
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "理想気体の状態方程式",
+"reading": "りそうきたいのじょうたいほうていしき",
+"en": "ideal gas law",
+"level": 2
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "内部エネルギー",
+"reading": "ないぶエネルギー",
+"en": "internal energy",
+"level": 3
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱力学第一法則",
+"reading": "ねつりきがくだいいちほうそく",
+"en": "first law of thermodynamics",
+"level": 3
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱力学第二法則",
+"reading": "ねつりきがくだいにほうそく",
+"en": "second law of thermodynamics",
+"level": 3
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "エントロピー",
+"reading": "エントロピー",
+"en": "entropy",
+"level": 3
+},
+{
+"subcategory": "Heat and Thermodynamics",
+"term_ja": "熱機関",
+"reading": "ねつきかん",
+"en": "heat engine",
+"level": 3
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "電荷",
+"reading": "でんか",
+"en": "electric charge",
+"level": 1
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "導体",
+"reading": "どうたい",
+"en": "conductor",
+"level": 1
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "絶縁体",
+"reading": "ぜつえんたい",
+"en": "insulator",
+"level": 1
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "電流",
+"reading": "でんりゅう",
+"en": "electric current",
+"level": 1
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "電圧",
+"reading": "でんあつ",
+"en": "voltage",
+"level": 1
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "抵抗",
+"reading": "ていこう",
+"en": "resistance",
+"level": 1
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "回路",
+"reading": "かいろ",
+"en": "circuit",
+"level": 1
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "直列回路",
+"reading": "ちょくれつかいろ",
+"en": "series circuit",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "並列回路",
+"reading": "へいれつかいろ",
+"en": "parallel circuit",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "オームの法則",
+"reading": "オームのほうそく",
+"en": "Ohm's law",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "電力",
+"reading": "でんりょく",
+"en": "electric power",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "直流",
+"reading": "ちょくりゅう",
+"en": "direct current",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "交流",
+"reading": "こうりゅう",
+"en": "alternating current",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "クーロンの法則",
+"reading": "クーロンのほうそく",
+"en": "Coulomb's law",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "電場",
+"reading": "でんば",
+"en": "electric field",
+"level": 2
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "電位",
+"reading": "でんい",
+"en": "electric potential",
+"level": 3
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "コンデンサ",
+"reading": "コンデンサ",
+"en": "capacitor",
+"level": 3
+},
+{
+"subcategory": "Electricity and Circuits",
+"term_ja": "半導体",
+"reading": "はんどうたい",
+"en": "semiconductor",
+"level": 3
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "磁石",
+"reading": "じしゃく",
+"en": "magnet",
+"level": 1
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "磁場",
+"reading": "じば",
+"en": "magnetic field",
+"level": 1
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "電磁石",
+"reading": "でんじしゃく",
+"en": "electromagnet",
+"level": 2
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "磁力",
+"reading": "じりょく",
+"en": "magnetic force",
+"level": 2
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "右手の法則",
+"reading": "みぎてのほうそく",
+"en": "right-hand rule",
+"level": 2
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "電動機",
+"reading": "でんどうき",
+"en": "electric motor",
+"level": 2
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "発電機",
+"reading": "はつでんき",
+"en": "generator",
+"level": 2
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "変圧器",
+"reading": "へんあつき",
+"en": "transformer",
+"level": 2
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "電磁誘導",
+"reading": "でんじゆうどう",
+"en": "electromagnetic induction",
+"level": 3
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "磁束",
+"reading": "じそく",
+"en": "magnetic flux",
+"level": 3
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "ファラデーの法則",
+"reading": "ファラデーのほうそく",
+"en": "Faraday's law",
+"level": 3
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "レンツの法則",
+"reading": "レンツのほうそく",
+"en": "Lenz's law",
+"level": 3
+},
+{
+"subcategory": "Magnetism and Induction",
+"term_ja": "電磁波",
+"reading": "でんじは",
+"en": "electromagnetic wave",
+"level": 3
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "原子",
+"reading": "げんし",
+"en": "atom",
+"level": 1
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "原子核",
+"reading": "げんしかく",
+"en": "nucleus",
+"level": 1
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "陽子",
+"reading": "ようし",
+"en": "proton",
+"level": 1
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "中性子",
+"reading": "ちゅうせいし",
+"en": "neutron",
+"level": 1
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "電子",
+"reading": "でんし",
+"en": "electron",
+"level": 1
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "同位体",
+"reading": "どういたい",
+"en": "isotope",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "放射能",
+"reading": "ほうしゃのう",
+"en": "radioactivity",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "半減期",
+"reading": "はんげんき",
+"en": "half-life",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "α崩壊",
+"reading": "アルファほうかい",
+"en": "alpha decay",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "β崩壊",
+"reading": "ベータほうかい",
+"en": "beta decay",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "ガンマ線",
+"reading": "ガンマせん",
+"en": "gamma ray",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "核分裂",
+"reading": "かくぶんれつ",
+"en": "nuclear fission",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "核融合",
+"reading": "かくゆうごう",
+"en": "nuclear fusion",
+"level": 2
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "質量とエネルギーの等価性",
+"reading": "しつりょうとエネルギーのとうかせい",
+"en": "mass-energy equivalence",
+"level": 3
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "特殊相対性理論",
+"reading": "とくしゅそうたいせいりろん",
+"en": "special relativity",
+"level": 3
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "時間の遅れ",
+"reading": "じかんのおくれ",
+"en": "time dilation",
+"level": 3
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "長さの収縮",
+"reading": "ながさのしゅうしゅく",
+"en": "length contraction",
+"level": 3
+},
+{
+"subcategory": "Modern and Nuclear Physics",
+"term_ja": "一般相対性理論",
+"reading": "いっぱんそうたいせいりろん",
+"en": "general relativity",
+"level": 3
+}
+]

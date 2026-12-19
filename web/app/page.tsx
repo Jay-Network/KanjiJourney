@@ -12,6 +12,7 @@ const activities = [
   { href: "/quiz?set=g1", glyph: "漢", title: "Kanji Quiz", note: "Practice readings and meanings." },
   { href: "/vocabulary?level=5", glyph: "語", title: "Vocabulary", note: "Find a word and its reading." },
   { href: "/radicals", glyph: "部", title: "Radicals", note: "Build kanji from their parts." },
+  { href: "/decks", glyph: "専", title: "Word Decks", note: "Physics, quantum, math, programming, grammar words." },
 ];
 
 export default function Home() {
@@ -46,6 +47,12 @@ export default function Home() {
           <Link href="/kana" className="flex min-h-11 items-center py-2 hover:text-accent">Kana Reference</Link>
         </nav>
       </details>
+      {/* Community first (Jay 12-18 19:40): the other places Jay's learners meet. */}
+      <nav aria-label="More from Jay" className="mt-6 border-b border-line pb-2 text-sm">
+        <p className="py-2 font-semibold text-muted">More from Jay</p>
+        <a href="https://books.jayismocking.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Books<span className="text-muted" aria-hidden="true">→</span></a>
+        <a href="https://boston-j-lounge.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Tuesday dinner, Boston J Lounge<span className="text-muted" aria-hidden="true">→</span></a>
+      </nav>
       <details className="mt-8 text-sm text-muted">
         <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="About KanjiJourney">i</summary>
         <p className="my-3">No account needed. Your progress is saved in this browser.</p>

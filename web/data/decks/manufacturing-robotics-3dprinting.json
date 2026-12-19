@@ -1,0 +1,394 @@
+[
+{
+"subcategory": "Manufacturing",
+"term_ja": "製造",
+"reading": "せいぞう",
+"en": "manufacturing",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "生産",
+"reading": "せいさん",
+"en": "production",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "生産性",
+"reading": "せいさんせい",
+"en": "productivity",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "工場",
+"reading": "こうじょう",
+"en": "factory",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "生産ライン",
+"reading": "せいさんライン",
+"en": "production line",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "組立",
+"reading": "くみたて",
+"en": "assembly",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "加工",
+"reading": "かこう",
+"en": "machining (processing)",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "切削",
+"reading": "せっさく",
+"en": "cutting",
+"level": 2
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "研削",
+"reading": "けんさく",
+"en": "grinding",
+"level": 2
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "旋盤",
+"reading": "せんばん",
+"en": "lathe",
+"level": 2
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "金型",
+"reading": "かながた",
+"en": "mold (die)",
+"level": 2
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "射出成形",
+"reading": "しゃしゅつせいけい",
+"en": "injection molding",
+"level": 2
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "鋳造",
+"reading": "ちゅうぞう",
+"en": "casting",
+"level": 2
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "溶接",
+"reading": "ようせつ",
+"en": "welding",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "表面処理",
+"reading": "ひょうめんしょり",
+"en": "surface treatment",
+"level": 2
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "段取り替え",
+"reading": "だんどりがえ",
+"en": "changeover (setup)",
+"level": 3
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "改善",
+"reading": "かいぜん",
+"en": "continuous improvement (kaizen)",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "在庫",
+"reading": "ざいこ",
+"en": "inventory",
+"level": 1
+},
+{
+"subcategory": "Manufacturing",
+"term_ja": "納期",
+"reading": "のうき",
+"en": "delivery date",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "図面",
+"reading": "ずめん",
+"en": "drawing",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "寸法",
+"reading": "すんぽう",
+"en": "dimension",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "精度",
+"reading": "せいど",
+"en": "precision",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "公差",
+"reading": "こうさ",
+"en": "tolerance",
+"level": 2
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "材料",
+"reading": "ざいりょう",
+"en": "material",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "樹脂",
+"reading": "じゅし",
+"en": "resin",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "金属",
+"reading": "きんぞく",
+"en": "metal",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "歯車",
+"reading": "はぐるま",
+"en": "gear",
+"level": 1
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "軸受",
+"reading": "じくうけ",
+"en": "bearing",
+"level": 2
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "減速機",
+"reading": "げんそくき",
+"en": "speed reducer",
+"level": 2
+},
+{
+"subcategory": "Drawings and parts",
+"term_ja": "精密機械",
+"reading": "せいみつきかい",
+"en": "precision machinery",
+"level": 2
+},
+{
+"subcategory": "Robotics",
+"term_ja": "産業用ロボット",
+"reading": "さんぎょうようロボット",
+"en": "industrial robot",
+"level": 1
+},
+{
+"subcategory": "Robotics",
+"term_ja": "協働ロボット",
+"reading": "きょうどうロボット",
+"en": "collaborative robot",
+"level": 2
+},
+{
+"subcategory": "Robotics",
+"term_ja": "関節",
+"reading": "かんせつ",
+"en": "joint",
+"level": 1
+},
+{
+"subcategory": "Robotics",
+"term_ja": "自由度",
+"reading": "じゆうど",
+"en": "degrees of freedom",
+"level": 2
+},
+{
+"subcategory": "Robotics",
+"term_ja": "駆動装置",
+"reading": "くどうそうち",
+"en": "drive unit",
+"level": 2
+},
+{
+"subcategory": "Robotics",
+"term_ja": "手先",
+"reading": "てさき",
+"en": "end effector",
+"level": 3
+},
+{
+"subcategory": "Robotics",
+"term_ja": "把持",
+"reading": "はじ",
+"en": "grasping",
+"level": 3
+},
+{
+"subcategory": "Robotics",
+"term_ja": "軌道",
+"reading": "きどう",
+"en": "trajectory",
+"level": 2
+},
+{
+"subcategory": "Robotics",
+"term_ja": "教示",
+"reading": "きょうじ",
+"en": "teaching (robot programming)",
+"level": 3
+},
+{
+"subcategory": "Robotics",
+"term_ja": "視覚認識",
+"reading": "しかくにんしき",
+"en": "machine vision",
+"level": 3
+},
+{
+"subcategory": "Robotics",
+"term_ja": "搬送",
+"reading": "はんそう",
+"en": "material handling",
+"level": 2
+},
+{
+"subcategory": "Robotics",
+"term_ja": "自律移動",
+"reading": "じりついどう",
+"en": "autonomous navigation",
+"level": 3
+},
+{
+"subcategory": "3D printing",
+"term_ja": "積層造形",
+"reading": "せきそうぞうけい",
+"en": "additive manufacturing",
+"level": 2
+},
+{
+"subcategory": "3D printing",
+"term_ja": "造形",
+"reading": "ぞうけい",
+"en": "build (printing)",
+"level": 1
+},
+{
+"subcategory": "3D printing",
+"term_ja": "造形物",
+"reading": "ぞうけいぶつ",
+"en": "printed part",
+"level": 2
+},
+{
+"subcategory": "3D printing",
+"term_ja": "層",
+"reading": "そう",
+"en": "layer",
+"level": 1
+},
+{
+"subcategory": "3D printing",
+"term_ja": "積層ピッチ",
+"reading": "せきそうピッチ",
+"en": "layer height",
+"level": 3
+},
+{
+"subcategory": "3D printing",
+"term_ja": "吐出",
+"reading": "としゅつ",
+"en": "extrusion",
+"level": 3
+},
+{
+"subcategory": "3D printing",
+"term_ja": "熱溶解積層法",
+"reading": "ねつようかいせきそうほう",
+"en": "fused deposition modeling",
+"level": 3
+},
+{
+"subcategory": "3D printing",
+"term_ja": "光造形",
+"reading": "ひかりぞうけい",
+"en": "stereolithography",
+"level": 2
+},
+{
+"subcategory": "3D printing",
+"term_ja": "粉末床溶融結合",
+"reading": "ふんまつしょうようゆうけつごう",
+"en": "powder bed fusion",
+"level": 3
+},
+{
+"subcategory": "3D printing",
+"term_ja": "支持材",
+"reading": "しじざい",
+"en": "support material",
+"level": 2
+},
+{
+"subcategory": "3D printing",
+"term_ja": "充填率",
+"reading": "じゅうてんりつ",
+"en": "infill density",
+"level": 3
+},
+{
+"subcategory": "3D printing",
+"term_ja": "反り",
+"reading": "そり",
+"en": "warping",
+"level": 2
+},
+{
+"subcategory": "3D printing",
+"term_ja": "後処理",
+"reading": "あとしょり",
+"en": "post-processing",
+"level": 2
+},
+{
+"subcategory": "3D printing",
+"term_ja": "試作品",
+"reading": "しさくひん",
+"en": "prototype",
+"level": 1
+}
+]

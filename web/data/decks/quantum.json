@@ -1,0 +1,436 @@
+[
+{
+"subcategory": "Foundations",
+"term_ja": "量子",
+"reading": "りょうし",
+"en": "quantum",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "量子力学",
+"reading": "りょうしりきがく",
+"en": "quantum mechanics",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "光子",
+"reading": "こうし",
+"en": "photon",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "量子化",
+"reading": "りょうしか",
+"en": "quantization",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "エネルギー準位",
+"reading": "エネルギーじゅんい",
+"en": "energy level",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "プランク定数",
+"reading": "プランクていすう",
+"en": "Planck's constant",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "黒体放射",
+"reading": "こくたいほうしゃ",
+"en": "blackbody radiation",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "光電効果",
+"reading": "こうでんこうか",
+"en": "photoelectric effect",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "粒子と波動の二重性",
+"reading": "りゅうしとはどうのにじゅうせい",
+"en": "wave-particle duality",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "発光スペクトル",
+"reading": "はっこうスペクトル",
+"en": "emission spectrum",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "吸収スペクトル",
+"reading": "きゅうしゅうスペクトル",
+"en": "absorption spectrum",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "基底状態",
+"reading": "きていじょうたい",
+"en": "ground state",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "励起状態",
+"reading": "れいきじょうたい",
+"en": "excited state",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "ボーア模型",
+"reading": "ボーアもけい",
+"en": "Bohr model",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "二重スリット実験",
+"reading": "にじゅうスリットじっけん",
+"en": "double-slit experiment",
+"level": 1
+},
+{
+"subcategory": "Foundations",
+"term_ja": "仕事関数",
+"reading": "しごとかんすう",
+"en": "work function",
+"level": 2
+},
+{
+"subcategory": "Foundations",
+"term_ja": "物質波",
+"reading": "ぶっしつは",
+"en": "matter wave",
+"level": 2
+},
+{
+"subcategory": "Foundations",
+"term_ja": "ド・ブロイ波長",
+"reading": "ド・ブロイはちょう",
+"en": "de Broglie wavelength",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "量子状態",
+"reading": "りょうしじょうたい",
+"en": "quantum state",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "波動関数",
+"reading": "はどうかんすう",
+"en": "wavefunction",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "重ね合わせ",
+"reading": "かさねあわせ",
+"en": "superposition",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "確率振幅",
+"reading": "かくりつしんぷく",
+"en": "probability amplitude",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "ボルンの規則",
+"reading": "ボルンのきそく",
+"en": "Born rule",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "量子測定",
+"reading": "りょうしそくてい",
+"en": "quantum measurement",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "波束の収縮",
+"reading": "はそくのしゅうしゅく",
+"en": "wavefunction collapse",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "不確定性原理",
+"reading": "ふかくていせいげんり",
+"en": "uncertainty principle",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "相補性",
+"reading": "そうほせい",
+"en": "complementarity",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "シュレーディンガー方程式",
+"reading": "シュレーディンガーほうていしき",
+"en": "Schrödinger equation",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "ハミルトニアン",
+"reading": "ハミルトニアン",
+"en": "Hamiltonian",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "演算子",
+"reading": "えんざんし",
+"en": "operator",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "観測量",
+"reading": "かんそくりょう",
+"en": "observable",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "固有状態",
+"reading": "こゆうじょうたい",
+"en": "eigenstate",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "固有値",
+"reading": "こゆうち",
+"en": "eigenvalue",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "期待値",
+"reading": "きたいち",
+"en": "expectation value",
+"level": 2
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "ヒルベルト空間",
+"reading": "ヒルベルトくうかん",
+"en": "Hilbert space",
+"level": 3
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "交換子",
+"reading": "こうかんし",
+"en": "commutator",
+"level": 3
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "ディラック表記",
+"reading": "ディラックひょうき",
+"en": "Dirac notation",
+"level": 3
+},
+{
+"subcategory": "Wavefunctions and Measurement",
+"term_ja": "密度行列",
+"reading": "みつどぎょうれつ",
+"en": "density matrix",
+"level": 3
+},
+{
+"subcategory": "Bound States and Tunneling",
+"term_ja": "井戸型ポテンシャル",
+"reading": "いどがたポテンシャル",
+"en": "potential well",
+"level": 2
+},
+{
+"subcategory": "Bound States and Tunneling",
+"term_ja": "零点エネルギー",
+"reading": "れいてんエネルギー",
+"en": "zero-point energy",
+"level": 2
+},
+{
+"subcategory": "Bound States and Tunneling",
+"term_ja": "量子調和振動子",
+"reading": "りょうしちょうわしんどうし",
+"en": "quantum harmonic oscillator",
+"level": 2
+},
+{
+"subcategory": "Bound States and Tunneling",
+"term_ja": "量子トンネル効果",
+"reading": "りょうしトンネルこうか",
+"en": "quantum tunneling",
+"level": 2
+},
+{
+"subcategory": "Atoms and Spin",
+"term_ja": "スピン",
+"reading": "スピン",
+"en": "spin",
+"level": 2
+},
+{
+"subcategory": "Atoms and Spin",
+"term_ja": "量子数",
+"reading": "りょうしすう",
+"en": "quantum number",
+"level": 2
+},
+{
+"subcategory": "Atoms and Spin",
+"term_ja": "原子軌道",
+"reading": "げんしきどう",
+"en": "atomic orbital",
+"level": 2
+},
+{
+"subcategory": "Atoms and Spin",
+"term_ja": "パウリの排他原理",
+"reading": "パウリのはいたげんり",
+"en": "Pauli exclusion principle",
+"level": 2
+},
+{
+"subcategory": "Atoms and Spin",
+"term_ja": "フェルミオン",
+"reading": "フェルミオン",
+"en": "fermion",
+"level": 3
+},
+{
+"subcategory": "Atoms and Spin",
+"term_ja": "ボソン",
+"reading": "ボソン",
+"en": "boson",
+"level": 3
+},
+{
+"subcategory": "Atoms and Spin",
+"term_ja": "ボース＝アインシュタイン凝縮",
+"reading": "ボース＝アインシュタインぎょうしゅく",
+"en": "Bose-Einstein condensate",
+"level": 3
+},
+{
+"subcategory": "Entanglement and Interpretation",
+"term_ja": "量子もつれ",
+"reading": "りょうしもつれ",
+"en": "quantum entanglement",
+"level": 3
+},
+{
+"subcategory": "Entanglement and Interpretation",
+"term_ja": "EPRパラドックス",
+"reading": "イーピーアールパラドックス",
+"en": "EPR paradox",
+"level": 3
+},
+{
+"subcategory": "Entanglement and Interpretation",
+"term_ja": "ベルの定理",
+"reading": "ベルのていり",
+"en": "Bell's theorem",
+"level": 3
+},
+{
+"subcategory": "Entanglement and Interpretation",
+"term_ja": "デコヒーレンス",
+"reading": "デコヒーレンス",
+"en": "decoherence",
+"level": 3
+},
+{
+"subcategory": "Entanglement and Interpretation",
+"term_ja": "コペンハーゲン解釈",
+"reading": "コペンハーゲンかいしゃく",
+"en": "Copenhagen interpretation",
+"level": 3
+},
+{
+"subcategory": "Entanglement and Interpretation",
+"term_ja": "多世界解釈",
+"reading": "たせかいかいしゃく",
+"en": "many-worlds interpretation",
+"level": 3
+},
+{
+"subcategory": "Entanglement and Interpretation",
+"term_ja": "シュレーディンガーの猫",
+"reading": "シュレーディンガーのねこ",
+"en": "Schrödinger's cat",
+"level": 3
+},
+{
+"subcategory": "Quantum Information and Fields",
+"term_ja": "量子ビット",
+"reading": "りょうしビット",
+"en": "qubit",
+"level": 3
+},
+{
+"subcategory": "Quantum Information and Fields",
+"term_ja": "量子コンピュータ",
+"reading": "りょうしコンピュータ",
+"en": "quantum computer",
+"level": 3
+},
+{
+"subcategory": "Quantum Information and Fields",
+"term_ja": "量子テレポーテーション",
+"reading": "りょうしテレポーテーション",
+"en": "quantum teleportation",
+"level": 3
+},
+{
+"subcategory": "Quantum Information and Fields",
+"term_ja": "量子暗号",
+"reading": "りょうしあんごう",
+"en": "quantum cryptography",
+"level": 3
+},
+{
+"subcategory": "Quantum Information and Fields",
+"term_ja": "場の量子論",
+"reading": "ばのりょうしろん",
+"en": "quantum field theory",
+"level": 3
+},
+{
+"subcategory": "Quantum Information and Fields",
+"term_ja": "量子電磁力学",
+"reading": "りょうしでんじりきがく",
+"en": "quantum electrodynamics",
+"level": 3
+}
+]

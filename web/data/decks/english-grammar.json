@@ -1,0 +1,1052 @@
+[
+{
+"subcategory": "parts of speech",
+"term_ja": "名詞",
+"reading": "めいし",
+"en": "noun",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "代名詞",
+"reading": "だいめいし",
+"en": "pronoun",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "動詞",
+"reading": "どうし",
+"en": "verb",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "形容詞",
+"reading": "けいようし",
+"en": "adjective",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "副詞",
+"reading": "ふくし",
+"en": "adverb",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "前置詞",
+"reading": "ぜんちし",
+"en": "preposition",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "接続詞",
+"reading": "せつぞくし",
+"en": "conjunction",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "間投詞",
+"reading": "かんとうし",
+"en": "interjection",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "冠詞",
+"reading": "かんし",
+"en": "article",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "定冠詞",
+"reading": "ていかんし",
+"en": "definite article",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "不定冠詞",
+"reading": "ふていかんし",
+"en": "indefinite article",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "固有名詞",
+"reading": "こゆうめいし",
+"en": "proper noun",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "普通名詞",
+"reading": "ふつうめいし",
+"en": "common noun",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "単数",
+"reading": "たんすう",
+"en": "singular",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "複数",
+"reading": "ふくすう",
+"en": "plural",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "所有格",
+"reading": "しょゆうかく",
+"en": "possessive",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "文",
+"reading": "ぶん",
+"en": "sentence",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "単語",
+"reading": "たんご",
+"en": "word",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "主語",
+"reading": "しゅご",
+"en": "subject",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "述語",
+"reading": "じゅつご",
+"en": "predicate",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "目的語",
+"reading": "もくてきご",
+"en": "object",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "語順",
+"reading": "ごじゅん",
+"en": "word order",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "肯定文",
+"reading": "こうていぶん",
+"en": "affirmative sentence",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "否定文",
+"reading": "ひていぶん",
+"en": "negative sentence",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "疑問文",
+"reading": "ぎもんぶん",
+"en": "interrogative sentence",
+"level": 1
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "時制",
+"reading": "じせい",
+"en": "tense",
+"level": 1
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "現在時制",
+"reading": "げんざいじせい",
+"en": "present tense",
+"level": 1
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "過去時制",
+"reading": "かこじせい",
+"en": "past tense",
+"level": 1
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "未来時制",
+"reading": "みらいじせい",
+"en": "future tense",
+"level": 1
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "規則動詞",
+"reading": "きそくどうし",
+"en": "regular verb",
+"level": 1
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "不規則動詞",
+"reading": "ふきそくどうし",
+"en": "irregular verb",
+"level": 1
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "原形",
+"reading": "げんけい",
+"en": "base form",
+"level": 1
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "大文字",
+"reading": "おおもじ",
+"en": "capital letter",
+"level": 1
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "ピリオド",
+"reading": "ピリオド",
+"en": "period",
+"level": 1
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "カンマ",
+"reading": "カンマ",
+"en": "comma",
+"level": 1
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "疑問符",
+"reading": "ぎもんふ",
+"en": "question mark",
+"level": 1
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "感嘆符",
+"reading": "かんたんふ",
+"en": "exclamation mark",
+"level": 1
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "アポストロフィ",
+"reading": "アポストロフィ",
+"en": "apostrophe",
+"level": 1
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "引用符",
+"reading": "いんようふ",
+"en": "quotation marks",
+"level": 1
+},
+{
+"subcategory": "usage and style",
+"term_ja": "短縮形",
+"reading": "たんしゅくけい",
+"en": "contraction",
+"level": 1
+},
+{
+"subcategory": "usage and style",
+"term_ja": "母音",
+"reading": "ぼいん",
+"en": "vowel",
+"level": 1
+},
+{
+"subcategory": "usage and style",
+"term_ja": "子音",
+"reading": "しいん",
+"en": "consonant",
+"level": 1
+},
+{
+"subcategory": "usage and style",
+"term_ja": "音節",
+"reading": "おんせつ",
+"en": "syllable",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "可算名詞",
+"reading": "かさんめいし",
+"en": "countable noun",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "不可算名詞",
+"reading": "ふかさんめいし",
+"en": "uncountable noun",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "人称代名詞",
+"reading": "にんしょうだいめいし",
+"en": "personal pronoun",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "所有代名詞",
+"reading": "しょゆうだいめいし",
+"en": "possessive pronoun",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "再帰代名詞",
+"reading": "さいきだいめいし",
+"en": "reflexive pronoun",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "指示代名詞",
+"reading": "しじだいめいし",
+"en": "demonstrative pronoun",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "限定詞",
+"reading": "げんていし",
+"en": "determiner",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "数量詞",
+"reading": "すうりょうし",
+"en": "quantifier",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "比較級",
+"reading": "ひかくきゅう",
+"en": "comparative",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "最上級",
+"reading": "さいじょうきゅう",
+"en": "superlative",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "等位接続詞",
+"reading": "とういせつぞくし",
+"en": "coordinating conjunction",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "従属接続詞",
+"reading": "じゅうぞくせつぞくし",
+"en": "subordinating conjunction",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "助動詞",
+"reading": "じょどうし",
+"en": "auxiliary verb",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "法助動詞",
+"reading": "ほうじょどうし",
+"en": "modal verb",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "句動詞",
+"reading": "くどうし",
+"en": "phrasal verb",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "現在形",
+"reading": "げんざいけい",
+"en": "simple present",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "過去形",
+"reading": "かこけい",
+"en": "simple past",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "現在進行形",
+"reading": "げんざいしんこうけい",
+"en": "present progressive",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "過去進行形",
+"reading": "かこしんこうけい",
+"en": "past progressive",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "現在完了形",
+"reading": "げんざいかんりょうけい",
+"en": "present perfect",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "過去完了形",
+"reading": "かこかんりょうけい",
+"en": "past perfect",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "未来完了形",
+"reading": "みらいかんりょうけい",
+"en": "future perfect",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "現在分詞",
+"reading": "げんざいぶんし",
+"en": "present participle",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "過去分詞",
+"reading": "かこぶんし",
+"en": "past participle",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "不定詞",
+"reading": "ふていし",
+"en": "infinitive",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "動名詞",
+"reading": "どうめいし",
+"en": "gerund",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "能動態",
+"reading": "のうどうたい",
+"en": "active voice",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "受動態",
+"reading": "じゅどうたい",
+"en": "passive voice",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "他動詞",
+"reading": "たどうし",
+"en": "transitive verb",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "自動詞",
+"reading": "じどうし",
+"en": "intransitive verb",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "連結動詞",
+"reading": "れんけつどうし",
+"en": "linking verb",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "命令文",
+"reading": "めいれいぶん",
+"en": "imperative",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "主語と動詞の一致",
+"reading": "しゅごとどうしのいっち",
+"en": "subject-verb agreement",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "節",
+"reading": "せつ",
+"en": "clause",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "句",
+"reading": "く",
+"en": "phrase",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "主節",
+"reading": "しゅせつ",
+"en": "main clause",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "従属節",
+"reading": "じゅうぞくせつ",
+"en": "subordinate clause",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "関係節",
+"reading": "かんけいせつ",
+"en": "relative clause",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "関係代名詞",
+"reading": "かんけいだいめいし",
+"en": "relative pronoun",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "名詞句",
+"reading": "めいしく",
+"en": "noun phrase",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "前置詞句",
+"reading": "ぜんちしく",
+"en": "prepositional phrase",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "直接目的語",
+"reading": "ちょくせつもくてきご",
+"en": "direct object",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "間接目的語",
+"reading": "かんせつもくてきご",
+"en": "indirect object",
+"level": 2
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "補語",
+"reading": "ほご",
+"en": "complement",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "単文",
+"reading": "たんぶん",
+"en": "simple sentence",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "重文",
+"reading": "じゅうぶん",
+"en": "compound sentence",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "複文",
+"reading": "ふくぶん",
+"en": "complex sentence",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "条件文",
+"reading": "じょうけんぶん",
+"en": "conditional sentence",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "直接話法",
+"reading": "ちょくせつわほう",
+"en": "direct speech",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "間接話法",
+"reading": "かんせつわほう",
+"en": "reported speech",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "付加疑問文",
+"reading": "ふかぎもんぶん",
+"en": "tag question",
+"level": 2
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "セミコロン",
+"reading": "セミコロン",
+"en": "semicolon",
+"level": 2
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "コロン",
+"reading": "コロン",
+"en": "colon",
+"level": 2
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "ハイフン",
+"reading": "ハイフン",
+"en": "hyphen",
+"level": 2
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "ダッシュ",
+"reading": "ダッシュ",
+"en": "dash",
+"level": 2
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "丸括弧",
+"reading": "まるかっこ",
+"en": "parentheses",
+"level": 2
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "文の断片",
+"reading": "ぶんのだんぺん",
+"en": "sentence fragment",
+"level": 2
+},
+{
+"subcategory": "punctuation and mechanics",
+"term_ja": "ランオン・センテンス",
+"reading": "ランオン・センテンス",
+"en": "run-on sentence",
+"level": 2
+},
+{
+"subcategory": "usage and style",
+"term_ja": "段落",
+"reading": "だんらく",
+"en": "paragraph",
+"level": 2
+},
+{
+"subcategory": "usage and style",
+"term_ja": "トピック・センテンス",
+"reading": "トピック・センテンス",
+"en": "topic sentence",
+"level": 2
+},
+{
+"subcategory": "usage and style",
+"term_ja": "類義語",
+"reading": "るいぎご",
+"en": "synonym",
+"level": 2
+},
+{
+"subcategory": "usage and style",
+"term_ja": "対義語",
+"reading": "たいぎご",
+"en": "antonym",
+"level": 2
+},
+{
+"subcategory": "usage and style",
+"term_ja": "接頭辞",
+"reading": "せっとうじ",
+"en": "prefix",
+"level": 2
+},
+{
+"subcategory": "usage and style",
+"term_ja": "接尾辞",
+"reading": "せつびじ",
+"en": "suffix",
+"level": 2
+},
+{
+"subcategory": "usage and style",
+"term_ja": "同音異義語",
+"reading": "どうおんいぎご",
+"en": "homophone",
+"level": 2
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "アスペクト",
+"reading": "アスペクト",
+"en": "aspect",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "法",
+"reading": "ほう",
+"en": "mood",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "直説法",
+"reading": "ちょくせつほう",
+"en": "indicative mood",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "仮定法",
+"reading": "かていほう",
+"en": "subjunctive mood",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "混合仮定法",
+"reading": "こんごうかていほう",
+"en": "mixed conditional",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "使役動詞",
+"reading": "しえきどうし",
+"en": "causative verb",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "状態動詞",
+"reading": "じょうたいどうし",
+"en": "stative verb",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "動作動詞",
+"reading": "どうさどうし",
+"en": "dynamic verb",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "定動詞",
+"reading": "ていどうし",
+"en": "finite verb",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "準動詞",
+"reading": "じゅんどうし",
+"en": "non-finite verb",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "原形不定詞",
+"reading": "げんけいふていし",
+"en": "bare infinitive",
+"level": 3
+},
+{
+"subcategory": "verbs and tense",
+"term_ja": "分離不定詞",
+"reading": "ぶんりふていし",
+"en": "split infinitive",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "制限用法",
+"reading": "せいげんようほう",
+"en": "restrictive relative clause",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "非制限用法",
+"reading": "ひせいげんようほう",
+"en": "non-restrictive relative clause",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "同格",
+"reading": "どうかく",
+"en": "appositive",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "分詞句",
+"reading": "ぶんしく",
+"en": "participial phrase",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "独立分詞構文",
+"reading": "どくりつぶんしこうぶん",
+"en": "absolute phrase",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "名詞節",
+"reading": "めいしせつ",
+"en": "noun clause",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "副詞節",
+"reading": "ふくしせつ",
+"en": "adverbial clause",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "主格補語",
+"reading": "しゅかくほご",
+"en": "subject complement",
+"level": 3
+},
+{
+"subcategory": "clauses and phrases",
+"term_ja": "目的格補語",
+"reading": "もくてきかくほご",
+"en": "object complement",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "混文",
+"reading": "こんぶん",
+"en": "compound-complex sentence",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "分裂文",
+"reading": "ぶんれつぶん",
+"en": "cleft sentence",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "倒置",
+"reading": "とうち",
+"en": "inversion",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "省略",
+"reading": "しょうりゃく",
+"en": "ellipsis",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "並列構造",
+"reading": "へいれつこうぞう",
+"en": "parallel structure",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "先行詞",
+"reading": "せんこうし",
+"en": "antecedent",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "代名詞の一致",
+"reading": "だいめいしのいっち",
+"en": "pronoun-antecedent agreement",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "懸垂修飾語",
+"reading": "けんすいしゅうしょくご",
+"en": "dangling modifier",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "修飾語の誤置",
+"reading": "しゅうしょくごのごち",
+"en": "misplaced modifier",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "カンマつなぎ",
+"reading": "カンマつなぎ",
+"en": "comma splice",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "名詞化",
+"reading": "めいしか",
+"en": "nominalization",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "レジスター",
+"reading": "レジスター",
+"en": "register",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "連語",
+"reading": "れんご",
+"en": "collocation",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "慣用句",
+"reading": "かんようく",
+"en": "idiom",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "含意",
+"reading": "がんい",
+"en": "connotation",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "明示的意味",
+"reading": "めいじてきいみ",
+"en": "denotation",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "結束性",
+"reading": "けっそくせい",
+"en": "cohesion",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "談話標識",
+"reading": "だんわひょうしき",
+"en": "discourse marker",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "形態素",
+"reading": "けいたいそ",
+"en": "morpheme",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "屈折",
+"reading": "くっせつ",
+"en": "inflection",
+"level": 3
+},
+{
+"subcategory": "usage and style",
+"term_ja": "派生",
+"reading": "はせい",
+"en": "derivation",
+"level": 3
+}
+]

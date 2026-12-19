@@ -1,0 +1,499 @@
+[
+{
+"subcategory": "Consultation",
+"term_ja": "診察",
+"reading": "しんさつ",
+"en": "medical examination",
+"level": 1
+},
+{
+"subcategory": "Consultation",
+"term_ja": "診断",
+"reading": "しんだん",
+"en": "diagnosis",
+"level": 1
+},
+{
+"subcategory": "Consultation",
+"term_ja": "症状",
+"reading": "しょうじょう",
+"en": "symptom",
+"level": 1
+},
+{
+"subcategory": "Consultation",
+"term_ja": "治療",
+"reading": "ちりょう",
+"en": "treatment",
+"level": 1
+},
+{
+"subcategory": "Consultation",
+"term_ja": "処方箋",
+"reading": "しょほうせん",
+"en": "prescription",
+"level": 1
+},
+{
+"subcategory": "Consultation",
+"term_ja": "副作用",
+"reading": "ふくさよう",
+"en": "side effect",
+"level": 1
+},
+{
+"subcategory": "Consultation",
+"term_ja": "問診",
+"reading": "もんしん",
+"en": "history taking",
+"level": 2
+},
+{
+"subcategory": "Consultation",
+"term_ja": "主訴",
+"reading": "しゅそ",
+"en": "chief complaint",
+"level": 3
+},
+{
+"subcategory": "Consultation",
+"term_ja": "既往歴",
+"reading": "きおうれき",
+"en": "past medical history",
+"level": 2
+},
+{
+"subcategory": "Consultation",
+"term_ja": "家族歴",
+"reading": "かぞくれき",
+"en": "family history",
+"level": 2
+},
+{
+"subcategory": "Consultation",
+"term_ja": "同意書",
+"reading": "どういしょ",
+"en": "consent form",
+"level": 1
+},
+{
+"subcategory": "Consultation",
+"term_ja": "説明と同意",
+"reading": "せつめいとどうい",
+"en": "informed consent",
+"level": 2
+},
+{
+"subcategory": "Consultation",
+"term_ja": "予後",
+"reading": "よご",
+"en": "prognosis",
+"level": 3
+},
+{
+"subcategory": "Consultation",
+"term_ja": "合併症",
+"reading": "がっぺいしょう",
+"en": "complication",
+"level": 2
+},
+{
+"subcategory": "Consultation",
+"term_ja": "再発",
+"reading": "さいはつ",
+"en": "recurrence",
+"level": 2
+},
+{
+"subcategory": "Hospital",
+"term_ja": "入院",
+"reading": "にゅういん",
+"en": "hospital admission",
+"level": 1
+},
+{
+"subcategory": "Hospital",
+"term_ja": "退院",
+"reading": "たいいん",
+"en": "discharge",
+"level": 1
+},
+{
+"subcategory": "Hospital",
+"term_ja": "外来",
+"reading": "がいらい",
+"en": "outpatient clinic",
+"level": 1
+},
+{
+"subcategory": "Hospital",
+"term_ja": "救急",
+"reading": "きゅうきゅう",
+"en": "emergency care",
+"level": 1
+},
+{
+"subcategory": "Hospital",
+"term_ja": "集中治療室",
+"reading": "しゅうちゅうちりょうしつ",
+"en": "intensive care unit",
+"level": 2
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "血圧",
+"reading": "けつあつ",
+"en": "blood pressure",
+"level": 1
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "脈拍",
+"reading": "みゃくはく",
+"en": "pulse",
+"level": 1
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "体温",
+"reading": "たいおん",
+"en": "body temperature",
+"level": 1
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "呼吸",
+"reading": "こきゅう",
+"en": "respiration",
+"level": 1
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "血糖値",
+"reading": "けっとうち",
+"en": "blood glucose level",
+"level": 2
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "採血",
+"reading": "さいけつ",
+"en": "blood draw",
+"level": 1
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "検査値",
+"reading": "けんさち",
+"en": "lab value",
+"level": 2
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "尿検査",
+"reading": "にょうけんさ",
+"en": "urinalysis",
+"level": 1
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "心電図",
+"reading": "しんでんず",
+"en": "electrocardiogram",
+"level": 1
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "画像診断",
+"reading": "がぞうしんだん",
+"en": "diagnostic imaging",
+"level": 2
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "超音波検査",
+"reading": "ちょうおんぱけんさ",
+"en": "ultrasound examination",
+"level": 2
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "磁気共鳴画像",
+"reading": "じききょうめいがぞう",
+"en": "magnetic resonance imaging",
+"level": 3
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "内視鏡",
+"reading": "ないしきょう",
+"en": "endoscope",
+"level": 2
+},
+{
+"subcategory": "Vital signs and tests",
+"term_ja": "生検",
+"reading": "せいけん",
+"en": "biopsy",
+"level": 3
+},
+{
+"subcategory": "Conditions",
+"term_ja": "高血圧",
+"reading": "こうけつあつ",
+"en": "hypertension",
+"level": 1
+},
+{
+"subcategory": "Conditions",
+"term_ja": "糖尿病",
+"reading": "とうにょうびょう",
+"en": "diabetes",
+"level": 1
+},
+{
+"subcategory": "Conditions",
+"term_ja": "心不全",
+"reading": "しんふぜん",
+"en": "heart failure",
+"level": 2
+},
+{
+"subcategory": "Conditions",
+"term_ja": "心筋梗塞",
+"reading": "しんきんこうそく",
+"en": "myocardial infarction",
+"level": 2
+},
+{
+"subcategory": "Conditions",
+"term_ja": "脳卒中",
+"reading": "のうそっちゅう",
+"en": "stroke",
+"level": 2
+},
+{
+"subcategory": "Conditions",
+"term_ja": "不整脈",
+"reading": "ふせいみゃく",
+"en": "arrhythmia",
+"level": 2
+},
+{
+"subcategory": "Conditions",
+"term_ja": "腫瘍",
+"reading": "しゅよう",
+"en": "tumor",
+"level": 2
+},
+{
+"subcategory": "Conditions",
+"term_ja": "悪性腫瘍",
+"reading": "あくせいしゅよう",
+"en": "malignant tumor",
+"level": 2
+},
+{
+"subcategory": "Conditions",
+"term_ja": "転移",
+"reading": "てんい",
+"en": "metastasis",
+"level": 2
+},
+{
+"subcategory": "Conditions",
+"term_ja": "感染症",
+"reading": "かんせんしょう",
+"en": "infectious disease",
+"level": 1
+},
+{
+"subcategory": "Conditions",
+"term_ja": "炎症",
+"reading": "えんしょう",
+"en": "inflammation",
+"level": 1
+},
+{
+"subcategory": "Conditions",
+"term_ja": "骨折",
+"reading": "こっせつ",
+"en": "fracture",
+"level": 1
+},
+{
+"subcategory": "Conditions",
+"term_ja": "認知症",
+"reading": "にんちしょう",
+"en": "dementia",
+"level": 1
+},
+{
+"subcategory": "Conditions",
+"term_ja": "喘息",
+"reading": "ぜんそく",
+"en": "asthma",
+"level": 2
+},
+{
+"subcategory": "Treatment",
+"term_ja": "投薬",
+"reading": "とうやく",
+"en": "medication",
+"level": 2
+},
+{
+"subcategory": "Treatment",
+"term_ja": "用量",
+"reading": "ようりょう",
+"en": "dose",
+"level": 2
+},
+{
+"subcategory": "Treatment",
+"term_ja": "点滴",
+"reading": "てんてき",
+"en": "intravenous drip",
+"level": 1
+},
+{
+"subcategory": "Treatment",
+"term_ja": "注射",
+"reading": "ちゅうしゃ",
+"en": "injection",
+"level": 1
+},
+{
+"subcategory": "Treatment",
+"term_ja": "手術",
+"reading": "しゅじゅつ",
+"en": "surgery",
+"level": 1
+},
+{
+"subcategory": "Treatment",
+"term_ja": "麻酔",
+"reading": "ますい",
+"en": "anesthesia",
+"level": 1
+},
+{
+"subcategory": "Treatment",
+"term_ja": "化学療法",
+"reading": "かがくりょうほう",
+"en": "chemotherapy",
+"level": 2
+},
+{
+"subcategory": "Treatment",
+"term_ja": "放射線治療",
+"reading": "ほうしゃせんちりょう",
+"en": "radiation therapy",
+"level": 2
+},
+{
+"subcategory": "Treatment",
+"term_ja": "抗生物質",
+"reading": "こうせいぶっしつ",
+"en": "antibiotic",
+"level": 1
+},
+{
+"subcategory": "Treatment",
+"term_ja": "鎮痛剤",
+"reading": "ちんつうざい",
+"en": "painkiller",
+"level": 1
+},
+{
+"subcategory": "Treatment",
+"term_ja": "経過観察",
+"reading": "けいかかんさつ",
+"en": "watchful follow-up",
+"level": 2
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "臨床試験",
+"reading": "りんしょうしけん",
+"en": "clinical trial",
+"level": 1
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "治験",
+"reading": "ちけん",
+"en": "clinical trial for drug approval",
+"level": 2
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "被験者",
+"reading": "ひけんしゃ",
+"en": "study participant",
+"level": 2
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "有害事象",
+"reading": "ゆうがいじしょう",
+"en": "adverse event",
+"level": 2
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "無作為化",
+"reading": "むさくいか",
+"en": "randomization",
+"level": 3
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "二重盲検",
+"reading": "にじゅうもうけん",
+"en": "double-blind",
+"level": 3
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "偽薬",
+"reading": "ぎやく",
+"en": "placebo",
+"level": 2
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "有効性",
+"reading": "ゆうこうせい",
+"en": "efficacy",
+"level": 2
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "安全性",
+"reading": "あんぜんせい",
+"en": "safety",
+"level": 1
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "主要評価項目",
+"reading": "しゅようひょうかこうもく",
+"en": "primary endpoint",
+"level": 3
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "治験実施計画書",
+"reading": "ちけんじっしけいかくしょ",
+"en": "study protocol",
+"level": 3
+},
+{
+"subcategory": "Clinical research",
+"term_ja": "倫理審査委員会",
+"reading": "りんりしんさいいんかい",
+"en": "ethics review board",
+"level": 3
+}
+]
