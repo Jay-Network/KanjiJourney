@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 旅路 (tabiji) icon, jworks:81's kit approved by Jay 2026-12-18; layers made by jworks:44 so the kanji fit the 66 dp safe circle. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background"/>
-    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <background android:drawable="@mipmap/ic_launcher_tabiji_bg"/>
+    <foreground android:drawable="@mipmap/ic_launcher_tabiji_fg"/>
+    <monochrome android:drawable="@mipmap/ic_launcher_tabiji_fg"/>
 </adaptive-icon>
