@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DECKS, deckById, LEVEL_NAMES, sections, termParts } from "@/lib/decks";
 import { compactKanji } from "@/lib/album-sets";
 import DeckPractice from "./deck-practice";
+import { APP } from "@/lib/app";
 
 export function generateStaticParams() {
   return DECKS.map(d => ({ id: d.id }));
@@ -10,7 +11,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const deck = deckById((await params).id);
-  return { title: deck ? `${deck.name} words — KanjiJourney` : "Word Decks — KanjiJourney" };
+  const app = APP === "eigo" ? "EigoJourney" : "KanjiJourney";
+  return { title: deck ? `${deck.name} words — ${app}` : `Word Decks — ${app}` };
 }
 
 export default async function DeckPage({ params }: { params: Promise<{ id: string }> }) {
@@ -26,15 +28,15 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
         <Link href="/" aria-label="All activities" className="inline-flex min-h-11 min-w-11 items-center justify-center text-xl text-muted">⌂</Link>
       </div>
       <h1 className="text-3xl font-semibold tracking-tight">{deck.name} <span lang="ja" className="font-kanji font-normal text-muted">{deck.ja}</span></h1>
-      <p className="mt-2 text-muted">{deck.rows.length} words, basic to advanced. Tap a kanji to meet it.</p>
-      <DeckPractice rows={deck.rows} />
+      <p className="mt-2 text-muted">{deck.rows.length} words, basic to advanced.{APP === "eigo" ? "" : " Tap a kanji to meet it."}</p>
+      <DeckPractice rows={deck.rows} eigo={APP === "eigo"} />
       {sections(deck).map(s => <section key={s.name} className="mt-10" aria-labelledby={`s-${s.name}`}>
         <h2 id={`s-${s.name}`} className="border-b border-ink pb-2 text-lg font-semibold">{s.name}</h2>
         <ul>
           {s.rows.map(r => <li key={r.term_ja} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
             <div className="min-w-0">
               <p lang="ja" className="font-kanji text-2xl leading-snug">
-                {termParts(r.term_ja).map((p, i) => p.kanji && known.has(p.text)
+                {termParts(r.term_ja).map((p, i) => p.kanji && known.has(p.text) && APP !== "eigo"
                   ? <Link key={i} href={`/kanji/${encodeURIComponent(p.text)}`} aria-label={`${p.text}: open its card`}
                       className="underline decoration-line decoration-1 underline-offset-4 hover:text-accent">{p.text}</Link>
                   : <span key={i}>{p.text}</span>)}

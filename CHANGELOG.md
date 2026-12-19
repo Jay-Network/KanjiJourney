@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.145 — 2026-12-18
+
+- EigoJourney web 0.1.0 (eigo.tutoringjay.com, Jay 12-18 20:2x "Create eigo.tutoringjay.com"): the KanjiJourney web engine built with NEXT_PUBLIC_APP=eigo and VERSION_FILE=EIGO_VERSION: English words for Japanese speakers, the eleven JDialogs-checked word decks turned around (Japanese first), JDialogs' Japanese interface text with the English under it, the same Google sign-in, game name and friends, version and Update in the header (web/EIGO_CHANGELOG.md). The KanjiJourney site looks the same (no version change there).
+
 ## 1.4.144 — 2026-12-18
 
 - Web 0.32.1: the 旅路 (tabiji) app icon on kanji.tutoringjay.com (home-screen icon, favicon, manifest). Android gets it in its own release.

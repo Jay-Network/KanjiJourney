@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "./auth-provider";
 import { signInConfigured } from "@/lib/auth";
+import { APP, BRAND } from "@/lib/app";
 
 function AccountLink() {
   const { user, owner, loading } = useAuth();
@@ -64,12 +65,14 @@ export default function SiteHeader({ version }: { version: string }) {
     <header className="sticky top-0 z-50 border-b border-line bg-paper text-ink ">
       <div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-2 px-3 sm:px-5">
         <Link href="/" className="inline-flex min-h-11 items-center text-sm font-bold tracking-tight sm:text-base">
-          Kanji<span className="text-accent">Journey</span>
+          {BRAND.first}<span className="text-accent">{BRAND.second}</span>
         </Link>
         <div className="flex shrink-0 items-center gap-2">
           <AccountLink />
-          <Link href="/updates" className="inline-flex min-h-11 items-center px-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline"
-            aria-label={`Version ${version}, see what's new`} title="What's new">v{version}</Link>
+          {APP === "eigo"
+            ? <span className="inline-flex min-h-11 items-center px-1 text-xs text-muted">v{version}</span>
+            : <Link href="/updates" className="inline-flex min-h-11 items-center px-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline"
+                aria-label={`Version ${version}, see what's new`} title="What's new">v{version}</Link>}
           <button
             type="button"
             onClick={update}

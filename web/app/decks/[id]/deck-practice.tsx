@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { DeckRow } from "@/lib/decks";
+import { EIGO_TEXT } from "@/lib/eigo-text";
 
 const LEVELS = [{ level: 0, name: "All" }, { level: 1, name: "Basic" }, { level: 2, name: "Intermediate" }, { level: 3, name: "Advanced" }];
 const ROUND = 10;
@@ -10,7 +11,9 @@ type Round = { queue: DeckRow[]; done: number; total: number; shown: boolean };
 
 /** Practice cards for a deck, either way round: the Japanese word first (a tap shows its reading and meaning) or the
  *  English first (a tap shows the Japanese and its reading). "Again" brings a card back at the end. */
-export default function DeckPractice({ rows }: { rows: DeckRow[] }) {
+export default function DeckPractice({ rows, eigo = false }: { rows: DeckRow[]; eigo?: boolean }) {
+  // EigoJourney: Japanese first is the point (a Japanese speaker learns the English); its labels come from JDialogs.
+  const say = (k: keyof typeof EIGO_TEXT, en: string) => eigo && EIGO_TEXT[k].ja ? `${EIGO_TEXT[k].ja} · ${EIGO_TEXT[k].en}` : en;
   const [level, setLevel] = useState(0);
   const [japaneseFirst, setJapaneseFirst] = useState(true);
   const [round, setRound] = useState<Round | null>(null);
@@ -40,7 +43,7 @@ export default function DeckPractice({ rows }: { rows: DeckRow[] }) {
           className={`rounded-sm px-3 text-sm ${japaneseFirst === ja ? "bg-ink text-card" : "border border-line text-muted"}`}>{ja ? "Japanese first" : "English first"}</button>)}
       </div>
       <button type="button" onClick={start} className="mt-4 w-full rounded-sm bg-accent px-4 font-semibold text-card">
-        Practice {Math.min(ROUND, rows.filter(r => !level || r.level === level).length)} words
+        {say("practice", `Practice ${Math.min(ROUND, rows.filter(r => !level || r.level === level).length)} words`)}
       </button>
     </>}
     {round && card && <>
@@ -55,11 +58,11 @@ export default function DeckPractice({ rows }: { rows: DeckRow[] }) {
               ? <><p lang="ja" className="text-lg text-muted">{card.reading}</p><p className="mt-1 text-lg">{card.en}</p></>
               : <><p lang="ja" className="font-kanji text-3xl">{card.term_ja}</p><p lang="ja" className="mt-1 text-lg text-muted">{card.reading}</p></>}
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => answer(true)} className="rounded-sm border border-line px-4">Again</button>
-              <button type="button" onClick={() => answer(false)} className="rounded-sm bg-accent px-4 font-semibold text-card">Got it</button>
+              <button type="button" onClick={() => answer(true)} className="rounded-sm border border-line px-4">{say("again", "Again")}</button>
+              <button type="button" onClick={() => answer(false)} className="rounded-sm bg-accent px-4 font-semibold text-card">{say("got_it", "Got it")}</button>
             </div>
           </div>
-        : <button type="button" onClick={() => setRound({ ...round, shown: true })} className="mt-6 w-full rounded-sm border border-ink px-4">{japaneseFirst ? "Show reading and meaning" : "Show the Japanese"}</button>}
+        : <button type="button" onClick={() => setRound({ ...round, shown: true })} className="mt-6 w-full rounded-sm border border-ink px-4">{japaneseFirst ? (eigo ? say("show", "Show the English") : "Show reading and meaning") : "Show the Japanese"}</button>}
     </>}
     {round && !card && <div className="text-center">
       <p className="font-semibold">Done: {round.total} words</p>

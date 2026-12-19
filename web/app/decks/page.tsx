@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { DECKS, GROUPS, LEVEL_NAMES } from "@/lib/decks";
+import { APP } from "@/lib/app";
 
-export const metadata = { title: "Word Decks — KanjiJourney" };
+export const metadata = { title: `Word Decks — ${APP === "eigo" ? "EigoJourney" : "KanjiJourney"}` };
 
 export default function DecksPage() {
   return <main className="flex-1 bg-paper text-ink">

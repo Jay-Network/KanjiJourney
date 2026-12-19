@@ -2,6 +2,8 @@ import Link from "next/link";
 import LevelCard from "@/components/level-card";
 import AlbumProgress from "@/components/album-progress";
 import { albumSets } from "@/lib/album-sets";
+import { APP } from "@/lib/app";
+import EigoHome from "@/components/eigo-home";
 
 // The school grades, the main path (Jay 12-18 18:44); Home shows the grade the player is on.
 const SETS = albumSets().filter(s => s.group === "grade")
@@ -16,6 +18,7 @@ const activities = [
 ];
 
 export default function Home() {
+  if (APP === "eigo") return <EigoHome />;
   return <main className="flex-1 bg-paper text-ink">
     <div className="mx-auto max-w-2xl px-5 pb-12 pt-10 sm:pt-16">
       <header className="mb-10">
