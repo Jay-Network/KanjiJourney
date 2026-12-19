@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.158 — 2026-12-19
+
+- Web 0.38.1: Brush finger and mouse sweeps thin out at the end instead of ending in a full-width dot. EigoJourney 0.3.3 same build. Android and iPad unchanged.
+
 ## 1.4.157 — 2026-12-19
 
 - Web 0.38.0: Brush draws with the iPad app's brush ink, and reads pen endings with the iPad's StrokeEndingDetector (finger and mouse keep the website's reader). EigoJourney 0.3.2 same build. Android and iPad unchanged.

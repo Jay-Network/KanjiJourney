@@ -1,4 +1,7 @@
 [
+  { "version": "0.38.1", "date": "2026-12-19", "items": [
+    "Brush: a sweep drawn with a finger now thins out at the end instead of ending in a round dot."
+  ] },
   { "version": "0.38.0", "date": "2026-12-19", "items": [
     "Brush: the ink is the iPad app's brush, and with a pen your endings are checked the way the iPad app checks them."
   ] },

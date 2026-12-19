@@ -50,12 +50,18 @@ function hasPen(points: InkPoint[]): boolean {
 /** CalligraphyCanvasUIView.pointData, finger branch: slow = heavy, fast = light. 0 pt/s -> 0.7, 1500+ pt/s -> 0.2.
  *  Speed is taken from the previous point; the first point has none (0.7). */
 export function fingerForces(points: InkPoint[]): number[] {
-  return points.map((p, i) => {
-    if (i === 0) return .7;
-    const q = points[i - 1], dt = (p.t - q.t) / 1000;
-    const velocity = dt > .0001 ? Math.hypot(p.x - q.x, p.y - q.y) * K / dt : 0;
-    return .7 - .5 * Math.min(1, velocity / 1500);
+  const out: number[] = [];
+  points.forEach((p, i) => {
+    if (i === 0) { out.push(.7); return; }
+    const q = points[i - 1], dt = (p.t - q.t) / 1000, d = Math.hypot(p.x - q.x, p.y - q.y);
+    // A point that adds no distance (most often the lift, where the finger leaves the glass on the last spot) keeps
+    // the force before it. Read as "speed 0" it drew a full-width dot at the end of every finger sweep, so a はらい
+    // ended like a とめ (tutoringjay:0's live check 12-19, web 0.38.0).
+    if (i > 1 && d < .25) { out.push(out[i - 1]); return; }
+    const velocity = dt > .0001 ? d * K / dt : 0;
+    out.push(.7 - .5 * Math.min(1, velocity / 1500));
   });
+  return out;
 }
 
 /** The force the iPad would have recorded at each point: the pen's pressure, or a finger's speed-made pressure. */

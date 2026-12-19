@@ -78,9 +78,11 @@ test('a finger or mouse gets the iPad finger pressure: 0.7 when still, 0.2 from 
   close(forces[0], .7);                      // first point: no speed yet
   close(forces[1], .7 - .5 * 500 / 1500);   // 500 pt/s
   close(forces[2], .2);                      // 3000 pt/s, capped at 1500
-  close(forces[3], .7);                      // did not move
+  // Did not move (a lift on the last spot): keeps the force before it. The iPad reads it as still (0.7), which drew a
+  // full-width dot at the end of every finger sweep on the website (tutoringjay:0's check 12-19); a deliberate change.
+  close(forces[3], .2);
   const w = brushWidths(points);
-  assert.ok(w[0] > w[1] && w[1] > w[2] && w[3] === w[0]);
+  assert.ok(w[0] > w[1] && w[1] > w[2] && w[3] === w[2]);
 });
 
 // --- One stroke per ending, as point lists ----------------------------------------------------------------------
@@ -160,4 +162,17 @@ test('the end window is the last 20% of the points (at least 4), and equal-looki
   const read = readEnding(points);
   close(read.scores.tome, .75, 1e-12); close(read.scores.hane, .3, 1e-12); close(read.scores.harai, .75, 1e-12);
   close(read.endSpeed, 1, 1e-12); assert.equal(read.turn, 0); close(read.taper, .5);
+});
+
+// tutoringjay:0's live check 12-19 (web 0.38.0): every finger sweep ended in a full-width dot, because the lift point
+// sits on the last spot and read as "speed 0". It now keeps the width before it, so a fast finger sweep ends thin.
+test('finger ink: a lift on the last spot keeps the thin end of a fast sweep (no dot)', () => {
+  const pts = [];
+  for (let i = 0; i <= 12; i++) pts.push({ x: 10 + i * 5, y: 10 + i * 5, t: i < 6 ? i * 40 : 200 + (i - 5) * 8, p: 0 });
+  const last = pts[pts.length - 1];
+  pts.push({ ...last, t: last.t + 5 });               // the lift: same spot
+  const w = brushWidths(pts);
+  assert.equal(w[w.length - 1], w[w.length - 2]);
+  assert.ok(w[w.length - 1] < w[0] * .7, `end ${w[w.length - 1]} vs start ${w[0]}`);
+  assert.ok(fingerForces(pts).at(-1) < .7);
 });

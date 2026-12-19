@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.38.1 — 2026-12-19
+
+- Brush, finger and mouse ink: a sweep no longer ends in a full-width dot. The lift point sits on the last spot, and the iPad's finger model read it as "speed 0", the widest ink, so every finger はらい ended like a とめ (found in tutoringjay:0's live check 12-19). A point that adds no distance now keeps the width before it; a fast finger sweep ends at about half the width (the iPad finger model's range), a pen sweep tapers to a fine tip. Grading is unchanged (lib/calligraphy.ts fingerForces, tests/stroke-ending.test.mjs).
+
 ## 0.38.0 — 2026-12-19
 
 - Brush uses the iPad app's calligraphy (Jay 12-18 18:58: "can't we use the actual calligraphy mode we developed for iPad mode?"). The ink follows the iPad brush's width model (BrushEngine.swift: pressure curve for a pen, speed for a finger, the brush's soft edge), so sweeps taper to a fine tip. A pen stroke's ending (とめ, はね, はらい) is read by a line-for-line port of the iPad's StrokeEndingDetector (velocity, direction and pressure profile, the same thresholds; 1 board unit = 7.34 pt of the iPad canvas). A finger or mouse stroke keeps the website's own reader, unchanged, because the iPad's is built on pressure and read finger sweeps as stops in our check. Not ported: Pencil tilt, dry-brush texture. lib/calligraphy.ts (ipadEnding, fingerEnding, brushWidths), tests/stroke-ending.test.mjs.
