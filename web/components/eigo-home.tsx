@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SupportLink from "@/components/support-link";
 import { DECKS, GROUPS } from "@/lib/decks";
 import { EIGO_TEXT } from "@/lib/eigo-text";
 
@@ -49,6 +50,7 @@ export default function EigoHome() {
         <a href="https://kanji.tutoringjay.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">KanjiJourney: kanji for English speakers<span className="text-muted" aria-hidden="true">→</span></a>
         <a href="https://books.jayismocking.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Books<span className="text-muted" aria-hidden="true">→</span></a>
         <a href="https://boston-j-lounge.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Tuesday dinner, Boston J Lounge<span className="text-muted" aria-hidden="true">→</span></a>
+        <SupportLink className="flex min-h-11 items-center justify-between gap-3 hover:text-accent" />
       </nav>
     </div>
   </main>;

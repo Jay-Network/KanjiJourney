@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SupportLink from "@/components/support-link";
 import LevelCard from "@/components/level-card";
 import AlbumProgress from "@/components/album-progress";
 import { albumSets } from "@/lib/album-sets";
@@ -56,6 +57,7 @@ export default function Home() {
         <a href="https://eigo.tutoringjay.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">EigoJourney: English words for Japanese speakers<span className="text-muted" aria-hidden="true">→</span></a>
         <a href="https://books.jayismocking.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Books<span className="text-muted" aria-hidden="true">→</span></a>
         <a href="https://boston-j-lounge.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Tuesday dinner, Boston J Lounge<span className="text-muted" aria-hidden="true">→</span></a>
+        <SupportLink className="flex min-h-11 items-center justify-between gap-3 hover:text-accent" />
       </nav>
       <details className="mt-8 text-sm text-muted">
         <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="About KanjiJourney">i</summary>

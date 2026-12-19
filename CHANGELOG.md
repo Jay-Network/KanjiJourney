@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.150 — 2026-12-19
+
+- Web 0.34.0 and EigoJourney 0.1.3: a Support this project link at the end of Home's More from Jay row (Jay's "Yes" 12-19), hidden for his students. Android and iPad unchanged.
+
 ## 1.4.149 — 2026-12-19
 
 - Web 0.33.0: levels sit in one row of closed dropdowns (School grade, Practice sets, JLPT) on Album, Battle, Quiz and Browse, and deck groups open from closed rows (Jay 12-19 00:28: "Don't clutter the UI, especially the top"); the Brush guide is the kanji as a brush calligrapher wrote it (Yuji Syuku, 楷書, SIL OFL), with tapered はらい, stopped とめ and flicked はね; Home links EigoJourney in More from Jay. EigoJourney 0.1.2: English A2 (1,980 everyday words) and the same tidier top. Android and iPad unchanged.

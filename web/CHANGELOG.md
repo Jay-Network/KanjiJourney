@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.34.0 — 2026-12-19
+
+- Support this project (Jay 12-19 on the TutoringJay bot, to "Want the donation link added to the websites?": "Yes"): one plain link at the end of Home's More from Jay row, to the Stripe page Jay set up (the giver picks the amount), with client_reference_id=kanjijourney so the books can tell the sites apart; it opens in a new tab. Never on a practice, album, battle or reading screen (tests/support-link.test.mjs), and never shown to a signed-in student (an account with its own practice set; hidden until that is checked, and hidden if the check fails).
+- Level dropdowns stay on one row at phone width: with practice sets there are three, and in 0.33.0 the third wrapped to a second line at 390 px; the boxes now shrink (long names end in …) instead.
+
 ## 0.33.0 — 2026-12-19
 
 - Levels as dropdowns (Jay 12-19 00:28: "Instead of listing all levels next to each other, make a dropdown for each category. Don't clutter the UI, especially the top"): Album, Battle, Quiz and Browse show one compact row with a closed dropdown per category, School grade, Practice sets (only when the account has any) and JLPT; the one holding the current level shows it (components/level-select.tsx, native selects, 44 px, touch and keyboard). Deck practice: level and side first are two dropdowns in one row. The Decks page and EigoJourney's Home keep each deck group closed behind its name.

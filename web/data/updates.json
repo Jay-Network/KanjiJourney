@@ -1,4 +1,7 @@
 [
+  { "version": "0.34.0", "date": "2026-12-19", "items": [
+    "Home: a Support this project link at the end of More from Jay, if you would like to help keep KanjiJourney free."
+  ] },
   { "version": "0.33.0", "date": "2026-12-19", "items": [
     "A tidier top: levels sit in one row of dropdowns, School grade, Practice sets and JLPT, and deck groups open when you tap them.",
     "Brush: the guide is now real brush calligraphy, so sweeps taper, stops stop and flicks flick, as a brush leaves them.",
