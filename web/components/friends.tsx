@@ -6,7 +6,10 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "./auth-provider";
 import { PickName } from "./live-battle";
 import { addFriend, answerFriend, battleCalls, friendsList, me as readMe, removeFriend, renewCode, takeNews,
-  type AddAnswer, type FriendRow, type Me } from "@/lib/rival-cloud";
+  wordBattleCalls, type AddAnswer, type FriendRow, type Me, type WordCall } from "@/lib/rival-cloud";
+
+/** "quantum" -> "Quantum", "english-grammar" -> "English grammar" (the deck list stays out of this page). */
+const deckLabel = (set: string) => set.charAt(0).toUpperCase() + set.slice(1).replace(/-/g, " ");
 
 // Friends (Jay 12-14: "add others as friends so they can battle with real people and make friends"). Kids' rules:
 // friends only by a code given in person or by both tapping Add friend after a battle; game names from a list; no
@@ -32,6 +35,8 @@ export default function Friends() {
   const [naming, setNaming] = useState(false);
   const [rows, setRows] = useState<FriendRow[] | null>(null);
   const [calls, setCalls] = useState<{ id: number; name: string }[]>([]);
+  // A friend waiting to battle me on a word deck (012): the deck page opens the battle with them.
+  const [wordCalls, setWordCalls] = useState<WordCall[]>([]);
   const [code, setCode] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -41,9 +46,10 @@ export default function Friends() {
   const [news, setNews] = useState<string[]>([]);
 
   const refresh = useCallback(async () => {
-    const [list, waiting] = await Promise.all([friendsList(), battleCalls()]);
+    const [list, waiting, words] = await Promise.all([friendsList(), battleCalls(), wordBattleCalls()]);
     if (list) setRows(list);
     setCalls(waiting ?? []);
+    setWordCalls((words ?? []).filter(w => /^[a-z0-9-]{1,40}$/.test(w.deck_set)));
   }, []);
   useEffect(() => {
     if (!user) return;
@@ -101,6 +107,11 @@ export default function Friends() {
     {calls.map(c => <div key={c.id} className="mt-4 flex items-center gap-3 border border-accent bg-card p-4" role="status">
       <p className="flex-1 font-semibold">{c.name} wants to battle!</p>
       <Link href={battle(c)} className={`${button} flex items-center bg-accent text-paper`}>Battle</Link>
+    </div>)}
+    {wordCalls.map(c => <div key={`w${c.id}`} className="mt-4 flex items-center gap-3 border border-accent bg-card p-4" role="status">
+      <p className="flex-1 font-semibold">{c.name} wants a word battle: {deckLabel(c.deck_set)}</p>
+      <Link href={`/decks/${c.deck_set}?friend=${c.id}&name=${encodeURIComponent(c.name)}`}
+        className={`${button} flex items-center bg-accent text-paper`}>Word battle</Link>
     </div>)}
 
     <div className={card}>

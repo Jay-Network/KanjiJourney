@@ -59,3 +59,11 @@ export const reportDeckBattle = (link: number, won: boolean) => run("kanji_repor
 export const takeNews = () => call<{ name: string; kind: "beat_your_deck" | "lost_to_your_deck"; created_at: string }[]>("kanji_take_news");
 export const findFriend = async (deck: DeckEntry[], link: number) =>
   first(await call<Found[]>("kanji_find_friend", { p_deck: deck, p_link: link }));
+
+// Battling one friend on a word deck (012_kanji_word_battles.sql): {set: deck id, w: row numbers}. The battle itself
+// runs through getMatch / sendMove like a kanji match; its row is a real kanji_matches row with kind = 'word'.
+export type WordCall = { id: number; name: string; deck_set: string };
+export const findFriendWords = async (deck: { set: string; w: number[] }, link: number) =>
+  first(await call<Found[]>("kanji_find_friend_words", { p_deck: deck, p_link: link }));
+export const stopFindingWords = () => run("kanji_stop_finding_words");
+export const wordBattleCalls = () => call<WordCall[]>("kanji_word_battle_calls");

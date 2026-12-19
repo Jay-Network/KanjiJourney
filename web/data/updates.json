@@ -1,4 +1,7 @@
 [
+  { "version": "0.36.0", "date": "2026-12-19", "items": [
+    "Battle a friend on any word deck: signed in, press Battle a friend on the deck. The winner's words go up a level."
+  ] },
   { "version": "0.35.1", "date": "2026-12-19", "items": [
     "The Admin and Account link at the top no longer blinks out for a moment when the page reloads."
   ] },

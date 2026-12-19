@@ -54,3 +54,35 @@ test('a fight: right answers knock out the rival, wrong answers lose the word as
   assert.equal(g.over, 'lost');
   assert.equal(wb.answerFight(g, true), g);   // a finished fight does not change
 });
+
+// Two friends on one deck (hub 012): the state both browsers share through kanji_match_move.
+test('friend battle: right knocks out the friend\'s first word still in, wrong loses the word asked', () => {
+  const sizes = { a: 3, b: 2 };
+  let s = wb.newFriendState();
+  let r = wb.friendAnswer(s, 'a', true, sizes);           // a right: b loses word 0
+  assert.deepEqual(r.state.out, { a: [], b: [0] }); assert.equal(r.state.ask.a, 1); assert.equal(r.winner, null);
+  assert.deepEqual(r.state.last, { by: 'a', word: 0, right: true });
+  r = wb.friendAnswer(r.state, 'b', false, sizes);        // b wrong on word 0: already out, b's next asked is 1
+  assert.deepEqual(r.state.out.b, [0]); assert.equal(r.state.ask.b, 1);
+  r = wb.friendAnswer(r.state, 'a', false, sizes);        // a wrong on word 1: out
+  assert.deepEqual(r.state.out.a, [1]); assert.equal(r.state.ask.a, 2);
+  r = wb.friendAnswer(r.state, 'a', true, sizes);         // a right: b's last word out, a wins
+  assert.equal(r.winner, 'a');
+  s = wb.newFriendState();
+  r = wb.friendAnswer(wb.friendAnswer(s, 'b', false, { a: 2, b: 2 }).state, 'b', false, { a: 2, b: 2 });
+  assert.equal(r.winner, 'a');                            // b lost both words
+});
+
+test('friend battle: the hub\'s state is read safely, and word decks are checked like 012', () => {
+  const sizes = { a: 5, b: 5 };
+  assert.deepEqual(wb.readFriendState({}, sizes), wb.newFriendState());
+  assert.deepEqual(wb.readFriendState(null, sizes), wb.newFriendState());
+  assert.deepEqual(wb.readFriendState({ v: 1, out: { a: [9], b: [] }, ask: { a: 0, b: 0 } }, sizes), wb.newFriendState());
+  const ok = { v: 1, out: { a: [1], b: [0, 2] }, ask: { a: 2, b: 3 }, last: { by: 'b', word: 1, right: true } };
+  assert.deepEqual(wb.readFriendState(ok, sizes), ok);
+  assert.ok(wb.validWordDeck({ set: 'quantum', w: [0, 4, 9, 20, 61] }, 62));
+  assert.ok(!wb.validWordDeck({ set: 'quantum', w: [1, 1] }, 62));
+  assert.ok(!wb.validWordDeck({ set: 'quantum', w: [1] }, 62));
+  assert.ok(!wb.validWordDeck({ set: 'quantum', w: [1, 62] }, 62));
+  assert.ok(!wb.validWordDeck({ set: 'Quantum!', w: [1, 2] }, 62));
+});

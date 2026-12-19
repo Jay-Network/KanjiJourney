@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.154 — 2026-12-19
+
+- Web 0.36.0 and EigoJourney 0.3.0: battle a friend on a word deck (tutoringjay:0 dlg-2e0966ed). Signed in, Battle a friend on a deck; the friend presses Word battle on their Friends page; the hub (012, applied by jayhub:110) keeps it as a real-player match of kind 'word'; the winner's words go up a level. Android and iPad unchanged.
+
 ## 1.4.153 — 2026-12-19
 
 - Android: Settings > Admin (shown only to the admin account) has a "Students" row that opens https://kanji.tutoringjay.com/admin, where he adds a student, edits one and puts them in groups (Jay 12-16 15:30 via the TutoringJay bot: "on the admin dashboard of all my websites and apps, I should be able to add new students, edit their info, and organize them"; jworks:20 #972). One student list for web, Android and iPad.

@@ -1,15 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { DeckRow } from "@/lib/decks";
 import { EIGO_TEXT } from "@/lib/eigo-text";
 import pick from "@/components/level-select.module.css";
 import DeckBattle from "./deck-battle";
+import FriendBattle from "./friend-battle";
+import { useAuth } from "@/components/auth-provider";
 
 const LEVELS = [{ level: 0, name: "All" }, { level: 1, name: "Basic" }, { level: 2, name: "Intermediate" }, { level: 3, name: "Advanced" }];
 const ROUND = 10;
 
 type Round = { queue: DeckRow[]; done: number; total: number; shown: boolean };
+
+// A friend's word-battle invite from the Friends page arrives as ?friend=<link>&name=<name>.
+const noSubscribe = () => () => {};
+function inviteFrom(search: string): { link: number; name: string } | null {
+  const q = new URLSearchParams(search);
+  const link = Number(q.get("friend"));
+  return Number.isInteger(link) && link > 0 ? { link, name: (q.get("name") ?? "your friend").slice(0, 40) } : null;
+}
 
 /** EigoJourney: the Japanese label over the English one, so a two-language button never wraps mid-phrase. */
 function Stacked({ k, en, eigo }: { k: keyof typeof EIGO_TEXT; en: string; eigo: boolean }) {
@@ -26,6 +36,11 @@ export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: s
   const [japaneseFirst, setJapaneseFirst] = useState(true);
   const [round, setRound] = useState<Round | null>(null);
   const [battle, setBattle] = useState(false);
+  const signedIn = Boolean(useAuth().user);
+  const search = useSyncExternalStore(noSubscribe, () => window.location.search, () => "");
+  const invite = inviteFrom(search);
+  const [friend, setFriend] = useState<"choose" | "closed" | null>(null);
+  const friendOpen = friend === "choose" || (friend === null && invite !== null && signedIn);
 
   function start() {
     const pool = rows.filter(r => !level || r.level === level);
@@ -41,9 +56,12 @@ export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: s
 
   const card = round?.queue[0];
   return <section aria-label="Practice" className="mt-6 border border-line bg-card p-5">
-    {battle && <DeckBattle deckId={deckId} rows={rows.filter(r => !level || r.level === level)} all={rows}
+    {friendOpen && <FriendBattle deckId={deckId} rows={rows} pool={rows.filter(r => !level || r.level === level)}
+      japaneseFirst={japaneseFirst} eigo={eigo} start={friend === "choose" ? undefined : invite ?? undefined}
+      onDone={() => { setFriend("closed"); if (invite) window.history.replaceState(null, "", window.location.pathname); }} />}
+    {battle && !friendOpen && <DeckBattle deckId={deckId} rows={rows.filter(r => !level || r.level === level)} all={rows}
       japaneseFirst={japaneseFirst} eigo={eigo} onDone={() => setBattle(false)} />}
-    {!round && !battle && <>
+    {!round && !battle && !friendOpen && <>
       <h2 className="font-semibold">Practice</h2>
       {/* Two closed dropdowns in one row, not two rows of buttons (Jay 12-19 00:28: "Don't clutter the UI"). */}
       <div className={pick.row}>
@@ -65,6 +83,9 @@ export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: s
       {/* Words level up when a battle is won (Jay 12-19 00:03). */}
       <button type="button" onClick={() => setBattle(true)} disabled={rows.filter(r => !level || r.level === level).length < 2}
         className="mt-2 w-full rounded-sm border border-ink px-4 font-semibold"><Stacked k="battle" en="Word battle" eigo={eigo} /></button>
+      {/* Two friends on this deck (tutoringjay:0 dlg-2e0966ed; hub 012). Friends need a sign-in. */}
+      {signedIn && <button type="button" onClick={() => setFriend("choose")}
+        className="mt-2 w-full rounded-sm border border-line px-4">Battle a friend</button>}
     </>}
     {round && card && <>
       <p className="text-xs text-muted">{round.done} of {round.total}</p>

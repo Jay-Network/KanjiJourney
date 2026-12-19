@@ -74,3 +74,60 @@ export function answerFight(f: WordFight, right: boolean): WordFight {
   do { asked = (asked + 1) % f.mine; } while (out.includes(asked));
   return { ...f, rival, out, asked, over: null };
 }
+
+// --- Two friends on one word deck (hub 012: kind = 'word' matches, turn by turn through kanji_match_move). ---
+// Each player brings 2 to 5 words of the deck as row numbers. On your turn you are asked your next word that is
+// still in: right knocks out the friend's first word still in, wrong loses the word asked. The state is written by
+// the player whose turn it was, so both browsers always draw the same battle.
+
+export type WordDeck = { set: string; w: number[] };
+export type Side = "a" | "b";
+export type FriendState = { v: 1; out: { a: number[]; b: number[] }; ask: { a: number; b: number };
+  last: { by: Side; word: number; right: boolean } | null };
+
+export function newFriendState(): FriendState {
+  return { v: 1, out: { a: [], b: [] }, ask: { a: 0, b: 0 }, last: null };
+}
+
+const indexList = (x: unknown, size: number): number[] | null =>
+  Array.isArray(x) && x.every(n => Number.isInteger(n) && n >= 0 && n < size) ? [...new Set(x as number[])] : null;
+
+/** The state as the hub holds it; anything malformed (or the empty {} of a new match) reads as a fresh battle. */
+export function readFriendState(x: unknown, sizes: { a: number; b: number }): FriendState {
+  const s = x as Partial<FriendState> | null;
+  if (!s || s.v !== 1 || !s.out || !s.ask) return newFriendState();
+  const outA = indexList(s.out.a, sizes.a), outB = indexList(s.out.b, sizes.b);
+  const askA = s.ask.a, askB = s.ask.b;
+  if (!outA || !outB || !Number.isInteger(askA) || !Number.isInteger(askB) || askA < 0 || askA >= sizes.a || askB < 0 || askB >= sizes.b)
+    return newFriendState();
+  const last = s.last && (s.last.by === "a" || s.last.by === "b") && Number.isInteger(s.last.word) && typeof s.last.right === "boolean"
+    ? { by: s.last.by, word: s.last.word, right: s.last.right } : null;
+  return { v: 1, out: { a: outA, b: outB }, ask: { a: askA, b: askB }, last };
+}
+
+/** A word deck sent to the hub: {set, w: 2..5 different row numbers}, as 012's kanji_valid_word_deck wants it. */
+export function validWordDeck(d: WordDeck, rows: number): boolean {
+  return /^[a-z0-9-]{1,40}$/.test(d.set) && d.w.length >= 2 && d.w.length <= 5 && new Set(d.w).size === d.w.length
+    && d.w.every(n => Number.isInteger(n) && n >= 0 && n < rows && n <= 9999);
+}
+
+/** One answer by `side`: the new state and the winner, if the battle is over. */
+export function friendAnswer(s: FriendState, side: Side, right: boolean, sizes: { a: number; b: number }):
+  { state: FriendState; winner: Side | null } {
+  const other: Side = side === "a" ? "b" : "a";
+  const out = { a: [...s.out.a], b: [...s.out.b] };
+  const word = s.ask[side];
+  if (right) {
+    const knock = [...Array(sizes[other]).keys()].find(i => !out[other].includes(i));
+    if (knock !== undefined) out[other].push(knock);
+  } else if (!out[side].includes(word)) out[side].push(word);
+  const ask = { ...s.ask };
+  if (out[side].length < sizes[side]) {
+    let next = word;
+    do { next = (next + 1) % sizes[side]; } while (out[side].includes(next));
+    ask[side] = next;
+  }
+  const state: FriendState = { v: 1, out, ask, last: { by: side, word, right } };
+  const winner = out[other].length >= sizes[other] ? side : out[side].length >= sizes[side] ? other : null;
+  return { state, winner };
+}
