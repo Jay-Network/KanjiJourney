@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.153 — 2026-12-19
+
+- Android: Settings > Admin (shown only to the admin account) has a "Students" row that opens https://kanji.tutoringjay.com/admin, where he adds a student, edits one and puts them in groups (Jay 12-16 15:30 via the TutoringJay bot: "on the admin dashboard of all my websites and apps, I should be able to add new students, edit their info, and organize them"; jworks:20 #972). One student list for web, Android and iPad.
+
 ## 1.4.152 — 2026-12-19
 
 - Web 0.35.1 and EigoJourney 0.2.1: EigoJourney's word battle in JDialogs' Japanese; its Again and Got it buttons no longer wrap; /admin names the right app; the header account link stays put on reload. Android and iPad unchanged.

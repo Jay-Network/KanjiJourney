@@ -1,5 +1,8 @@
 package com.jworks.kanjijourney.android.ui.settings
 
+import androidx.compose.ui.platform.LocalContext
+import android.net.Uri
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -243,6 +246,19 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 SettingsSection(title = "Admin", icon = Icons.Default.Build) {
+                    // Jay 12-16: add, edit and organize students from every app's admin. One list for all
+                    // platforms: the website's Students section (Add student, Edit, Group).
+                    val context = LocalContext.current
+                    ClickableSetting(
+                        title = "Students",
+                        subtitle = "Add, edit and group students",
+                        onClick = {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://kanji.tutoringjay.com/admin"))
+                            )
+                        }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "View app as different user level",
                         style = MaterialTheme.typography.bodySmall,
