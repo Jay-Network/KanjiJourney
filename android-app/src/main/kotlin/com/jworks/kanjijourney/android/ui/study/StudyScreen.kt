@@ -355,12 +355,10 @@ fun StudyScreen(
             if (!canStart && selectedMode != null && !uiState.isPremium) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Upgrade to Premium to unlock this mode",
+                    text = "This mode is not in the free plan",
                     fontSize = 12.sp,
-                    color = StateColors.Gold,
-                    modifier = Modifier
-                        .clickable(onClick = onSubscriptionClick)
-                        .padding(4.dp)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(4.dp)
                 )
             }
 

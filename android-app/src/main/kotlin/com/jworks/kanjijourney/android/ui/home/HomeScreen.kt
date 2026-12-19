@@ -234,45 +234,6 @@ fun HomeScreen(
                 }
             }
 
-            // Upgrade banner for free users
-            if (!uiState.isPremium && !uiState.isAdmin) {
-                Spacer(modifier = Modifier.height(8.dp))
-                GlassCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onSubscriptionClick),
-                    borderColor = StateColors.Gold.copy(alpha = 0.35f)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column {
-                            Text(
-                                text = "Upgrade to Premium",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = StateColors.Gold
-                            )
-                            Text(
-                                text = "Unlock all modes & more",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = StateColors.Gold.copy(alpha = 0.7f)
-                            )
-                        }
-                        Text(
-                            text = "$4.99/mo",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = StateColors.Gold
-                        )
-                    }
-                }
-            }
-
             Spacer(modifier = Modifier.height(12.dp))
 
             // Streak card

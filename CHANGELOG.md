@@ -1,5 +1,10 @@
 # KanjiJourney Changelog
 
+## 1.4.147 — 2026-12-18
+
+- Android: the new app icon 旅路 (tabiji), from jworks:81's kit approved by Jay 12-18 20:50, as an adaptive icon (the kit's blue gradient behind white 旅路 sized to Android's safe circle, plus a themed monochrome layer). The old orange "+" icon is replaced.
+- Android: no button leads to portal.tutoringjay.com any more, which answers 404 on every page (tutoringjay:0 12-18 22:29). The Subscription screen says "Premium is not on sale right now." instead of the Upgrade and Manage buttons, the Home "Upgrade to Premium $4.99/mo" banner is gone, and Study's locked-mode line no longer links. The free plan is unchanged until Jay decides on free-for-everyone. Built and tested in CI; not yet seen on a device.
+
 ## 1.4.146 — 2026-12-18
 
 - Web 0.32.2: three more word decks checked by JDialogs (Japanese language terms 129, Biology 150, 3D modeling 141); EigoJourney 0.1.1: English A1 (1,000 everyday words, jworks:45's list with JDialogs' Japanese) and the same three decks. Android and iPad unchanged.
