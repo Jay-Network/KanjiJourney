@@ -43,3 +43,10 @@ test('EigoJourney English A1: 1,000 everyday words, each English word once, each
     assert.equal(r.level, 1);
   }
 });
+
+test('EigoJourney English A2: about 2,000 words, each English word once, each with its Japanese and reading', () => {
+  const rows = JSON.parse(fs.readFileSync('data/decks/eigo-a2.json'));
+  assert.ok(rows.length >= 1950 && rows.length <= 2000, String(rows.length));
+  assert.equal(new Set(rows.map(r => r.en)).size, rows.length);
+  for (const r of rows) assert.ok(r.term_ja && r.reading && r.en, JSON.stringify(r));
+});

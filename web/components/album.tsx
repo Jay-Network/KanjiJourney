@@ -9,6 +9,7 @@ import { LevelBadge, rarityStyle } from "./kanji-mark";
 import WritingPractice from "./writing-practice";
 import FreehandPractice from "./freehand-practice";
 import CalligraphyPractice from "./calligraphy-practice";
+import LevelSelect, { setGroups } from "./level-select";
 import { CALLIGRAPHY_LEVEL } from "@/lib/calligraphy";
 import { strokePaths } from "@/lib/writing";
 import SpeakingPractice from "./speaking-practice";
@@ -62,15 +63,7 @@ export default function Album({ sets: open }: { sets: Set[] }) {
   return <main className={styles.page}>
     <div className={styles.shell}>
       <div className={styles.heading}><h1>My Kanji Album</h1><Link href="/" aria-label="All activities">⌂</Link></div>
-      <div className={styles.tabs} role="group" aria-label="Choose an album">
-        {sets.filter(s => s.group !== "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
-          onClick={() => setSetId(s.id)}>{s.name}</button>)}
-      </div>
-      <div className={styles.tabs} role="group" aria-label="JLPT levels">
-        <span className={styles.tabLabel}>JLPT</span>
-        {sets.filter(s => s.group === "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
-          onClick={() => setSetId(s.id)}>{s.name}</button>)}
-      </div>
+      <LevelSelect groups={setGroups(sets)} value={selected.id} onChange={setSetId} label="Choose an album" />
       {ready ? <AlbumSet key={setId} set={ready} />
         : <p className={styles.subtitle} role="status">{failed ? `${selected.name} did not load. Check the connection and open it again.` : `Opening ${selected.name}…`}</p>}
     </div>

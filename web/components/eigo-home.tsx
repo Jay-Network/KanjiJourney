@@ -21,8 +21,13 @@ export default function EigoHome() {
       </header>
       <h2 className="text-xl font-semibold"><Both k="decks" /></h2>
       <p className="mt-1 mb-4 text-sm text-muted"><Both k="decks_note" /></p>
-      {GROUPS.filter(g => DECKS.some(d => d.group === g.id)).map(g => <nav key={g.id} aria-label={g.name} className="mb-8">
-        <h3 className="mb-2 text-sm font-semibold text-muted"><Both k={g.id === "work" ? "fields" : g.id === "english" ? "english" : "subjects"} /></h3>
+      {/* Each group closed behind its name (Jay 12-19 00:28: "Don't clutter the UI, especially the top"). */}
+      {GROUPS.filter(g => DECKS.some(d => d.group === g.id)).map(g => <details key={g.id} className="border-b border-line">
+        <summary className="fold flex min-h-11 items-center gap-3 py-3">
+          <h3 className="font-semibold"><Both k={g.id === "work" ? "fields" : g.id === "english" ? "english" : "subjects"} /></h3>
+          <span className="ml-auto text-sm text-muted">{DECKS.filter(d => d.group === g.id).length} decks</span>
+        </summary>
+        <nav aria-label={g.name} className="mb-6">
         <div className="border-t border-ink">
           {DECKS.filter(d => d.group === g.id).map(d => <Link key={d.id} href={`/decks/${d.id}`}
             className="group flex items-center gap-5 border-b border-line py-4">
@@ -34,7 +39,8 @@ export default function EigoHome() {
             <span className="text-muted" aria-hidden="true">→</span>
           </Link>)}
         </div>
-      </nav>)}
+        </nav>
+      </details>)}
       <Link href="/friends" className="flex min-h-14 items-center justify-between border-y border-line py-3 font-semibold hover:text-accent">
         <Both k="friends" /><span className="text-muted" aria-hidden="true">→</span>
       </Link>

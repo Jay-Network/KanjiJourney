@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { DeckRow } from "@/lib/decks";
 import { EIGO_TEXT } from "@/lib/eigo-text";
+import pick from "@/components/level-select.module.css";
 
 const LEVELS = [{ level: 0, name: "All" }, { level: 1, name: "Basic" }, { level: 2, name: "Intermediate" }, { level: 3, name: "Advanced" }];
 const ROUND = 10;
@@ -34,13 +35,19 @@ export default function DeckPractice({ rows, eigo = false }: { rows: DeckRow[]; 
   return <section aria-label="Practice" className="mt-6 border border-line bg-card p-5">
     {!round && <>
       <h2 className="font-semibold">Practice</h2>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Choose a level">
-        {LEVELS.map(l => <button key={l.level} type="button" aria-pressed={level === l.level} onClick={() => setLevel(l.level)}
-          className={`rounded-sm px-3 text-sm ${level === l.level ? "bg-accent text-card" : "border border-line text-muted"}`}>{l.name}</button>)}
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Which side first">
-        {[true, false].map(ja => <button key={String(ja)} type="button" aria-pressed={japaneseFirst === ja} onClick={() => setJapaneseFirst(ja)}
-          className={`rounded-sm px-3 text-sm ${japaneseFirst === ja ? "bg-ink text-card" : "border border-line text-muted"}`}>{ja ? "Japanese first" : "English first"}</button>)}
+      {/* Two closed dropdowns in one row, not two rows of buttons (Jay 12-19 00:28: "Don't clutter the UI"). */}
+      <div className={pick.row}>
+        <span className={pick.box} data-on>
+          <select aria-label="Level" value={level} onChange={e => setLevel(Number(e.target.value))}>
+            {LEVELS.map(l => <option key={l.level} value={l.level}>{l.level ? l.name : "All levels"}</option>)}
+          </select>
+        </span>
+        <span className={pick.box} data-on>
+          <select aria-label="Which side first" value={japaneseFirst ? "ja" : "en"} onChange={e => setJapaneseFirst(e.target.value === "ja")}>
+            <option value="ja">Japanese first</option>
+            <option value="en">English first</option>
+          </select>
+        </span>
       </div>
       <button type="button" onClick={start} className="mt-4 w-full rounded-sm bg-accent px-4 font-semibold text-card">
         {say("practice", `Practice ${Math.min(ROUND, rows.filter(r => !level || r.level === level).length)} words`)}

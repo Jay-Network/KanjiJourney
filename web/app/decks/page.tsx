@@ -12,8 +12,13 @@ export default function DecksPage() {
         <Link href="/" aria-label="All activities" className="inline-flex min-h-11 min-w-11 items-center justify-center text-xl text-muted">⌂</Link>
       </div>
       <p className="mb-6 text-muted">Words of a subject, basic to advanced. Tap a kanji in a word to meet it.</p>
-      {GROUPS.filter(g => DECKS.some(d => d.group === g.id)).map(g => <nav key={g.id} aria-labelledby={`g-${g.id}`} className="mb-8">
-        <h2 id={`g-${g.id}`} className="text-lg font-semibold">{g.name}</h2>
+      {/* Each group closed behind its name (Jay 12-19 00:28: "Don't clutter the UI, especially the top"). */}
+      {GROUPS.filter(g => DECKS.some(d => d.group === g.id)).map(g => <details key={g.id} className="border-b border-line">
+        <summary className="fold flex min-h-11 items-center gap-3 py-3">
+          <h2 className="text-lg font-semibold">{g.name}</h2>
+          <span className="ml-auto text-sm text-muted">{DECKS.filter(d => d.group === g.id).length} decks</span>
+        </summary>
+        <nav aria-label={g.name} className="mb-6">
         <p className="mb-2 text-sm text-muted">{g.note}</p>
         <div className="border-t border-ink">
         {DECKS.filter(d => d.group === g.id).map(d => {
@@ -29,7 +34,8 @@ export default function DecksPage() {
           </Link>;
         })}
         </div>
-      </nav>)}
+        </nav>
+      </details>)}
       <details className="mt-6 text-xs text-muted">
         <summary className="info-toggle flex min-h-11 w-11 items-center justify-center" aria-label="About the decks">i</summary>
         <p className="mt-2 leading-6">The Japanese words, their readings and their levels are checked by JDialogs, our Japanese team. More subjects are on the way: the ones taught at TutoringJay and the fields JDialogs interprets in.</p>

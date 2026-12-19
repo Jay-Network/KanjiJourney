@@ -13,6 +13,7 @@ import modeling3d from "@/data/decks/3d-modeling.json";
 import biology from "@/data/decks/biology.json";
 import japaneseLanguage from "@/data/decks/japanese-language.json";
 import eigoA1 from "@/data/decks/eigo-a1.json";
+import eigoA2 from "@/data/decks/eigo-a2.json";
 import { APP, type AppId } from "./app";
 export { termParts } from "./deck-text";
 
@@ -37,6 +38,7 @@ export const LEVEL_NAMES: Record<number, string> = { 1: "Basic", 2: "Intermediat
 
 const ALL_DECKS: Deck[] = [
   { id: "eigo-a1", name: "English A1", ja: "A1", note: "The first 1,000 everyday English words.", group: "english", apps: ["eigo"], rows: eigoA1 as DeckRow[] },
+  { id: "eigo-a2", name: "English A2", ja: "A2", note: "The next 2,000 everyday English words.", group: "english", apps: ["eigo"], rows: eigoA2 as DeckRow[] },
   { id: "physics", name: "Physics", ja: "物理", note: "From units and forces to relativity.", group: "subjects", rows: physics as DeckRow[] },
   { id: "quantum", name: "Quantum physics", ja: "量子", note: "Superposition, entanglement, the wavefunction.", group: "subjects", rows: quantum as DeckRow[] },
   { id: "math", name: "Math", ja: "数学", note: "Numbers, shapes, algebra and beyond.", group: "subjects", rows: math as DeckRow[] },

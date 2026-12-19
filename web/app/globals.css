@@ -31,6 +31,13 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-sans
 button, summary { cursor: pointer; }
 button, a[href] { min-height: 44px; touch-action: manipulation; }
 button:disabled { cursor: default; }
+/* A closed group with a chevron (Jay 12-19 00:28: "Don't clutter the UI"): <summary class="fold">. */
+details > summary.fold { list-style: none; }
+details > summary.fold::-webkit-details-marker { display: none; }
+details > summary.fold::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 4px 2px;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); }
+details[open] > summary.fold::after { margin: 4px 4px 0 2px; transform: rotate(225deg); }
+details > summary.fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* In the base layer, so a link's own display class (flex, block) still wins: outside a layer this rule beat Tailwind's
    utilities and squeezed the Home level card's Review and Achievements rows onto one line (BUG-037). */
 @layer base { a.text-sm { display: inline-flex; align-items: center; } }

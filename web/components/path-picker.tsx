@@ -1,14 +1,17 @@
-import Link from "next/link";
+"use client";
+
+import { useRouter } from "next/navigation";
+import LevelSelect from "@/components/level-select";
 import { PATH_ROWS } from "@/lib/path-choice";
 
-/** The school grades in one row (the main path), JLPT levels in a second, smaller row. */
+/** School grade and JLPT as two closed dropdowns in one row (Jay 12-19 00:28: "Don't clutter the UI, especially the top"). */
 export default function PathPicker({ current, base, center = false }: { current: string; base: string; center?: boolean }) {
-  return <nav aria-label="Choose kanji" className="space-y-2">
-    {PATH_ROWS.map(row => <div key={row.label || "grades"} className={`flex flex-wrap items-center gap-2 ${center ? "justify-center" : ""}`}>
-      {row.label && <span className="text-xs text-muted">{row.label}</span>}
-      {row.keys.map(({ key, name }) => <Link key={key} href={`${base}?set=${key}`} aria-current={key === current ? "page" : undefined}
-        className={`inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-medium transition ${
-          key === current ? "bg-accent text-paper" : "border border-line text-muted hover:bg-card"}`}>{name}</Link>)}
-    </div>)}
+  const router = useRouter();
+  const groups = PATH_ROWS.map(row => ({
+    label: row.label || "School grade",
+    options: row.keys.map(({ key, name }) => ({ id: key, name: row.label ? `${row.label} ${name}` : name })),
+  }));
+  return <nav aria-label="Choose kanji">
+    <LevelSelect groups={groups} value={current} onChange={key => router.push(`${base}?set=${key}`)} center={center} />
   </nav>;
 }

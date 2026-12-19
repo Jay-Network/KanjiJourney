@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import LevelSelect, { setGroups } from "./level-select";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rarity, xpForLevel, type Collection } from "@/lib/collection";
 import { checkSentence, sentenceStrike, SENTENCE_MAX, SENTENCE_SECONDS } from "@/lib/sentence-battle";
@@ -77,17 +78,7 @@ export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
   return <main className={styles.page}>
     <div className={styles.shell}>
       <div className={styles.heading}><h1>Battle</h1><span><Link href="/friends" className={styles.friendsLink}>Friends</Link><Link href="/" aria-label="All activities">⌂</Link></span></div>
-      {!fighting && <>
-        <div className={styles.tabs} role="group" aria-label="Choose an album">
-          {sets.filter(s => s.group !== "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
-            onClick={() => setSetId(s.id)}>{s.name}</button>)}
-        </div>
-        <div className={styles.tabs} role="group" aria-label="JLPT levels">
-          <span className={styles.tabLabel}>JLPT</span>
-          {sets.filter(s => s.group === "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
-            onClick={() => setSetId(s.id)}>{s.name}</button>)}
-        </div>
-      </>}
+      {!fighting && <LevelSelect groups={setGroups(sets)} value={selected.id} onChange={setSetId} label="Choose an album" />}
       {ready ? <BattleSet key={setId} set={ready} pool={pool} home={home} onFighting={setFighting} />
         : <p role="status" className="mt-6 text-sm text-muted">{failed ? `${selected.name} did not load. Check the connection and open it again.` : `Opening ${selected.name}…`}</p>}
     </div>

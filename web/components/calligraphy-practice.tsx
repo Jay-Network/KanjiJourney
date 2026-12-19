@@ -31,6 +31,17 @@ export default function CalligraphyPractice({ kanji, onComplete, onClose }: {
 }) {
   const paths = useMemo(() => strokePaths(kanji.strokeSvg), [kanji.strokeSvg]);
   const types = useMemo(() => kanji.strokeTypes ?? [], [kanji.strokeTypes]);
+  // The guide is the kanji as a calligrapher's brush wrote it (Yuji Syuku, 楷書): tapered はらい, stopped とめ, flicked
+  // はね (Jay 12-18 18:58). Until it loads, or if it cannot, the stroke lines guide as before.
+  const [guide, setGuide] = useState<string | null>(null);
+  useEffect(() => {
+    let gone = false;
+    void fetch(`/api/brush-guide?k=${encodeURIComponent(kanji.literal)}`)
+      .then(r => r.ok ? r.json() as Promise<{ path: string | null }> : null)
+      .then(body => { if (!gone && body?.path) setGuide(body.path); })
+      .catch(() => { /* the stroke lines stay as the guide */ });
+    return () => { gone = true; };
+  }, [kanji.literal]);
   const [strokes, setStrokes] = useState<InkPoint[][]>([]);
   const [ink, setInk] = useState<InkPoint[]>([]);
   const [grade, setGrade] = useState<CalligraphyGrade | null>(null);
@@ -108,7 +119,8 @@ export default function CalligraphyPractice({ kanji, onComplete, onClose }: {
     <div className={styles.boardWrap}>
       <svg className={styles.board} viewBox="0 0 109 109" aria-label={`Brush canvas for ${kanji.literal}`} role="img"
         onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={cancel} onLostPointerCapture={cancel}>
-        {paths.map((d, i) => <path key={i} d={d} className={styles.brushGuide} />)}
+        {guide ? <path d={guide} className={styles.brushGuideGlyph} data-guide="brush" />
+          : paths.map((d, i) => <path key={i} d={d} className={styles.brushGuide} />)}
         {strokes.map((points, i) => <Brush key={i} points={points} className={styles.brushInk} />)}
         {ink.length > 1 && <Brush points={ink} className={styles.brushInk} />}
       </svg>
@@ -143,6 +155,7 @@ export default function CalligraphyPractice({ kanji, onComplete, onClose }: {
       <summary className="info-toggle" aria-label="About brush practice">i</summary>
       <p>Brush opens when a kanji reaches level 2. Each stroke is checked in this browser: its shape and order, then how it ends. Every right ending earns 5 points; all endings right earns 20 more.</p>
       <p>A stop slows down and stays pressed; a flick turns sharply at the very end; a sweep keeps moving and lightens as it lifts. With a pen, pressure counts too.</p>
+      <p>The guide is the kanji in Yuji Syuku, a brush calligraphy typeface: © 2021 The Yuji Project Authors, <a href="/fonts/YujiSyuku-OFL.txt">SIL Open Font License 1.1</a>.</p>
       <p>Stroke paths and stroke types: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © 2009–2026 Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
     </details>
   </div>;

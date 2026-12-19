@@ -53,6 +53,7 @@ export default function Home() {
       {/* Community first (Jay 12-18 19:40): the other places Jay's learners meet. */}
       <nav aria-label="More from Jay" className="mt-6 border-b border-line pb-2 text-sm">
         <p className="py-2 font-semibold text-muted">More from Jay</p>
+        <a href="https://eigo.tutoringjay.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">EigoJourney: English words for Japanese speakers<span className="text-muted" aria-hidden="true">→</span></a>
         <a href="https://books.jayismocking.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Books<span className="text-muted" aria-hidden="true">→</span></a>
         <a href="https://boston-j-lounge.com" className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">Tuesday dinner, Boston J Lounge<span className="text-muted" aria-hidden="true">→</span></a>
       </nav>

@@ -1,0 +1,12 @@
+/* One compact row of closed dropdowns, one per category (Jay 12-19 00:28). */
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.center { justify-content: center; }
+.box { position: relative; display: inline-flex; }
+.box::after { content: ""; position: absolute; right: 12px; top: 50%; width: 7px; height: 7px; margin-top: -5px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+  color: var(--muted); pointer-events: none; }
+.box select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 34px 0 12px; border: 1px solid var(--line);
+  border-radius: 4px; background: var(--card); color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.box select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.box[data-on] select { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.box[data-on]::after { color: var(--ink); }

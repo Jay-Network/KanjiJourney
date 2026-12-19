@@ -2,6 +2,10 @@
 
 EigoJourney (eigo.tutoringjay.com): English words for Japanese speakers, built from the KanjiJourney web engine with NEXT_PUBLIC_APP=eigo and VERSION_FILE=EIGO_VERSION (one codebase, jworks:47; the Android app and its word lists are jworks:45's).
 
+## 0.1.2 — 2026-12-19
+
+- English A2: the next 1,980 everyday English words (jworks:45's list, Japanese checked by jdialogs:0; 20 left out on purpose: one offensive word and 19 first names, which are not vocabulary). The Brush guide change of KanjiJourney 0.33.0 rides along (EigoJourney does not show Brush). Home: each deck group sits closed behind its name, and deck practice picks level and side from two dropdowns in one row (Jay 12-19 00:28: "Don't clutter the UI").
+
 ## 0.1.1 — 2026-12-18
 
 - English A1: the first 1,000 everyday English words (jworks:45's word list from the EigoJourney app, each with its Japanese term and reading checked by jdialogs:0), shown first as "English words" (英単語); no example sentences yet, on purpose (the list's examples follow rare senses). Three more subject decks: Japanese language terms, Biology, 3D modeling.

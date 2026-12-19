@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.149 — 2026-12-19
+
+- Web 0.33.0: levels sit in one row of closed dropdowns (School grade, Practice sets, JLPT) on Album, Battle, Quiz and Browse, and deck groups open from closed rows (Jay 12-19 00:28: "Don't clutter the UI, especially the top"); the Brush guide is the kanji as a brush calligrapher wrote it (Yuji Syuku, 楷書, SIL OFL), with tapered はらい, stopped とめ and flicked はね; Home links EigoJourney in More from Jay. EigoJourney 0.1.2: English A2 (1,980 everyday words) and the same tidier top. Android and iPad unchanged.
+
 ## 1.4.148 — 2026-12-19
 
 - Android: KanjiJourney is free for everyone (Jay 12-19 00:23, his answer "1" to "free for everyone, with no Premium?", asked by tutoringjay:0). Every mode is open: Writing, Vocabulary, Camera, all grades, unlimited questions (one wrapper, di/AllModesOpen.kt, that every premium check reads; admins still read Admin and the Settings "view as" choice still wins). The Subscription page now only says "Every mode is open.", and the sign-in screen no longer mentions Premium. Same as the iPad since 1.4.138.

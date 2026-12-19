@@ -1,5 +1,11 @@
 # KanjiJourney Web changelog
 
+## 0.33.0 — 2026-12-19
+
+- Levels as dropdowns (Jay 12-19 00:28: "Instead of listing all levels next to each other, make a dropdown for each category. Don't clutter the UI, especially the top"): Album, Battle, Quiz and Browse show one compact row with a closed dropdown per category, School grade, Practice sets (only when the account has any) and JLPT; the one holding the current level shows it (components/level-select.tsx, native selects, 44 px, touch and keyboard). Deck practice: level and side first are two dropdowns in one row. The Decks page and EigoJourney's Home keep each deck group closed behind its name.
+- Brush guide from a real calligraphy typeface (Jay 12-18 18:58: "the background guide image must be from actual calligraphy set. The current one has the Harai ends looking like Tome, which is misleading"): the grey guide under the ink is now the kanji in Yuji Syuku, a brush-written 楷書 typeface (© 2021 The Yuji Project Authors, SIL OFL 1.1), so はらい taper, とめ stop and はね flick as a brush leaves them. scripts/brush-guides.py draws each of the 2,974 kanji into KanjiVG's 109 box (checked: the stroke lines run inside the brush strokes, so stroke checking is unchanged); data/kanji/brush-guides.json.gz, served one kanji at a time by /api/brush-guide. If a guide cannot load, the old stroke lines guide. Licence linked in the Brush i note.
+- Home: EigoJourney (eigo.tutoringjay.com, English words for Japanese speakers) is first in the More from Jay row (tutoringjay:0 12-18 23:5x). EigoJourney's own Home links back to KanjiJourney, Books and the Tuesday dinner.
+
 ## 0.32.2 — 2026-12-18
 
 - Word Decks: three more TutoringJay subjects, checked by jdialogs:0 from the subject agents' lists: Japanese language terms (129), Biology (150, with 顕性/潜性 for dominant/recessive) and 3D modeling (141; most 3D words stay in katakana in Japanese, so fewer kanji cards). The subject list is complete. Deck rows now key on term and English together (EigoJourney's English decks repeat some Japanese terms).
