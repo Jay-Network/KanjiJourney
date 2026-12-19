@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { DeckRow } from "@/lib/decks";
 import { EIGO_TEXT } from "@/lib/eigo-text";
 import pick from "@/components/level-select.module.css";
+import DeckBattle from "./deck-battle";
 
 const LEVELS = [{ level: 0, name: "All" }, { level: 1, name: "Basic" }, { level: 2, name: "Intermediate" }, { level: 3, name: "Advanced" }];
 const ROUND = 10;
@@ -12,12 +13,13 @@ type Round = { queue: DeckRow[]; done: number; total: number; shown: boolean };
 
 /** Practice cards for a deck, either way round: the Japanese word first (a tap shows its reading and meaning) or the
  *  English first (a tap shows the Japanese and its reading). "Again" brings a card back at the end. */
-export default function DeckPractice({ rows, eigo = false }: { rows: DeckRow[]; eigo?: boolean }) {
+export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: string; rows: DeckRow[]; eigo?: boolean }) {
   // EigoJourney: Japanese first is the point (a Japanese speaker learns the English); its labels come from JDialogs.
   const say = (k: keyof typeof EIGO_TEXT, en: string) => eigo && EIGO_TEXT[k].ja ? `${EIGO_TEXT[k].ja} · ${EIGO_TEXT[k].en}` : en;
   const [level, setLevel] = useState(0);
   const [japaneseFirst, setJapaneseFirst] = useState(true);
   const [round, setRound] = useState<Round | null>(null);
+  const [battle, setBattle] = useState(false);
 
   function start() {
     const pool = rows.filter(r => !level || r.level === level);
@@ -33,7 +35,9 @@ export default function DeckPractice({ rows, eigo = false }: { rows: DeckRow[]; 
 
   const card = round?.queue[0];
   return <section aria-label="Practice" className="mt-6 border border-line bg-card p-5">
-    {!round && <>
+    {battle && <DeckBattle deckId={deckId} rows={rows.filter(r => !level || r.level === level)} all={rows}
+      japaneseFirst={japaneseFirst} onDone={() => setBattle(false)} />}
+    {!round && !battle && <>
       <h2 className="font-semibold">Practice</h2>
       {/* Two closed dropdowns in one row, not two rows of buttons (Jay 12-19 00:28: "Don't clutter the UI"). */}
       <div className={pick.row}>
@@ -52,6 +56,9 @@ export default function DeckPractice({ rows, eigo = false }: { rows: DeckRow[]; 
       <button type="button" onClick={start} className="mt-4 w-full rounded-sm bg-accent px-4 font-semibold text-card">
         {say("practice", `Practice ${Math.min(ROUND, rows.filter(r => !level || r.level === level).length)} words`)}
       </button>
+      {/* Words level up when a battle is won (Jay 12-19 00:03). */}
+      <button type="button" onClick={() => setBattle(true)} disabled={rows.filter(r => !level || r.level === level).length < 2}
+        className="mt-2 w-full rounded-sm border border-ink px-4 font-semibold">Word battle</button>
     </>}
     {round && card && <>
       <p className="text-xs text-muted">{round.done} of {round.total}</p>

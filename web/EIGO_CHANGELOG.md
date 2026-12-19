@@ -2,6 +2,10 @@
 
 EigoJourney (eigo.tutoringjay.com): English words for Japanese speakers, built from the KanjiJourney web engine with NEXT_PUBLIC_APP=eigo and VERSION_FILE=EIGO_VERSION (one codebase, jworks:47; the Android app and its word lists are jworks:45's).
 
+## 0.2.0 — 2026-12-19
+
+- Words level up when a battle is won (Jay 12-19 00:03: "Let words level up when battle is won"): the same word battle on every deck, English A1 and A2 too. Its labels are in English for now; their Japanese comes from JDialogs.
+
 ## 0.1.3 — 2026-12-19
 
 - Support this project (Jay 12-19 on the TutoringJay bot, to "Want the donation link added to the websites?": "Yes"): the same link at the end of Home's More from Jay row, with client_reference_id=eigojourney; hidden for Jay's students.

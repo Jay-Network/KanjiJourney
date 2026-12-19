@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DECKS, deckById, LEVEL_NAMES, sections, termParts } from "@/lib/decks";
 import { compactKanji } from "@/lib/album-sets";
 import DeckPractice from "./deck-practice";
+import { WordLevel } from "./word-levels";
 import { APP } from "@/lib/app";
 
 export function generateStaticParams() {
@@ -29,7 +30,7 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
       </div>
       <h1 className="text-3xl font-semibold tracking-tight">{deck.name} <span lang="ja" className="font-kanji font-normal text-muted">{deck.ja}</span></h1>
       <p className="mt-2 text-muted">{deck.rows.length} words, basic to advanced.{APP === "eigo" ? "" : " Tap a kanji to meet it."}</p>
-      <DeckPractice rows={deck.rows} eigo={APP === "eigo"} />
+      <DeckPractice deckId={deck.id} rows={deck.rows} eigo={APP === "eigo"} />
       {sections(deck).map(s => <section key={s.name} className="mt-10" aria-labelledby={`s-${s.name}`}>
         <h2 id={`s-${s.name}`} className="border-b border-ink pb-2 text-lg font-semibold">{s.name}</h2>
         <ul>
@@ -44,7 +45,7 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
               <p lang="ja" className="text-sm text-muted">{r.reading}</p>
             </div>
             <div className="shrink-0 text-right">
-              <p className="text-sm">{r.en}</p>
+              <p className="text-sm">{r.en}<WordLevel deckId={deck.id} term={r.term_ja} en={r.en} /></p>
               <p className="text-xs text-muted">{LEVEL_NAMES[r.level]}</p>
             </div>
           </li>)}

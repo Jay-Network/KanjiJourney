@@ -1,4 +1,7 @@
 [
+  { "version": "0.35.0", "date": "2026-12-19", "items": [
+    "Word battle: fight with five words from any deck. Win, and every word in your deck goes up a level."
+  ] },
   { "version": "0.34.0", "date": "2026-12-19", "items": [
     "Home: a Support this project link at the end of More from Jay, if you would like to help keep KanjiJourney free."
   ] },

@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.151 — 2026-12-19
+
+- Web 0.35.0 and EigoJourney 0.2.0: word battles on every word deck; win, and every word in your deck goes up a level (Jay 12-19 00:03: "Let words level up when battle is won"). Android and iPad unchanged.
+
 ## 1.4.150 — 2026-12-19
 
 - Web 0.34.0 and EigoJourney 0.1.3: a Support this project link at the end of Home's More from Jay row (Jay's "Yes" 12-19), hidden for his students. Android and iPad unchanged.
