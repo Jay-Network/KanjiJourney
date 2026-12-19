@@ -1,4 +1,7 @@
 [
+  { "version": "0.31.0", "date": "2026-12-18", "items": [
+    "Kanji now follow the school grades, the way Japanese children learn them: Grade 1 to Grade 6, then Junior high. JLPT N5 to N1 is still there as an extra option."
+  ] },
   { "version": "0.30.3", "date": "2026-12-18", "items": [
     "More example sentences: 40 beginner kanji now show real sentences on their album cards, up from 10."
   ] },

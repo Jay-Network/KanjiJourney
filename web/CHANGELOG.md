@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.31.0 — 2026-12-18
+
+- Kanji by school grade (Jay 12-18 18:44, "Can't we organize kanjis based on how Japanese people learn them?"): the Album, Battle, Home, Kanji Quiz and Browse now follow Grade 1 to Grade 6 (the 1,026 教育漢字) and then Junior high (the rest of the 2,136 常用漢字), most common kanji first within each grade. JLPT N5 to N1 stays as an extra row for anyone who wants it (Jay 18:5x). Grade 1 comes with the page; the other grades and JLPT levels load when opened. Battle's deck and Review cover every kanji a player caught, in any grade. Earlier N5 progress stays (one main collection); the remembered album choice starts again at Grade 1. Students' own practice sets are unchanged.
+
 ## 0.30.3 — 2026-12-18
 
 - Example sentence stock (Jay 12-14, a sentence stock for each kanji): batches N5-02, N5-03 and N5-04 checked by jdialogs:0 imported with scripts/import-sentences.mjs (83 sentences, 0 skipped). The stock now holds 113 sentences for 40 N5 kanji (was 30 for 10); album cards show them.

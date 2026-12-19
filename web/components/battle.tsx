@@ -20,6 +20,8 @@ import { useSetChoice } from "./use-set-choice";
 import { ALBUM_PREFIX, readMain } from "@/lib/main-collection";
 import type { AlbumKanji } from "@/lib/collection";
 import { usePrivateSets } from "./use-private-sets";
+import { useCaughtKanji, useLoadedSet } from "./use-set-kanji";
+import { gradeSetId } from "@/lib/grade-sets";
 import LiveBattle, { type FriendPick } from "./live-battle";
 import { friendsList, reportDeckBattle, setDeck as publishDeck } from "@/lib/rival-cloud";
 import { fighter, type Fighter } from "@/lib/battle";
@@ -50,28 +52,44 @@ const MARKS: Record<RivalId, string> = {
 
 
 export default function Battle({ sets: open }: { sets: AlbumSet[] }) {
-  // N5 for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
+  // The school grades (and JLPT as an extra) for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
   const own = usePrivateSets();
-  const sets = useMemo(() => [...open, ...own], [open, own]);
-  // A student opens on his own set; the owner, who sees every student's set, opens on N5.
+  const sets = useMemo<AlbumSet[]>(() => [...open, ...own], [open, own]);
+  // A student opens on his own set; the owner, who sees every student's set, opens on Grade 1.
   const [setId, setSetId] = useSetChoice(sets.map(s => s.id), useAuth().owner ? undefined : own[0]?.id);
   const [fighting, setFighting] = useState(false);
   const selected = sets.find(s => s.id === setId) ?? sets[0];
-  // One main collection (Jay 12-18 13:04): the deck comes from every kanji the player caught, in any set; each
-  // kanji's growth is saved to a set that holds it.
-  const pool = useMemo(() => [...new Map(sets.flatMap(s => s.kanji).map(k => [k.literal, k])).values()], [sets]);
-  const home = useMemo(() => new Map(sets.flatMap(s => s.kanji.map(k => [k.literal, s.id] as const)).reverse()), [sets]);
+  const { set: ready, failed } = useLoadedSet(selected);
+  // One main collection (Jay 12-18 13:04): the deck comes from every kanji the player caught, in any set (the ones in
+  // grades not opened yet load from /api/kanji); each kanji's growth is saved to a set that holds it.
+  const loaded = useMemo(() => [...sets.flatMap(s => s.kanji), ...(ready?.kanji ?? [])], [sets, ready]);
+  const known = useMemo(() => loaded.map(k => k.literal), [loaded]);
+  const caught = useCaughtKanji(known);
+  const pool = useMemo(() => [...new Map([...loaded, ...caught].map(k => [k.literal, k])).values()], [loaded, caught]);
+  const home = useMemo(() => new Map([
+    ...sets.flatMap(s => s.kanji.map(k => [k.literal, s.id] as const)),
+    ...(ready ? ready.kanji.map(k => [k.literal, ready.id] as const) : []),
+    ...caught.flatMap(k => { const id = gradeSetId(k.grade); return id ? [[k.literal, id] as const] : []; }),
+  ].reverse()), [sets, ready, caught]);
   // Signed in: bring this player's album over first, so the deck is the one they built on any phone.
   const userId = useAuth().user?.id;
   useEffect(() => { if (userId) void syncAlbum(); }, [userId]);
   return <main className={styles.page}>
     <div className={styles.shell}>
       <div className={styles.heading}><h1>Battle</h1><span><Link href="/friends" className={styles.friendsLink}>Friends</Link><Link href="/" aria-label="All activities">⌂</Link></span></div>
-      {!fighting && <div className={styles.tabs} role="group" aria-label="Choose an album">
-        {sets.map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
-          onClick={() => setSetId(s.id)}>{s.name}</button>)}
-      </div>}
-      <BattleSet key={setId} set={selected} pool={pool} home={home} onFighting={setFighting} />
+      {!fighting && <>
+        <div className={styles.tabs} role="group" aria-label="Choose an album">
+          {sets.filter(s => s.group !== "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
+            onClick={() => setSetId(s.id)}>{s.name}</button>)}
+        </div>
+        <div className={styles.tabs} role="group" aria-label="JLPT levels">
+          <span className={styles.tabLabel}>JLPT</span>
+          {sets.filter(s => s.group === "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
+            onClick={() => setSetId(s.id)}>{s.name}</button>)}
+        </div>
+      </>}
+      {ready ? <BattleSet key={setId} set={ready} pool={pool} home={home} onFighting={setFighting} />
+        : <p role="status" className="mt-6 text-sm text-muted">{failed ? `${selected.name} did not load. Check the connection and open it again.` : `Opening ${selected.name}…`}</p>}
     </div>
   </main>;
 }

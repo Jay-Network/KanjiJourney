@@ -24,8 +24,9 @@ import { readMeasures } from "@/lib/measures";
 import { useSetChoice } from "./use-set-choice";
 import { ALBUM_PREFIX, readMain } from "@/lib/main-collection";
 import { usePrivateSets } from "./use-private-sets";
+import { useLoadedSet } from "./use-set-kanji";
 
-type Set = { id: string; name: string; kanji: AlbumKanji[] };
+type Set = { id: string; name: string; kanji: AlbumKanji[]; literals?: string[]; group?: "grade" | "jlpt" };
 type Encounter = { kanji: AlbumKanji; questions: Question[]; step: number;
   result?: "trained"; feedback?: string };
 type Challenge = { questions: ChallengeQuestion[]; step: number; right: number; picked?: string; done?: boolean };
@@ -48,12 +49,13 @@ function Face({ kanji, large = false, badge }: { kanji: string; large?: boolean;
 }
 
 export default function Album({ sets: open }: { sets: Set[] }) {
-  // N5 for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
+  // The school grades (and JLPT as an extra) for everyone; a practice set only for its own student, signed in (Jay 12-18 13:02).
   const own = usePrivateSets();
-  const sets = useMemo(() => [...open, ...own], [open, own]);
-  // A student opens on his own set; the owner, who sees every student's set, opens on N5.
+  const sets = useMemo<Set[]>(() => [...open, ...own], [open, own]);
+  // A student opens on his own set; the owner, who sees every student's set, opens on Grade 1.
   const [setId, setSetId] = useSetChoice(sets.map(s => s.id), useAuth().owner ? undefined : own[0]?.id);
   const selected = sets.find(s => s.id === setId) ?? sets[0];
+  const { set: ready, failed } = useLoadedSet(selected);
   // Signed in: the album follows the player across phones (merged, never overwritten).
   const userId = useAuth().user?.id;
   useEffect(() => { if (userId) void syncAlbum(); }, [userId]);
@@ -61,10 +63,16 @@ export default function Album({ sets: open }: { sets: Set[] }) {
     <div className={styles.shell}>
       <div className={styles.heading}><h1>My Kanji Album</h1><Link href="/" aria-label="All activities">⌂</Link></div>
       <div className={styles.tabs} role="group" aria-label="Choose an album">
-        {sets.map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
+        {sets.filter(s => s.group !== "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
           onClick={() => setSetId(s.id)}>{s.name}</button>)}
       </div>
-      <AlbumSet key={setId} set={selected} />
+      <div className={styles.tabs} role="group" aria-label="JLPT levels">
+        <span className={styles.tabLabel}>JLPT</span>
+        {sets.filter(s => s.group === "jlpt").map(s => <button type="button" key={s.id} aria-pressed={setId === s.id}
+          onClick={() => setSetId(s.id)}>{s.name}</button>)}
+      </div>
+      {ready ? <AlbumSet key={setId} set={ready} />
+        : <p className={styles.subtitle} role="status">{failed ? `${selected.name} did not load. Check the connection and open it again.` : `Opening ${selected.name}…`}</p>}
     </div>
   </main>;
 }

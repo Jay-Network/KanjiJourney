@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import PathPicker from "@/components/path-picker";
 import { useState, useCallback } from "react";
-import type { Kanji, JlptLevel, QuizQuestion } from "@/lib/types";
+import type { Kanji, QuizQuestion } from "@/lib/types";
 import { generateQuiz } from "@/lib/quiz";
 import { recordQuizResult, useProgress } from "@/lib/progress";
 import { pickBonus, quizScore, type BonusQuestion, type BonusResult } from "@/lib/quiz-bonus";
@@ -25,10 +26,12 @@ interface QuizState {
 
 export default function QuizClient({
   kanjiPool,
-  level,
+  label,
+  pathKey,
 }: {
   kanjiPool: Kanji[];
-  level: JlptLevel;
+  label: string;
+  pathKey: string;
 }) {
   const [state, setState] = useState<QuizState>({
     questions: [],
@@ -105,7 +108,7 @@ export default function QuizClient({
         <div className="rounded-sm border border-line bg-card p-8 ">
           <p className="font-kanji text-6xl">漢</p>
           <h2 className="mt-4 text-xl font-semibold">
-            JLPT N{level} Kanji Quiz
+            {label} Kanji Quiz
           </h2>
           <p className="mt-2 text-muted">
             {QUIZ_SIZE} questions — reading &amp; meaning, then 2 writing bonuses
@@ -138,7 +141,7 @@ export default function QuizClient({
           <p className="mt-2 text-xs text-muted">Progress saved locally in your browser. No account needed.</p>
         </details>
 
-        <LevelPicker current={level} />
+        <PathPicker current={pathKey} base="/quiz" center />
         <Link href="/placement" className="inline-flex min-h-11 items-center text-sm text-accent">Not sure which level? Find your level →</Link>
 
 
@@ -305,22 +308,3 @@ function Stat({ label, value }: { label: string; value: string | number }) {
   );
 }
 
-function LevelPicker({ current }: { current: JlptLevel }) {
-  return (
-    <div className="flex justify-center gap-2">
-      {([5, 4, 3, 2, 1] as JlptLevel[]).map((l) => (
-        <Link
-          key={l}
-          href={`/quiz?level=${l}`}
-          className={`rounded-sm px-4 py-2 text-sm font-medium transition ${
-            l === current
-              ? "bg-accent text-paper"
-              : "border border-line text-muted hover:bg-card"
-          }`}
-        >
-          N{l}
-        </Link>
-      ))}
-    </div>
-  );
-}

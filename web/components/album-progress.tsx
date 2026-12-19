@@ -6,10 +6,10 @@ import { mainCollection } from "@/lib/main-collection";
 import { SYNCED_EVENT } from "@/lib/cloud";
 import { usePrivateSets } from "./use-private-sets";
 
-/** How far the player is through each album set: the web's Learning Path, inside the album row on Home. */
-export default function AlbumProgress({ sets: open }: { sets: { id: string; name: string; literals: string[] }[] }) {
-  const sets = [...open, ...usePrivateSets().map(s => ({ id: s.id, name: s.name, literals: s.kanji.map(k => k.literal) }))]
-    .map(s => ({ ...s, total: s.literals.length }));
+/** How far the player is: the school grade they are on (the first one not yet complete), then their own practice sets.
+ *  The web's Learning Path, inside the album row on Home. */
+export default function AlbumProgress({ sets: grades }: { sets: { id: string; name: string; literals: string[] }[] }) {
+  const own = usePrivateSets().map(s => ({ id: s.id, name: s.name, literals: s.kanji.map(k => k.literal) }));
   // Caught kanji per set, from the one main collection: a kanji caught in any set counts in every set that has it.
   const [main, setMain] = useState<Record<string, unknown> | null>(null);
   useEffect(() => {
@@ -23,6 +23,9 @@ export default function AlbumProgress({ sets: open }: { sets: { id: string; name
     window.addEventListener(SYNCED_EVENT, load);
     return () => { window.removeEventListener("storage", load); window.removeEventListener(SYNCED_EVENT, load); };
   }, []);
+  const caughtIn = (literals: string[]) => main ? literals.filter(l => main[l]).length : 0;
+  const current = grades.find(g => caughtIn(g.literals) < g.literals.length) ?? grades[grades.length - 1];
+  const sets = [...(current ? [current] : []), ...own].map(s => ({ ...s, total: s.literals.length }));
   return <ul className="mt-3 space-y-2 text-xs text-muted">
     {sets.map(s => {
       const n = main ? s.literals.filter(l => main[l]).length : 0;

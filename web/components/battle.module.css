@@ -8,7 +8,8 @@
 .block { margin-top: 18px; }
 .block h2 { font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
 .block h2 span { font-weight: 400; color: var(--muted); font-size: 13px; }
-.tabs { display: flex; gap: 8px; margin-top: 8px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tabLabel { align-self: center; color: var(--muted); font-size: 12px; }
 .tabs button, .pick, .rival { min-height: 44px; border: 1px solid var(--line); border-radius: 3px; background: var(--card); }
 .tabs button { padding: 6px 14px; font-size: 14px; }
 .tabs button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }

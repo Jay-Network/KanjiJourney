@@ -6,7 +6,7 @@ import { rarity } from "@/lib/collection";
 export const metadata = { title: "Review — KanjiJourney" };
 
 export default function ReviewPage() {
-  // N5 here; the screen adds the player's own practice set and keeps only the kanji this player caught.
+  // Grade 1 here; the screen adds every other kanji this player caught (any grade or practice set) and keeps only those.
   const kanji: ReviewKanji[] = [...new Map(albumSets().flatMap(s => s.kanji).map(k => [k.literal, {
     literal: k.literal, meaning: k.meanings.slice(0, 2).join(", "), rarity: rarity(k),
     readings: [...k.onReadings.slice(0, 2), ...k.kunReadings.slice(0, 2)].map(r => r.replace(/[.-]/g, "")).join(" · "),

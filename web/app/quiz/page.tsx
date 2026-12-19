@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { getKanjiByLevel } from "@/lib/data";
-import type { Kanji, JlptLevel } from "@/lib/types";
+import { kanjiForSet } from "@/lib/album-sets";
+import { pathKey, pathLabel } from "@/lib/path-choice";
+import type { Kanji } from "@/lib/types";
 import QuizClient from "./quiz-client";
 
 export const metadata = {
@@ -12,16 +13,13 @@ export const metadata = {
 export default async function QuizPage({
   searchParams,
 }: {
-  searchParams: Promise<{ level?: string }>;
+  searchParams: Promise<{ set?: string; level?: string }>;
 }) {
   const params = await searchParams;
-  const level = ([5, 4, 3, 2, 1] as JlptLevel[]).includes(
-    Number(params.level) as JlptLevel
-  )
-    ? (Number(params.level) as JlptLevel)
-    : 5;
-
-  const kanji: Kanji[] = getKanjiByLevel(level);
+  // The school grades are the main path, JLPT an extra option (Jay 12-18 18:44, 18:5x).
+  const key = pathKey(params);
+  const label = pathLabel(key);
+  const kanji: Kanji[] = kanjiForSet(key);
 
   return (
     <main className="min-h-screen bg-paper text-ink">
@@ -32,10 +30,10 @@ export default async function QuizPage({
           </Link>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">漢字 Kanji Quiz</h1>
           <p className="mt-2 text-muted">
-            JLPT N{level} — {kanji.length} kanji
+            {label} — {kanji.length} kanji
           </p>
         </header>
-        <QuizClient kanjiPool={kanji} level={level} />
+        <QuizClient kanjiPool={kanji} label={label} pathKey={key} />
       </div>
     </main>
   );

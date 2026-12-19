@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.141 — 2026-12-18
+
+- Web 0.31.0: kanji follow the school grades, the way Japanese children learn them (Grade 1 to Grade 6, then Junior high); JLPT N5-N1 stays as an extra option. Android and iPad are unchanged in this release.
+
 ## 1.4.140 — 2026-12-18
 
 - iPad build for TestFlight with no prices (1.4.138) and the website's Home structure (1.4.139); BUG-040 verified in the simulator pictures; 20 of 20 unit tests pass on 1.4.138 (run 50404782442). Web and Android unchanged.

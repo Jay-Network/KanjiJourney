@@ -1,16 +1,17 @@
 "use client";
 
+import PathPicker from "@/components/path-picker";
 import { useState } from "react";
-import type { Kanji, JlptLevel } from "@/lib/types";
+import type { Kanji } from "@/lib/types";
 
 type View = "grid" | "flashcard";
 
 export default function BrowseClient({
   kanjiList,
-  level,
+  pathKey,
 }: {
   kanjiList: Kanji[];
-  level: JlptLevel;
+  pathKey: string;
 }) {
   const [view, setView] = useState<View>("grid");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -118,7 +119,7 @@ export default function BrowseClient({
           </button>
         </div>
 
-        <LevelPicker current={level} base="/browse" />
+        <PathPicker current={pathKey} base="/browse" />
       </div>
     );
   }
@@ -126,7 +127,7 @@ export default function BrowseClient({
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <LevelPicker current={level} base="/browse" />
+        <PathPicker current={pathKey} base="/browse" />
         <button
           onClick={() => startFlashcards()}
           className="rounded-sm bg-accent text-paper px-4 py-2 text-sm font-medium transition hover:bg-accent-deep"
@@ -217,28 +218,3 @@ function KanjiDetail({
   );
 }
 
-function LevelPicker({
-  current,
-  base,
-}: {
-  current: JlptLevel;
-  base: string;
-}) {
-  return (
-    <div className="flex gap-2">
-      {([5, 4, 3, 2, 1] as JlptLevel[]).map((l) => (
-        <a
-          key={l}
-          href={`${base}?level=${l}`}
-          className={`rounded-sm px-3 py-1.5 text-sm font-medium transition ${
-            l === current
-              ? "bg-accent text-paper"
-              : "border border-line text-muted hover:bg-card"
-          }`}
-        >
-          N{l}
-        </a>
-      ))}
-    </div>
-  );
-}

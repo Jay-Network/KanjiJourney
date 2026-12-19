@@ -1,15 +1,15 @@
 import Link from "next/link";
 import LevelCard from "@/components/level-card";
 import AlbumProgress from "@/components/album-progress";
-import { getKanjiByLevel } from "@/lib/data";
+import { albumSets } from "@/lib/album-sets";
 
-const SETS = [
-  { id: "n5", name: "N5", literals: getKanjiByLevel(5).map(k => k.literal) },
-];
+// The school grades, the main path (Jay 12-18 18:44); Home shows the grade the player is on.
+const SETS = albumSets().filter(s => s.group === "grade")
+  .map(s => ({ id: s.id, name: s.name, literals: s.literals ?? s.kanji.map(k => k.literal) }));
 
 const activities = [
   { href: "/battle", glyph: "", title: "Battle", note: "Build a deck and battle a rival." },
-  { href: "/quiz?level=5", glyph: "漢", title: "Kanji Quiz", note: "Practice readings and meanings." },
+  { href: "/quiz?set=g1", glyph: "漢", title: "Kanji Quiz", note: "Practice readings and meanings." },
   { href: "/vocabulary?level=5", glyph: "語", title: "Vocabulary", note: "Find a word and its reading." },
   { href: "/radicals", glyph: "部", title: "Radicals", note: "Build kanji from their parts." },
 ];
@@ -42,7 +42,7 @@ export default function Home() {
       <details className="mt-6 border-b border-line text-sm">
         <summary className="min-h-11 py-3 font-semibold text-muted">Reference</summary>
         <nav aria-label="Reference" className="flex flex-col pb-3 pl-4">
-          <Link href="/browse?level=5" className="flex min-h-11 items-center py-2 hover:text-accent">Browse &amp; Flashcards</Link>
+          <Link href="/browse?set=g1" className="flex min-h-11 items-center py-2 hover:text-accent">Browse &amp; Flashcards</Link>
           <Link href="/kana" className="flex min-h-11 items-center py-2 hover:text-accent">Kana Reference</Link>
         </nav>
       </details>

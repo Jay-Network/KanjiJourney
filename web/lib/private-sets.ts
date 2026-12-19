@@ -4,7 +4,7 @@ import type { AlbumKanji } from "./collection";
 // A signed-in student's own practice sets (Jay 12-18 13:02 and 13:07: "Make sure <student> doesn't see the other student's set, and
 // vice versa. Only I see everyone's"; "<student> signs in and sees his set, period"). The sign-in hub answers
 // kanji_my_sets with the sets of this account's confirmed Google address only, or every set for the owner
-// (008_kanji_sets.sql, jayhub:110). Guests get none: they play N5.
+// (008_kanji_sets.sql, jayhub:110). Guests get none: they play the school grades (and JLPT, if they like).
 
 export type PrivateSet = { id: string; name: string; kanji: AlbumKanji[] };
 
