@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.146 — 2026-12-18
+
+- Web 0.32.2: three more word decks checked by JDialogs (Japanese language terms 129, Biology 150, 3D modeling 141); EigoJourney 0.1.1: English A1 (1,000 everyday words, jworks:45's list with JDialogs' Japanese) and the same three decks. Android and iPad unchanged.
+
 ## 1.4.145 — 2026-12-18
 
 - EigoJourney web 0.1.0 (eigo.tutoringjay.com, Jay 12-18 20:2x "Create eigo.tutoringjay.com"): the KanjiJourney web engine built with NEXT_PUBLIC_APP=eigo and VERSION_FILE=EIGO_VERSION: English words for Japanese speakers, the eleven JDialogs-checked word decks turned around (Japanese first), JDialogs' Japanese interface text with the English under it, the same Google sign-in, game name and friends, version and Update in the header (web/EIGO_CHANGELOG.md). The KanjiJourney site looks the same (no version change there).

@@ -21,8 +21,8 @@ export default function EigoHome() {
       </header>
       <h2 className="text-xl font-semibold"><Both k="decks" /></h2>
       <p className="mt-1 mb-4 text-sm text-muted"><Both k="decks_note" /></p>
-      {GROUPS.map(g => <nav key={g.id} aria-label={g.name} className="mb-8">
-        <h3 className="mb-2 text-sm font-semibold text-muted"><Both k={g.id === "work" ? "fields" : "subjects"} /></h3>
+      {GROUPS.filter(g => DECKS.some(d => d.group === g.id)).map(g => <nav key={g.id} aria-label={g.name} className="mb-8">
+        <h3 className="mb-2 text-sm font-semibold text-muted"><Both k={g.id === "work" ? "fields" : g.id === "english" ? "english" : "subjects"} /></h3>
         <div className="border-t border-ink">
           {DECKS.filter(d => d.group === g.id).map(d => <Link key={d.id} href={`/decks/${d.id}`}
             className="group flex items-center gap-5 border-b border-line py-4">

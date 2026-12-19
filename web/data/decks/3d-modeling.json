@@ -1,0 +1,989 @@
+[
+{
+"subcategory": "Basics and interface",
+"term_ja": "3Dモデル",
+"reading": "スリーディーモデル",
+"en": "3D model",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "シーン",
+"reading": "シーン",
+"en": "scene",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "オブジェクト",
+"reading": "オブジェクト",
+"en": "object",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "ビューポート",
+"reading": "ビューポート",
+"en": "viewport",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "カメラ",
+"reading": "カメラ",
+"en": "camera",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "透視投影",
+"reading": "とうしとうえい",
+"en": "perspective view",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "平行投影",
+"reading": "へいこうとうえい",
+"en": "orthographic view",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "ワイヤーフレーム",
+"reading": "ワイヤーフレーム",
+"en": "wireframe",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "座標系",
+"reading": "ざひょうけい",
+"en": "coordinate system",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "軸",
+"reading": "じく",
+"en": "axis",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "原点",
+"reading": "げんてん",
+"en": "origin",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "ピボットポイント",
+"reading": "ピボットポイント",
+"en": "pivot point",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "トランスフォーム",
+"reading": "トランスフォーム",
+"en": "transform",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "平行移動",
+"reading": "へいこういどう",
+"en": "translation",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "回転",
+"reading": "かいてん",
+"en": "rotation",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "拡大縮小",
+"reading": "かくだいしゅくしょう",
+"en": "scale",
+"level": 1
+},
+{
+"subcategory": "Basics and interface",
+"term_ja": "親子関係",
+"reading": "おやこかんけい",
+"en": "parenting",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "メッシュ",
+"reading": "メッシュ",
+"en": "mesh",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "頂点",
+"reading": "ちょうてん",
+"en": "vertex",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "辺",
+"reading": "へん",
+"en": "edge",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "面",
+"reading": "めん",
+"en": "face",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ポリゴン",
+"reading": "ポリゴン",
+"en": "polygon",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "三角形",
+"reading": "さんかくけい",
+"en": "triangle",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "四角ポリゴン",
+"reading": "しかくポリゴン",
+"en": "quad",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "押し出し",
+"reading": "おしだし",
+"en": "extrude",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "インセット",
+"reading": "インセット",
+"en": "inset",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ベベル",
+"reading": "ベベル",
+"en": "bevel",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ループカット",
+"reading": "ループカット",
+"en": "loop cut",
+"level": 1
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "Nゴン",
+"reading": "エヌゴン",
+"en": "n-gon",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "法線",
+"reading": "ほうせん",
+"en": "normal",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "エッジループ",
+"reading": "エッジループ",
+"en": "edge loop",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "エッジリング",
+"reading": "エッジリング",
+"en": "edge ring",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "頂点の結合",
+"reading": "ちょうてんのけつごう",
+"en": "merge vertices",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ブーリアン演算",
+"reading": "ブーリアンえんざん",
+"en": "boolean operation",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ポリゴン数",
+"reading": "ポリゴンすう",
+"en": "polygon count",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ローポリ",
+"reading": "ローポリ",
+"en": "low-poly",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ハイポリ",
+"reading": "ハイポリ",
+"en": "high-poly",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "トポロジー",
+"reading": "トポロジー",
+"en": "topology",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "スカルプト",
+"reading": "スカルプト",
+"en": "sculpting",
+"level": 2
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "エッジフロー",
+"reading": "エッジフロー",
+"en": "edge flow",
+"level": 3
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "ポール",
+"reading": "ポール",
+"en": "pole",
+"level": 3
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "多様体",
+"reading": "たようたい",
+"en": "manifold",
+"level": 3
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "非多様体幾何",
+"reading": "ひたようたいきか",
+"en": "non-manifold geometry",
+"level": 3
+},
+{
+"subcategory": "Mesh modeling",
+"term_ja": "リトポロジー",
+"reading": "リトポロジー",
+"en": "retopology",
+"level": 3
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "モディファイア",
+"reading": "モディファイア",
+"en": "modifier",
+"level": 1
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "ミラーモディファイア",
+"reading": "ミラーモディファイア",
+"en": "mirror modifier",
+"level": 1
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "モディファイアスタック",
+"reading": "モディファイアスタック",
+"en": "modifier stack",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "配列モディファイア",
+"reading": "はいれつモディファイア",
+"en": "array modifier",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "ソリディファイ",
+"reading": "ソリディファイ",
+"en": "solidify",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "細分割曲面",
+"reading": "さいぶんかつきょくめん",
+"en": "subdivision surface",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "デシメーション",
+"reading": "デシメーション",
+"en": "decimation",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "変位",
+"reading": "へんい",
+"en": "displacement",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "リンク複製",
+"reading": "リンクふくせい",
+"en": "linked duplicate",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "ノード",
+"reading": "ノード",
+"en": "node",
+"level": 2
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "インスタンシング",
+"reading": "インスタンシング",
+"en": "instancing",
+"level": 3
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "プロシージャルモデリング",
+"reading": "プロシージャルモデリング",
+"en": "procedural modeling",
+"level": 3
+},
+{
+"subcategory": "Modifiers and procedural",
+"term_ja": "ジオメトリノード",
+"reading": "ジオメトリノード",
+"en": "geometry nodes",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "テクスチャ",
+"reading": "テクスチャ",
+"en": "texture",
+"level": 1
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "画像テクスチャ",
+"reading": "がぞうテクスチャ",
+"en": "image texture",
+"level": 1
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "プロシージャルテクスチャ",
+"reading": "プロシージャルテクスチャ",
+"en": "procedural texture",
+"level": 2
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "UVマップ",
+"reading": "ユーブイマップ",
+"en": "UV map",
+"level": 2
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "UV展開",
+"reading": "ユーブイてんかい",
+"en": "UV unwrapping",
+"level": 2
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "シーム",
+"reading": "シーム",
+"en": "seam",
+"level": 2
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "UVアイランド",
+"reading": "ユーブイアイランド",
+"en": "UV island",
+"level": 2
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "タイリング",
+"reading": "タイリング",
+"en": "tiling",
+"level": 2
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "バンプマップ",
+"reading": "バンプマップ",
+"en": "bump map",
+"level": 2
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "テクセル",
+"reading": "テクセル",
+"en": "texel",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "テクセル密度",
+"reading": "テクセルみつど",
+"en": "texel density",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "テクスチャアトラス",
+"reading": "テクスチャアトラス",
+"en": "texture atlas",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "ノーマルマップ",
+"reading": "ノーマルマップ",
+"en": "normal map",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "ベイク",
+"reading": "ベイク",
+"en": "baking",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "ミップマップ",
+"reading": "ミップマップ",
+"en": "mipmap",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "テクスチャフィルタリング",
+"reading": "テクスチャフィルタリング",
+"en": "texture filtering",
+"level": 3
+},
+{
+"subcategory": "UV and texturing",
+"term_ja": "異方性フィルタリング",
+"reading": "いほうせいフィルタリング",
+"en": "anisotropic filtering",
+"level": 3
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "マテリアル",
+"reading": "マテリアル",
+"en": "material",
+"level": 1
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "ベースカラー",
+"reading": "ベースカラー",
+"en": "base color",
+"level": 1
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "シェーダー",
+"reading": "シェーダー",
+"en": "shader",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "粗さ",
+"reading": "あらさ",
+"en": "roughness",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "メタリック",
+"reading": "メタリック",
+"en": "metallic",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "鏡面反射",
+"reading": "きょうめんはんしゃ",
+"en": "specular reflection",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "放射",
+"reading": "ほうしゃ",
+"en": "emission",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "透明度",
+"reading": "とうめいど",
+"en": "transparency",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "屈折",
+"reading": "くっせつ",
+"en": "refraction",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "シェーダーノード",
+"reading": "シェーダーノード",
+"en": "shader node",
+"level": 2
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "物理ベースレンダリング",
+"reading": "ぶつりベースレンダリング",
+"en": "physically based rendering (PBR)",
+"level": 3
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "表面下散乱",
+"reading": "ひょうめんかさんらん",
+"en": "subsurface scattering",
+"level": 3
+},
+{
+"subcategory": "Materials and shading",
+"term_ja": "色空間",
+"reading": "いろくうかん",
+"en": "color space",
+"level": 3
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "光源",
+"reading": "こうげん",
+"en": "light source",
+"level": 1
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "点光源",
+"reading": "てんこうげん",
+"en": "point light",
+"level": 1
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "スポットライト",
+"reading": "スポットライト",
+"en": "spotlight",
+"level": 1
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "エリアライト",
+"reading": "エリアライト",
+"en": "area light",
+"level": 1
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "サンライト",
+"reading": "サンライト",
+"en": "sun light",
+"level": 1
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "影",
+"reading": "かげ",
+"en": "shadow",
+"level": 1
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "レンダリング",
+"reading": "レンダリング",
+"en": "rendering",
+"level": 1
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "三点照明",
+"reading": "さんてんしょうめい",
+"en": "three-point lighting",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "キーライト",
+"reading": "キーライト",
+"en": "key light",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "フィルライト",
+"reading": "フィルライト",
+"en": "fill light",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "リムライト",
+"reading": "リムライト",
+"en": "rim light",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "レンダリングエンジン",
+"reading": "レンダリングエンジン",
+"en": "render engine",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "レンダリングサンプル",
+"reading": "レンダリングサンプル",
+"en": "render sample",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "ノイズ",
+"reading": "ノイズ",
+"en": "noise",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "デノイジング",
+"reading": "デノイジング",
+"en": "denoising",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "エイリアシング",
+"reading": "エイリアシング",
+"en": "aliasing",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "アンチエイリアシング",
+"reading": "アンチエイリアシング",
+"en": "anti-aliasing",
+"level": 2
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "アンビエントオクルージョン",
+"reading": "アンビエントオクルージョン",
+"en": "ambient occlusion",
+"level": 3
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "レイトレーシング",
+"reading": "レイトレーシング",
+"en": "ray tracing",
+"level": 3
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "パストレーシング",
+"reading": "パストレーシング",
+"en": "path tracing",
+"level": 3
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "グローバルイルミネーション",
+"reading": "グローバルイルミネーション",
+"en": "global illumination",
+"level": 3
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "HDRI",
+"reading": "エイチディーアールアイ",
+"en": "HDRI (high dynamic range image)",
+"level": 3
+},
+{
+"subcategory": "Lighting and rendering",
+"term_ja": "コンポジット",
+"reading": "コンポジット",
+"en": "compositing",
+"level": 3
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "アニメーション",
+"reading": "アニメーション",
+"en": "animation",
+"level": 1
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "キーフレーム",
+"reading": "キーフレーム",
+"en": "keyframe",
+"level": 1
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "タイムライン",
+"reading": "タイムライン",
+"en": "timeline",
+"level": 1
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "フレームレート",
+"reading": "フレームレート",
+"en": "frame rate",
+"level": 1
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "補間",
+"reading": "ほかん",
+"en": "interpolation",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "イージング",
+"reading": "イージング",
+"en": "easing",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "アニメーションカーブ",
+"reading": "アニメーションカーブ",
+"en": "animation curve",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "モーションパス",
+"reading": "モーションパス",
+"en": "motion path",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "シェイプキー",
+"reading": "シェイプキー",
+"en": "shape key",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "コンストレイント",
+"reading": "コンストレイント",
+"en": "constraint",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "アーマチュア",
+"reading": "アーマチュア",
+"en": "armature",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "ボーン",
+"reading": "ボーン",
+"en": "bone",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "リグ",
+"reading": "リグ",
+"en": "rig",
+"level": 2
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "ウェイトペイント",
+"reading": "ウェイトペイント",
+"en": "weight painting",
+"level": 3
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "スキニング",
+"reading": "スキニング",
+"en": "skinning",
+"level": 3
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "順運動学",
+"reading": "じゅんうんどうがく",
+"en": "forward kinematics",
+"level": 3
+},
+{
+"subcategory": "Animation and rigging",
+"term_ja": "逆運動学",
+"reading": "ぎゃくうんどうがく",
+"en": "inverse kinematics",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "書き出し",
+"reading": "かきだし",
+"en": "export",
+"level": 1
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "ファイル形式",
+"reading": "ファイルけいしき",
+"en": "file format",
+"level": 1
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "リアルタイムレンダリング",
+"reading": "リアルタイムレンダリング",
+"en": "real-time rendering",
+"level": 2
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "ゲームエンジン",
+"reading": "ゲームエンジン",
+"en": "game engine",
+"level": 2
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "GPU",
+"reading": "ジーピーユー",
+"en": "GPU (graphics processing unit)",
+"level": 2
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "LOD",
+"reading": "エルオーディー",
+"en": "level of detail (LOD)",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "ドローコール",
+"reading": "ドローコール",
+"en": "draw call",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "バッチング",
+"reading": "バッチング",
+"en": "batching",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "カリング",
+"reading": "カリング",
+"en": "culling",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "背面カリング",
+"reading": "はいめんカリング",
+"en": "backface culling",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "視錐台カリング",
+"reading": "しすいだいカリング",
+"en": "frustum culling",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "オクルージョンカリング",
+"reading": "オクルージョンカリング",
+"en": "occlusion culling",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "頂点シェーダー",
+"reading": "ちょうてんシェーダー",
+"en": "vertex shader",
+"level": 3
+},
+{
+"subcategory": "Real-time and game graphics",
+"term_ja": "フラグメントシェーダー",
+"reading": "フラグメントシェーダー",
+"en": "fragment shader",
+"level": 3
+}
+]

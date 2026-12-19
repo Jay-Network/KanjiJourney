@@ -1,0 +1,1052 @@
+[
+{
+"subcategory": "cells",
+"term_ja": "細胞",
+"reading": "さいぼう",
+"en": "cell",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "細胞膜",
+"reading": "さいぼうまく",
+"en": "cell membrane",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "核",
+"reading": "かく",
+"en": "nucleus",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "細胞質",
+"reading": "さいぼうしつ",
+"en": "cytoplasm",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "細胞壁",
+"reading": "さいぼうへき",
+"en": "cell wall",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "葉緑体",
+"reading": "ようりょくたい",
+"en": "chloroplast",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "ミトコンドリア",
+"reading": "ミトコンドリア",
+"en": "mitochondrion",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "顕微鏡",
+"reading": "けんびきょう",
+"en": "microscope",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "生物",
+"reading": "せいぶつ",
+"en": "organism",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "組織",
+"reading": "そしき",
+"en": "tissue",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "器官",
+"reading": "きかん",
+"en": "organ",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "細菌",
+"reading": "さいきん",
+"en": "bacterium",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "ウイルス",
+"reading": "ウイルス",
+"en": "virus",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "菌類",
+"reading": "きんるい",
+"en": "fungus",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "種",
+"reading": "しゅ",
+"en": "species",
+"level": 1
+},
+{
+"subcategory": "organisms",
+"term_ja": "生殖",
+"reading": "せいしょく",
+"en": "reproduction",
+"level": 1
+},
+{
+"subcategory": "molecules",
+"term_ja": "タンパク質",
+"reading": "タンパクしつ",
+"en": "protein",
+"level": 1
+},
+{
+"subcategory": "molecules",
+"term_ja": "炭水化物",
+"reading": "たんすいかぶつ",
+"en": "carbohydrate",
+"level": 1
+},
+{
+"subcategory": "molecules",
+"term_ja": "脂質",
+"reading": "ししつ",
+"en": "lipid",
+"level": 1
+},
+{
+"subcategory": "molecules",
+"term_ja": "酵素",
+"reading": "こうそ",
+"en": "enzyme",
+"level": 1
+},
+{
+"subcategory": "energy",
+"term_ja": "光合成",
+"reading": "こうごうせい",
+"en": "photosynthesis",
+"level": 1
+},
+{
+"subcategory": "energy",
+"term_ja": "呼吸",
+"reading": "こきゅう",
+"en": "respiration",
+"level": 1
+},
+{
+"subcategory": "genetics",
+"term_ja": "遺伝子",
+"reading": "いでんし",
+"en": "gene",
+"level": 1
+},
+{
+"subcategory": "genetics",
+"term_ja": "DNA",
+"reading": "ディーエヌエー",
+"en": "DNA",
+"level": 1
+},
+{
+"subcategory": "genetics",
+"term_ja": "染色体",
+"reading": "せんしょくたい",
+"en": "chromosome",
+"level": 1
+},
+{
+"subcategory": "genetics",
+"term_ja": "遺伝",
+"reading": "いでん",
+"en": "heredity",
+"level": 1
+},
+{
+"subcategory": "genetics",
+"term_ja": "形質",
+"reading": "けいしつ",
+"en": "trait",
+"level": 1
+},
+{
+"subcategory": "evolution",
+"term_ja": "進化",
+"reading": "しんか",
+"en": "evolution",
+"level": 1
+},
+{
+"subcategory": "evolution",
+"term_ja": "適応",
+"reading": "てきおう",
+"en": "adaptation",
+"level": 1
+},
+{
+"subcategory": "evolution",
+"term_ja": "化石",
+"reading": "かせき",
+"en": "fossil",
+"level": 1
+},
+{
+"subcategory": "evolution",
+"term_ja": "絶滅",
+"reading": "ぜつめつ",
+"en": "extinction",
+"level": 1
+},
+{
+"subcategory": "ecology",
+"term_ja": "生態系",
+"reading": "せいたいけい",
+"en": "ecosystem",
+"level": 1
+},
+{
+"subcategory": "ecology",
+"term_ja": "生息地",
+"reading": "せいそくち",
+"en": "habitat",
+"level": 1
+},
+{
+"subcategory": "ecology",
+"term_ja": "個体群",
+"reading": "こたいぐん",
+"en": "population",
+"level": 1
+},
+{
+"subcategory": "ecology",
+"term_ja": "食物連鎖",
+"reading": "しょくもつれんさ",
+"en": "food chain",
+"level": 1
+},
+{
+"subcategory": "ecology",
+"term_ja": "生産者",
+"reading": "せいさんしゃ",
+"en": "producer",
+"level": 1
+},
+{
+"subcategory": "ecology",
+"term_ja": "消費者",
+"reading": "しょうひしゃ",
+"en": "consumer",
+"level": 1
+},
+{
+"subcategory": "ecology",
+"term_ja": "分解者",
+"reading": "ぶんかいしゃ",
+"en": "decomposer",
+"level": 1
+},
+{
+"subcategory": "human body",
+"term_ja": "消化",
+"reading": "しょうか",
+"en": "digestion",
+"level": 1
+},
+{
+"subcategory": "human body",
+"term_ja": "心臓",
+"reading": "しんぞう",
+"en": "heart",
+"level": 1
+},
+{
+"subcategory": "human body",
+"term_ja": "血管",
+"reading": "けっかん",
+"en": "blood vessel",
+"level": 1
+},
+{
+"subcategory": "human body",
+"term_ja": "肺",
+"reading": "はい",
+"en": "lung",
+"level": 1
+},
+{
+"subcategory": "human body",
+"term_ja": "神経",
+"reading": "しんけい",
+"en": "nerve",
+"level": 1
+},
+{
+"subcategory": "human body",
+"term_ja": "筋肉",
+"reading": "きんにく",
+"en": "muscle",
+"level": 1
+},
+{
+"subcategory": "human body",
+"term_ja": "骨格",
+"reading": "こっかく",
+"en": "skeleton",
+"level": 1
+},
+{
+"subcategory": "cells",
+"term_ja": "細胞小器官",
+"reading": "さいぼうしょうきかん",
+"en": "organelle",
+"level": 2
+},
+{
+"subcategory": "cells",
+"term_ja": "リボソーム",
+"reading": "リボソーム",
+"en": "ribosome",
+"level": 2
+},
+{
+"subcategory": "cells",
+"term_ja": "小胞体",
+"reading": "しょうほうたい",
+"en": "endoplasmic reticulum",
+"level": 2
+},
+{
+"subcategory": "cells",
+"term_ja": "ゴルジ体",
+"reading": "ゴルジたい",
+"en": "Golgi apparatus",
+"level": 2
+},
+{
+"subcategory": "cells",
+"term_ja": "液胞",
+"reading": "えきほう",
+"en": "vacuole",
+"level": 2
+},
+{
+"subcategory": "cells",
+"term_ja": "原核生物",
+"reading": "げんかくせいぶつ",
+"en": "prokaryote",
+"level": 2
+},
+{
+"subcategory": "cells",
+"term_ja": "真核生物",
+"reading": "しんかくせいぶつ",
+"en": "eukaryote",
+"level": 2
+},
+{
+"subcategory": "transport",
+"term_ja": "拡散",
+"reading": "かくさん",
+"en": "diffusion",
+"level": 2
+},
+{
+"subcategory": "transport",
+"term_ja": "浸透",
+"reading": "しんとう",
+"en": "osmosis",
+"level": 2
+},
+{
+"subcategory": "transport",
+"term_ja": "濃度勾配",
+"reading": "のうどこうばい",
+"en": "concentration gradient",
+"level": 2
+},
+{
+"subcategory": "transport",
+"term_ja": "能動輸送",
+"reading": "のうどうゆそう",
+"en": "active transport",
+"level": 2
+},
+{
+"subcategory": "cell division",
+"term_ja": "細胞分裂",
+"reading": "さいぼうぶんれつ",
+"en": "cell division",
+"level": 2
+},
+{
+"subcategory": "cell division",
+"term_ja": "細胞周期",
+"reading": "さいぼうしゅうき",
+"en": "cell cycle",
+"level": 2
+},
+{
+"subcategory": "cell division",
+"term_ja": "体細胞分裂",
+"reading": "たいさいぼうぶんれつ",
+"en": "mitosis",
+"level": 2
+},
+{
+"subcategory": "cell division",
+"term_ja": "減数分裂",
+"reading": "げんすうぶんれつ",
+"en": "meiosis",
+"level": 2
+},
+{
+"subcategory": "cell division",
+"term_ja": "配偶子",
+"reading": "はいぐうし",
+"en": "gamete",
+"level": 2
+},
+{
+"subcategory": "cell division",
+"term_ja": "受精",
+"reading": "じゅせい",
+"en": "fertilization",
+"level": 2
+},
+{
+"subcategory": "cell division",
+"term_ja": "胚",
+"reading": "はい",
+"en": "embryo",
+"level": 2
+},
+{
+"subcategory": "molecules",
+"term_ja": "アミノ酸",
+"reading": "アミノさん",
+"en": "amino acid",
+"level": 2
+},
+{
+"subcategory": "molecules",
+"term_ja": "核酸",
+"reading": "かくさん",
+"en": "nucleic acid",
+"level": 2
+},
+{
+"subcategory": "molecules",
+"term_ja": "ヌクレオチド",
+"reading": "ヌクレオチド",
+"en": "nucleotide",
+"level": 2
+},
+{
+"subcategory": "molecules",
+"term_ja": "グルコース",
+"reading": "グルコース",
+"en": "glucose",
+"level": 2
+},
+{
+"subcategory": "molecules",
+"term_ja": "ATP",
+"reading": "エーティーピー",
+"en": "ATP",
+"level": 2
+},
+{
+"subcategory": "molecules",
+"term_ja": "二重らせん",
+"reading": "にじゅうらせん",
+"en": "double helix",
+"level": 2
+},
+{
+"subcategory": "energy",
+"term_ja": "代謝",
+"reading": "たいしゃ",
+"en": "metabolism",
+"level": 2
+},
+{
+"subcategory": "energy",
+"term_ja": "発酵",
+"reading": "はっこう",
+"en": "fermentation",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "対立遺伝子",
+"reading": "たいりついでんし",
+"en": "allele",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "遺伝子型",
+"reading": "いでんしがた",
+"en": "genotype",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "表現型",
+"reading": "ひょうげんがた",
+"en": "phenotype",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "顕性",
+"reading": "けんせい",
+"en": "dominant",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "潜性",
+"reading": "せんせい",
+"en": "recessive",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "ホモ接合",
+"reading": "ホモせつごう",
+"en": "homozygous",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "ヘテロ接合",
+"reading": "ヘテロせつごう",
+"en": "heterozygous",
+"level": 2
+},
+{
+"subcategory": "genetics",
+"term_ja": "突然変異",
+"reading": "とつぜんへんい",
+"en": "mutation",
+"level": 2
+},
+{
+"subcategory": "evolution",
+"term_ja": "自然選択",
+"reading": "しぜんせんたく",
+"en": "natural selection",
+"level": 2
+},
+{
+"subcategory": "evolution",
+"term_ja": "生物多様性",
+"reading": "せいぶつたようせい",
+"en": "biodiversity",
+"level": 2
+},
+{
+"subcategory": "plants",
+"term_ja": "クロロフィル",
+"reading": "クロロフィル",
+"en": "chlorophyll",
+"level": 2
+},
+{
+"subcategory": "plants",
+"term_ja": "気孔",
+"reading": "きこう",
+"en": "stoma",
+"level": 2
+},
+{
+"subcategory": "plants",
+"term_ja": "道管",
+"reading": "どうかん",
+"en": "xylem",
+"level": 2
+},
+{
+"subcategory": "plants",
+"term_ja": "師管",
+"reading": "しかん",
+"en": "phloem",
+"level": 2
+},
+{
+"subcategory": "plants",
+"term_ja": "蒸散",
+"reading": "じょうさん",
+"en": "transpiration",
+"level": 2
+},
+{
+"subcategory": "ecology",
+"term_ja": "共生",
+"reading": "きょうせい",
+"en": "symbiosis",
+"level": 2
+},
+{
+"subcategory": "ecology",
+"term_ja": "捕食",
+"reading": "ほしょく",
+"en": "predation",
+"level": 2
+},
+{
+"subcategory": "ecology",
+"term_ja": "炭素循環",
+"reading": "たんそじゅんかん",
+"en": "carbon cycle",
+"level": 2
+},
+{
+"subcategory": "ecology",
+"term_ja": "窒素循環",
+"reading": "ちっそじゅんかん",
+"en": "nitrogen cycle",
+"level": 2
+},
+{
+"subcategory": "ecology",
+"term_ja": "環境収容力",
+"reading": "かんきょうしゅうようりょく",
+"en": "carrying capacity",
+"level": 2
+},
+{
+"subcategory": "physiology",
+"term_ja": "恒常性",
+"reading": "こうじょうせい",
+"en": "homeostasis",
+"level": 2
+},
+{
+"subcategory": "physiology",
+"term_ja": "ホルモン",
+"reading": "ホルモン",
+"en": "hormone",
+"level": 2
+},
+{
+"subcategory": "physiology",
+"term_ja": "ニューロン",
+"reading": "ニューロン",
+"en": "neuron",
+"level": 2
+},
+{
+"subcategory": "physiology",
+"term_ja": "シナプス",
+"reading": "シナプス",
+"en": "synapse",
+"level": 2
+},
+{
+"subcategory": "immunity",
+"term_ja": "免疫系",
+"reading": "めんえきけい",
+"en": "immune system",
+"level": 2
+},
+{
+"subcategory": "immunity",
+"term_ja": "病原体",
+"reading": "びょうげんたい",
+"en": "pathogen",
+"level": 2
+},
+{
+"subcategory": "immunity",
+"term_ja": "抗原",
+"reading": "こうげん",
+"en": "antigen",
+"level": 2
+},
+{
+"subcategory": "immunity",
+"term_ja": "抗体",
+"reading": "こうたい",
+"en": "antibody",
+"level": 2
+},
+{
+"subcategory": "immunity",
+"term_ja": "ワクチン",
+"reading": "ワクチン",
+"en": "vaccine",
+"level": 2
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "DNA複製",
+"reading": "ディーエヌエーふくせい",
+"en": "DNA replication",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "DNAポリメラーゼ",
+"reading": "ディーエヌエーポリメラーゼ",
+"en": "DNA polymerase",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "相補的な塩基対形成",
+"reading": "そうほてきなえんきついけいせい",
+"en": "complementary base pairing",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "転写",
+"reading": "てんしゃ",
+"en": "transcription",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "翻訳",
+"reading": "ほんやく",
+"en": "translation",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "伝令RNA",
+"reading": "でんれいアールエヌエー",
+"en": "messenger RNA",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "転移RNA",
+"reading": "てんいアールエヌエー",
+"en": "transfer RNA",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "コドン",
+"reading": "コドン",
+"en": "codon",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "遺伝子発現",
+"reading": "いでんしはつげん",
+"en": "gene expression",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "プロモーター",
+"reading": "プロモーター",
+"en": "promoter",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "転写因子",
+"reading": "てんしゃいんし",
+"en": "transcription factor",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "オペロン",
+"reading": "オペロン",
+"en": "operon",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "エピジェネティクス",
+"reading": "エピジェネティクス",
+"en": "epigenetics",
+"level": 3
+},
+{
+"subcategory": "molecular biology",
+"term_ja": "ゲノム",
+"reading": "ゲノム",
+"en": "genome",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "活性部位",
+"reading": "かっせいぶい",
+"en": "active site",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "活性化エネルギー",
+"reading": "かっせいかエネルギー",
+"en": "activation energy",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "競合阻害",
+"reading": "きょうごうそがい",
+"en": "competitive inhibition",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "解糖系",
+"reading": "かいとうけい",
+"en": "glycolysis",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "クエン酸回路",
+"reading": "クエンさんかいろ",
+"en": "citric acid cycle",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "電子伝達系",
+"reading": "でんしてんたつけい",
+"en": "electron transport chain",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "酸化的リン酸化",
+"reading": "さんかてきリンさんか",
+"en": "oxidative phosphorylation",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "ATP合成酵素",
+"reading": "エーティーピーごうせいこうそ",
+"en": "ATP synthase",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "カルビン回路",
+"reading": "カルビンかいろ",
+"en": "Calvin cycle",
+"level": 3
+},
+{
+"subcategory": "biochemistry",
+"term_ja": "明反応",
+"reading": "めいはんのう",
+"en": "light-dependent reactions",
+"level": 3
+},
+{
+"subcategory": "cell biology",
+"term_ja": "リン脂質二重層",
+"reading": "リンししつにじゅうそう",
+"en": "phospholipid bilayer",
+"level": 3
+},
+{
+"subcategory": "cell biology",
+"term_ja": "シグナル伝達",
+"reading": "シグナルでんたつ",
+"en": "signal transduction",
+"level": 3
+},
+{
+"subcategory": "cell biology",
+"term_ja": "受容体",
+"reading": "じゅようたい",
+"en": "receptor",
+"level": 3
+},
+{
+"subcategory": "cell biology",
+"term_ja": "アポトーシス",
+"reading": "アポトーシス",
+"en": "apoptosis",
+"level": 3
+},
+{
+"subcategory": "cell biology",
+"term_ja": "幹細胞",
+"reading": "かんさいぼう",
+"en": "stem cell",
+"level": 3
+},
+{
+"subcategory": "cell biology",
+"term_ja": "細胞分化",
+"reading": "さいぼうぶんか",
+"en": "cell differentiation",
+"level": 3
+},
+{
+"subcategory": "physiology",
+"term_ja": "膜電位",
+"reading": "まくでんい",
+"en": "membrane potential",
+"level": 3
+},
+{
+"subcategory": "physiology",
+"term_ja": "活動電位",
+"reading": "かつどうでんい",
+"en": "action potential",
+"level": 3
+},
+{
+"subcategory": "physiology",
+"term_ja": "負のフィードバック",
+"reading": "ふのフィードバック",
+"en": "negative feedback",
+"level": 3
+},
+{
+"subcategory": "genetics",
+"term_ja": "乗換え",
+"reading": "のりかえ",
+"en": "crossing over",
+"level": 3
+},
+{
+"subcategory": "genetics",
+"term_ja": "独立の法則",
+"reading": "どくりつのほうそく",
+"en": "independent assortment",
+"level": 3
+},
+{
+"subcategory": "evolution",
+"term_ja": "遺伝的浮動",
+"reading": "いでんてきふどう",
+"en": "genetic drift",
+"level": 3
+},
+{
+"subcategory": "evolution",
+"term_ja": "遺伝子流動",
+"reading": "いでんしりゅうどう",
+"en": "gene flow",
+"level": 3
+},
+{
+"subcategory": "evolution",
+"term_ja": "種分化",
+"reading": "しゅぶんか",
+"en": "speciation",
+"level": 3
+},
+{
+"subcategory": "evolution",
+"term_ja": "ハーディ・ワインベルグ平衡",
+"reading": "ハーディ・ワインベルグへいこう",
+"en": "Hardy-Weinberg equilibrium",
+"level": 3
+},
+{
+"subcategory": "evolution",
+"term_ja": "系統樹",
+"reading": "けいとうじゅ",
+"en": "phylogenetic tree",
+"level": 3
+},
+{
+"subcategory": "evolution",
+"term_ja": "相同構造",
+"reading": "そうどうこうぞう",
+"en": "homologous structure",
+"level": 3
+},
+{
+"subcategory": "evolution",
+"term_ja": "抗生物質耐性",
+"reading": "こうせいぶっしつたいせい",
+"en": "antibiotic resistance",
+"level": 3
+},
+{
+"subcategory": "ecology",
+"term_ja": "栄養段階",
+"reading": "えいようだんかい",
+"en": "trophic level",
+"level": 3
+},
+{
+"subcategory": "ecology",
+"term_ja": "遷移",
+"reading": "せんい",
+"en": "ecological succession",
+"level": 3
+},
+{
+"subcategory": "biotechnology",
+"term_ja": "組換えDNA",
+"reading": "くみかえディーエヌエー",
+"en": "recombinant DNA",
+"level": 3
+},
+{
+"subcategory": "biotechnology",
+"term_ja": "プラスミド",
+"reading": "プラスミド",
+"en": "plasmid",
+"level": 3
+},
+{
+"subcategory": "biotechnology",
+"term_ja": "制限酵素",
+"reading": "せいげんこうそ",
+"en": "restriction enzyme",
+"level": 3
+},
+{
+"subcategory": "biotechnology",
+"term_ja": "ポリメラーゼ連鎖反応",
+"reading": "ポリメラーゼれんさはんのう",
+"en": "polymerase chain reaction",
+"level": 3
+},
+{
+"subcategory": "biotechnology",
+"term_ja": "ゲル電気泳動",
+"reading": "ゲルでんきえいどう",
+"en": "gel electrophoresis",
+"level": 3
+},
+{
+"subcategory": "biotechnology",
+"term_ja": "ゲノム編集",
+"reading": "ゲノムへんしゅう",
+"en": "genome editing",
+"level": 3
+}
+]

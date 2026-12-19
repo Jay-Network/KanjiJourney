@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.32.2 — 2026-12-18
+
+- Word Decks: three more TutoringJay subjects, checked by jdialogs:0 from the subject agents' lists: Japanese language terms (129), Biology (150, with 顕性/潜性 for dominant/recessive) and 3D modeling (141; most 3D words stay in katakana in Japanese, so fewer kanji cards). The subject list is complete. Deck rows now key on term and English together (EigoJourney's English decks repeat some Japanese terms).
+
 ## 0.32.1 — 2026-12-18
 
 - App icon 旅路 (tabiji) from jworks:81's kit (Jay asked 18:19 for icons on every app, approved the set 20:50; dlg-4deb5478): apple-touch-icon (180), favicon (ico 16/32/48 and a 32 px png), web manifest (app/manifest.ts) with 192 and 512 icons and a 512 maskable one, display standalone, paper background. Replaces the default Next.js favicon; the site served no icon before.

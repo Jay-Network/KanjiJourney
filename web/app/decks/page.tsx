@@ -12,7 +12,7 @@ export default function DecksPage() {
         <Link href="/" aria-label="All activities" className="inline-flex min-h-11 min-w-11 items-center justify-center text-xl text-muted">⌂</Link>
       </div>
       <p className="mb-6 text-muted">Words of a subject, basic to advanced. Tap a kanji in a word to meet it.</p>
-      {GROUPS.map(g => <nav key={g.id} aria-labelledby={`g-${g.id}`} className="mb-8">
+      {GROUPS.filter(g => DECKS.some(d => d.group === g.id)).map(g => <nav key={g.id} aria-labelledby={`g-${g.id}`} className="mb-8">
         <h2 id={`g-${g.id}`} className="text-lg font-semibold">{g.name}</h2>
         <p className="mb-2 text-sm text-muted">{g.note}</p>
         <div className="border-t border-ink">

@@ -33,7 +33,7 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
       {sections(deck).map(s => <section key={s.name} className="mt-10" aria-labelledby={`s-${s.name}`}>
         <h2 id={`s-${s.name}`} className="border-b border-ink pb-2 text-lg font-semibold">{s.name}</h2>
         <ul>
-          {s.rows.map(r => <li key={r.term_ja} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
+          {s.rows.map(r => <li key={`${r.term_ja}|${r.en}`} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
             <div className="min-w-0">
               <p lang="ja" className="font-kanji text-2xl leading-snug">
                 {termParts(r.term_ja).map((p, i) => p.kanji && known.has(p.text) && APP !== "eigo"

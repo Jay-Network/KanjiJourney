@@ -1,0 +1,905 @@
+[
+{
+"subcategory": "writing system",
+"term_ja": "ひらがな",
+"reading": "ひらがな",
+"en": "hiragana",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "カタカナ",
+"reading": "カタカナ",
+"en": "katakana",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "漢字",
+"reading": "かんじ",
+"en": "kanji",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "ローマ字",
+"reading": "ローマじ",
+"en": "romaji",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "筆順",
+"reading": "ひつじゅん",
+"en": "stroke order",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "画数",
+"reading": "かくすう",
+"en": "stroke count",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "部首",
+"reading": "ぶしゅ",
+"en": "radical",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "音読み",
+"reading": "おんよみ",
+"en": "on'yomi",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "訓読み",
+"reading": "くんよみ",
+"en": "kun'yomi",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "ふりがな",
+"reading": "ふりがな",
+"en": "furigana",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "送り仮名",
+"reading": "おくりがな",
+"en": "okurigana",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "熟語",
+"reading": "じゅくご",
+"en": "kanji compound",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "長音",
+"reading": "ちょうおん",
+"en": "long vowel",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "促音",
+"reading": "そくおん",
+"en": "double consonant",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "濁点",
+"reading": "だくてん",
+"en": "voiced mark",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "半濁点",
+"reading": "はんだくてん",
+"en": "semi-voiced mark",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "句読点",
+"reading": "くとうてん",
+"en": "punctuation mark",
+"level": 1
+},
+{
+"subcategory": "writing system",
+"term_ja": "縦書き",
+"reading": "たてがき",
+"en": "vertical writing",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "横書き",
+"reading": "よこがき",
+"en": "horizontal writing",
+"level": 2
+},
+{
+"subcategory": "writing system",
+"term_ja": "常用漢字",
+"reading": "じょうようかんじ",
+"en": "commonly used kanji",
+"level": 3
+},
+{
+"subcategory": "writing system",
+"term_ja": "教育漢字",
+"reading": "きょういくかんじ",
+"en": "education kanji",
+"level": 3
+},
+{
+"subcategory": "writing system",
+"term_ja": "当て字",
+"reading": "あてじ",
+"en": "kanji used only for its sound",
+"level": 3
+},
+{
+"subcategory": "writing system",
+"term_ja": "熟字訓",
+"reading": "じゅくじくん",
+"en": "special reading of a compound",
+"level": 3
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "品詞",
+"reading": "ひんし",
+"en": "part of speech",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "名詞",
+"reading": "めいし",
+"en": "noun",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "代名詞",
+"reading": "だいめいし",
+"en": "pronoun",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "動詞",
+"reading": "どうし",
+"en": "verb",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "形容詞",
+"reading": "けいようし",
+"en": "adjective",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "イ形容詞",
+"reading": "イけいようし",
+"en": "i-adjective",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "ナ形容詞",
+"reading": "ナけいようし",
+"en": "na-adjective",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "副詞",
+"reading": "ふくし",
+"en": "adverb",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "助詞",
+"reading": "じょし",
+"en": "particle",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "接続詞",
+"reading": "せつぞくし",
+"en": "conjunction",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "感動詞",
+"reading": "かんどうし",
+"en": "interjection",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "助数詞",
+"reading": "じょすうし",
+"en": "counter",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "数詞",
+"reading": "すうし",
+"en": "numeral",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "指示詞",
+"reading": "しじし",
+"en": "demonstrative",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "疑問詞",
+"reading": "ぎもんし",
+"en": "question word",
+"level": 1
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "固有名詞",
+"reading": "こゆうめいし",
+"en": "proper noun",
+"level": 2
+},
+{
+"subcategory": "parts of speech",
+"term_ja": "助動詞",
+"reading": "じょどうし",
+"en": "auxiliary verb",
+"level": 3
+},
+{
+"subcategory": "verb forms",
+"term_ja": "辞書形",
+"reading": "じしょけい",
+"en": "dictionary form",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "ます形",
+"reading": "ますけい",
+"en": "masu form",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "て形",
+"reading": "てけい",
+"en": "te-form",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "た形",
+"reading": "たけい",
+"en": "past form",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "否定形",
+"reading": "ひていけい",
+"en": "negative form",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "普通形",
+"reading": "ふつうけい",
+"en": "plain form",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "丁寧形",
+"reading": "ていねいけい",
+"en": "polite form",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "語幹",
+"reading": "ごかん",
+"en": "verb stem",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "活用",
+"reading": "かつよう",
+"en": "conjugation",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "五段動詞",
+"reading": "ごだんどうし",
+"en": "group 1 verb",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "一段動詞",
+"reading": "いちだんどうし",
+"en": "group 2 verb",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "不規則動詞",
+"reading": "ふきそくどうし",
+"en": "irregular verb",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "現在形",
+"reading": "げんざいけい",
+"en": "present tense",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "過去形",
+"reading": "かこけい",
+"en": "past tense",
+"level": 1
+},
+{
+"subcategory": "verb forms",
+"term_ja": "可能形",
+"reading": "かのうけい",
+"en": "potential form",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "意向形",
+"reading": "いこうけい",
+"en": "volitional form",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "命令形",
+"reading": "めいれいけい",
+"en": "imperative form",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "仮定形",
+"reading": "かていけい",
+"en": "conditional form",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "進行形",
+"reading": "しんこうけい",
+"en": "progressive form",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "受身形",
+"reading": "うけみけい",
+"en": "passive form",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "使役形",
+"reading": "しえきけい",
+"en": "causative form",
+"level": 3
+},
+{
+"subcategory": "verb forms",
+"term_ja": "使役受身形",
+"reading": "しえきうけみけい",
+"en": "causative-passive form",
+"level": 3
+},
+{
+"subcategory": "verb forms",
+"term_ja": "他動詞",
+"reading": "たどうし",
+"en": "transitive verb",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "自動詞",
+"reading": "じどうし",
+"en": "intransitive verb",
+"level": 2
+},
+{
+"subcategory": "verb forms",
+"term_ja": "授受動詞",
+"reading": "じゅじゅどうし",
+"en": "giving and receiving verbs",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "文",
+"reading": "ぶん",
+"en": "sentence",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "主語",
+"reading": "しゅご",
+"en": "subject",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "述語",
+"reading": "じゅつご",
+"en": "predicate",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "目的語",
+"reading": "もくてきご",
+"en": "object",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "主題",
+"reading": "しゅだい",
+"en": "topic",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "提題助詞",
+"reading": "ていだいじょし",
+"en": "topic marker",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "主格助詞",
+"reading": "しゅかくじょし",
+"en": "subject marker",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "目的格助詞",
+"reading": "もくてきかくじょし",
+"en": "object marker",
+"level": 1
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "終助詞",
+"reading": "しゅうじょし",
+"en": "sentence-final particle",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "修飾語",
+"reading": "しゅうしょくご",
+"en": "modifier",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "語順",
+"reading": "ごじゅん",
+"en": "word order",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "文型",
+"reading": "ぶんけい",
+"en": "sentence pattern",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "連体修飾節",
+"reading": "れんたいしゅうしょくせつ",
+"en": "relative clause",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "従属節",
+"reading": "じゅうぞくせつ",
+"en": "subordinate clause",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "引用",
+"reading": "いんよう",
+"en": "quotation",
+"level": 2
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "名詞化",
+"reading": "めいしか",
+"en": "nominalization",
+"level": 3
+},
+{
+"subcategory": "sentence structure",
+"term_ja": "主語の省略",
+"reading": "しゅごのしょうりゃく",
+"en": "omitted subject",
+"level": 3
+},
+{
+"subcategory": "politeness",
+"term_ja": "丁寧語",
+"reading": "ていねいご",
+"en": "polite language",
+"level": 1
+},
+{
+"subcategory": "politeness",
+"term_ja": "ため口",
+"reading": "ためぐち",
+"en": "casual speech",
+"level": 1
+},
+{
+"subcategory": "politeness",
+"term_ja": "敬語",
+"reading": "けいご",
+"en": "honorific language",
+"level": 2
+},
+{
+"subcategory": "politeness",
+"term_ja": "尊敬語",
+"reading": "そんけいご",
+"en": "respectful language",
+"level": 3
+},
+{
+"subcategory": "politeness",
+"term_ja": "謙譲語",
+"reading": "けんじょうご",
+"en": "humble language",
+"level": 3
+},
+{
+"subcategory": "politeness",
+"term_ja": "改まった表現",
+"reading": "あらたまったひょうげん",
+"en": "formal register",
+"level": 2
+},
+{
+"subcategory": "politeness",
+"term_ja": "敬語の接頭辞",
+"reading": "けいごのせっとうじ",
+"en": "honorific prefix",
+"level": 2
+},
+{
+"subcategory": "politeness",
+"term_ja": "敬称",
+"reading": "けいしょう",
+"en": "honorific suffix",
+"level": 1
+},
+{
+"subcategory": "politeness",
+"term_ja": "定型句",
+"reading": "ていけいく",
+"en": "set phrase",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "語彙",
+"reading": "ごい",
+"en": "vocabulary",
+"level": 1
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "複合語",
+"reading": "ふくごうご",
+"en": "compound word",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "外来語",
+"reading": "がいらいご",
+"en": "loanword",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "漢語",
+"reading": "かんご",
+"en": "Sino-Japanese word",
+"level": 3
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "和語",
+"reading": "わご",
+"en": "native Japanese word",
+"level": 3
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "擬音語",
+"reading": "ぎおんご",
+"en": "onomatopoeia",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "擬態語",
+"reading": "ぎたいご",
+"en": "mimetic word",
+"level": 3
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "慣用句",
+"reading": "かんようく",
+"en": "idiom",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "諺",
+"reading": "ことわざ",
+"en": "proverb",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "四字熟語",
+"reading": "よじじゅくご",
+"en": "four-character idiom",
+"level": 3
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "類義語",
+"reading": "るいぎご",
+"en": "synonym",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "対義語",
+"reading": "たいぎご",
+"en": "antonym",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "同音異義語",
+"reading": "どうおんいぎご",
+"en": "homophone",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "方言",
+"reading": "ほうげん",
+"en": "dialect",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "標準語",
+"reading": "ひょうじゅんご",
+"en": "standard Japanese",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "俗語",
+"reading": "ぞくご",
+"en": "slang",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "接頭辞",
+"reading": "せっとうじ",
+"en": "prefix",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "接尾辞",
+"reading": "せつびじ",
+"en": "suffix",
+"level": 2
+},
+{
+"subcategory": "vocabulary",
+"term_ja": "略語",
+"reading": "りゃくご",
+"en": "abbreviation",
+"level": 2
+},
+{
+"subcategory": "sound system",
+"term_ja": "発音",
+"reading": "はつおん",
+"en": "pronunciation",
+"level": 1
+},
+{
+"subcategory": "sound system",
+"term_ja": "母音",
+"reading": "ぼいん",
+"en": "vowel",
+"level": 1
+},
+{
+"subcategory": "sound system",
+"term_ja": "子音",
+"reading": "しいん",
+"en": "consonant",
+"level": 1
+},
+{
+"subcategory": "sound system",
+"term_ja": "音節",
+"reading": "おんせつ",
+"en": "syllable",
+"level": 2
+},
+{
+"subcategory": "sound system",
+"term_ja": "拍",
+"reading": "はく",
+"en": "mora",
+"level": 3
+},
+{
+"subcategory": "sound system",
+"term_ja": "高低アクセント",
+"reading": "こうていアクセント",
+"en": "pitch accent",
+"level": 3
+},
+{
+"subcategory": "sound system",
+"term_ja": "イントネーション",
+"reading": "イントネーション",
+"en": "intonation",
+"level": 2
+},
+{
+"subcategory": "sound system",
+"term_ja": "母音の無声化",
+"reading": "ぼいんのむせいか",
+"en": "vowel devoicing",
+"level": 3
+},
+{
+"subcategory": "sound system",
+"term_ja": "連濁",
+"reading": "れんだく",
+"en": "sequential voicing",
+"level": 3
+},
+{
+"subcategory": "linguistics",
+"term_ja": "文法",
+"reading": "ぶんぽう",
+"en": "grammar",
+"level": 1
+},
+{
+"subcategory": "linguistics",
+"term_ja": "言語学",
+"reading": "げんごがく",
+"en": "linguistics",
+"level": 2
+},
+{
+"subcategory": "linguistics",
+"term_ja": "語源",
+"reading": "ごげん",
+"en": "etymology",
+"level": 3
+},
+{
+"subcategory": "linguistics",
+"term_ja": "形態素",
+"reading": "けいたいそ",
+"en": "morpheme",
+"level": 3
+},
+{
+"subcategory": "linguistics",
+"term_ja": "意味論",
+"reading": "いみろん",
+"en": "semantics",
+"level": 3
+},
+{
+"subcategory": "linguistics",
+"term_ja": "書き言葉",
+"reading": "かきことば",
+"en": "written language",
+"level": 2
+},
+{
+"subcategory": "linguistics",
+"term_ja": "話し言葉",
+"reading": "はなしことば",
+"en": "spoken language",
+"level": 2
+},
+{
+"subcategory": "linguistics",
+"term_ja": "古文",
+"reading": "こぶん",
+"en": "classical Japanese",
+"level": 3
+},
+{
+"subcategory": "linguistics",
+"term_ja": "歴史的仮名遣い",
+"reading": "れきしてきかなづかい",
+"en": "historical kana usage",
+"level": 3
+},
+{
+"subcategory": "linguistics",
+"term_ja": "万葉仮名",
+"reading": "まんようがな",
+"en": "man'yogana",
+"level": 3
+}
+]

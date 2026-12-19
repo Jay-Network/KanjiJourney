@@ -7,6 +7,7 @@ export const EIGO_TEXT = {
   tagline2: { ja: "毎日の習慣にしよう。", en: "Make it part of your day." },
   decks: { ja: "単語帳", en: "Word decks" },
   decks_note: { ja: "分野ごとの単語を、基礎から応用まで。", en: "Words of a subject, basic to advanced." },
+  english: { ja: "英単語", en: "English words" },
   subjects: { ja: "科目", en: "Subjects" },
   fields: { ja: "通訳の専門分野", en: "Interpreting fields" },
   practice: { ja: "10語を練習する", en: "Practice 10 words" },
