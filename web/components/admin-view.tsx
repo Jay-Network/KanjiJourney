@@ -6,6 +6,7 @@ import { BRAND } from "@/lib/app";
 import SignInPanel from "./sign-in-panel";
 import AgentChat from "./agent-chat";
 import StudentsAdmin from "./students-admin";
+import CommunityCard from "./community-card";
 import PracticeSetsAdmin from "./practice-sets-admin";
 import { TEST_ITEMS, TODOS } from "@/lib/admin-board";
 import { addResult, addTodo, listResults, listTodos, setTodoStatus, type DbResult, type DbTodo } from "@/lib/cloud";
@@ -77,6 +78,7 @@ export default function AdminView() {
         <button type="button" onClick={() => void signOut()} className="min-h-11 text-sm text-muted hover:text-ink">Sign out</button>
       </div>
 
+      <CommunityCard />
       <AgentChat />
       <StudentsAdmin />
       <PracticeSetsAdmin />

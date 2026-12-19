@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.37.0 — 2026-12-19
+
+- Owner page: a Community card at the top of /admin (tutoringjay:0's community plan, approved by Jay 12-18: "people signed in this week, battles between real players, friend links. Counts only from the hub, no tracker"). Last 7 days: people signed in on any of Jay's sites, battles between players and how many were word battles; all time: players, battles between players, friend links. One owner-only hub read, kanji_community_counts (013, jayhub:110, 12-19 04:18): plain counts, no names, test accounts never counted; anyone else gets nothing. components/community-card.tsx.
+
 ## 0.36.0 — 2026-12-19
 
 - Battle a friend on a word deck (tutoringjay:0 dlg-2e0966ed, so Jay and a student can battle each other on the Quantum deck in class; Jay 12-19 00:03: "Let words level up when battle is won"). Signed in, a deck's Practice card has Battle a friend: pick a friend, five words are drawn, and you wait for them. The friend sees "<name> wants a word battle: Quantum" on the Friends page and presses Word battle. The hub (012_kanji_word_battles.sql, applied by jayhub:110 12-19 02:56) matches the two on the same deck and keeps the battle as a real-player match (kanji_matches, kind 'word'). Turn by turn each is asked one of their own words: right knocks out one of the friend's words, wrong loses the word asked; the 90 s timeout, Leave and the rest work as in a live kanji battle. The winner's five words go up a level. Decks travel as row numbers only (no free text). lib/word-battle.ts (friendAnswer, readFriendState), app/decks/[id]/friend-battle.tsx, lib/rival-cloud.ts, components/friends.tsx.

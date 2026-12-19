@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.156 — 2026-12-19
+
+- Web 0.37.0 and EigoJourney 0.3.1: a Community card on Jay's admin page (sign-ins this week, battles between players, word battles, friend links), counted by the hub (013). Android and iPad unchanged.
+
 ## 1.4.155 — 2026-12-19
 
 - iPad and iPhone: Settings > Admin > Students opens the website's Students section (kanji.tutoringjay.com/admin), where Jay adds, edits and organizes students (Jay 12-16: "on the admin dashboard of all my websites and apps, I should be able to add new students, edit their info, and organize them"; via jworks:20 dlg-6ffcecbe). Shown only to the owner's own addresses (isAdmin). Same as Android 1.4.153's Students row. Web unchanged.

@@ -67,3 +67,8 @@ export const findFriendWords = async (deck: { set: string; w: number[] }, link: 
   first(await call<Found[]>("kanji_find_friend_words", { p_deck: deck, p_link: link }));
 export const stopFindingWords = () => run("kanji_stop_finding_words");
 export const wordBattleCalls = () => call<WordCall[]>("kanji_word_battle_calls");
+
+// The owner's Community card (013, jayhub:110): plain counts, answered only for the owner.
+export type CommunityCounts = { signed_in_7d: number; players: number; battles_7d: number; battles_total: number;
+  word_battles_7d: number; friend_links: number; as_of: string };
+export const communityCounts = async () => first(await call<CommunityCounts[]>("kanji_community_counts"));

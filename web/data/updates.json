@@ -1,4 +1,7 @@
 [
+  { "version": "0.37.0", "date": "2026-12-19", "items": [
+    "For Jay: a Community card on the admin page, with sign-ins, battles between players and friend links."
+  ] },
   { "version": "0.36.0", "date": "2026-12-19", "items": [
     "Battle a friend on any word deck: signed in, press Battle a friend on the deck. The winner's words go up a level."
   ] },
