@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.148 — 2026-12-19
+
+- Android: KanjiJourney is free for everyone (Jay 12-19 00:23, his answer "1" to "free for everyone, with no Premium?", asked by tutoringjay:0). Every mode is open: Writing, Vocabulary, Camera, all grades, unlimited questions (one wrapper, di/AllModesOpen.kt, that every premium check reads; admins still read Admin and the Settings "view as" choice still wins). The Subscription page now only says "Every mode is open.", and the sign-in screen no longer mentions Premium. Same as the iPad since 1.4.138.
+
 ## 1.4.147 — 2026-12-18
 
 - Android: the new app icon 旅路 (tabiji), from jworks:81's kit approved by Jay 12-18 20:50, as an adaptive icon (the kit's blue gradient behind white 旅路 sized to Android's safe circle, plus a themed monochrome layer). The old orange "+" icon is replaced.

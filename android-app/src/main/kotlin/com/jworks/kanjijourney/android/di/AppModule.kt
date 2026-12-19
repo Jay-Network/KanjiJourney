@@ -274,7 +274,8 @@ object AppModule {
     @Provides
     @Singleton
     fun provideUserSessionProvider(authRepository: AuthRepository): UserSessionProvider {
-        return UserSessionProviderImpl(authRepository)
+        // No purchases: every mode open for everyone (AllModesOpen).
+        return AllModesOpen(UserSessionProviderImpl(authRepository))
     }
 
     @Provides

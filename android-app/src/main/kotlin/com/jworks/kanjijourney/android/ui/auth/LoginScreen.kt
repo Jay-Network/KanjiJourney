@@ -152,7 +152,7 @@ fun LoginScreen(
 
                     Text(
                         text = if (uiState.isSignUpMode)
-                            "Sign up to sync progress and unlock premium"
+                            "Sign up to sync your progress"
                         else
                             "Sign in with your TutoringJay account",
                         style = MaterialTheme.typography.bodySmall,
@@ -293,7 +293,6 @@ fun LoginScreen(
                         color = StateColors.InfoBrand
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    MemberPerk("Premium app access included with tutoring")
                     MemberPerk("Personalized learning with a STEM tutor")
                     MemberPerk("Track progress across all subjects")
                     Spacer(modifier = Modifier.height(8.dp))
