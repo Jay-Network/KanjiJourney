@@ -42,8 +42,12 @@ shot 0-launcher-apps
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 20
 shot 1-first-screen; text_of 1-first-screen
 
-# 2. Home as a guest.
-tap_text "Try as Guest" || true; sleep 12
+# 2. Home as a guest: "Try as Guest" sits below the sign-in card, so scroll until it shows.
+for i in 1 2 3 4; do
+  tap_text "Try as Guest" && break
+  adb shell input swipe 540 1900 540 700 400; sleep 2
+done
+sleep 12
 shot 2-home; text_of 2-home
 
 # 3. Study.
