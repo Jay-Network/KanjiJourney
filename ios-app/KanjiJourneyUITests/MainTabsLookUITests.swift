@@ -61,5 +61,10 @@ final class MainTabsLookUITests: XCTestCase {
         capture("3-play")
         try tapTab(app, "Collect")
         capture("4-collect")
+
+        // The app icon on the home screen (the approved 旅路 icon, jworks:81 dlg-4deb5478).
+        XCUIDevice.shared.press(.home)
+        sleep(3)
+        capture("5-home-screen")
     }
 }

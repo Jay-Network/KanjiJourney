@@ -4,6 +4,11 @@ Log of agent decision/reasoning errors. BUGS = code broke, MISTAKES = agent chos
 
 ## Log
 
+### M-006: Edited the release text after the test run and committed without running the tests again (2026-12-18)
+
+- **What:** web 0.32.0's What's new line grew to 243 characters when two more batches of decks were added to it after `npm test` had passed; `tests/updates.test.mjs` caps a line at 200 for phones. jayhub:21's deploy ran the tests and refused the release (dlg-ec32994320e84e9889774b4f); live stayed 0.31.0 until eef16a3 split the line.
+- **Lesson:** the test run is the last step before a commit, after every edit, notes and version files included. A green run before an edit proves nothing about the file that ships.
+
 ### M-001: Used `bodyAsText()` instead of `body<String>()` (2026-05-19)
 **What:** In LeaderboardRepositoryImpl, used Ktor's `bodyAsText()` without checking how sibling files (DevChatRepositoryImpl, FeedbackRepositoryImpl) read Supabase function responses.
 **Why wrong:** `bodyAsText()` requires a different import chain that isn't available in the KMP commonMain context. The codebase pattern is `response.body<String>()` with `import io.ktor.client.call.body`.
