@@ -5,6 +5,7 @@ import SwiftUI
 /// Notifications, Appearance, Developer (dev chat), Admin (level override).
 struct SettingsView: View {
     @EnvironmentObject var container: AppContainer
+    @Environment(\.openURL) private var openURL
     @StateObject private var viewModel = SettingsViewModel()
     var onBack: () -> Void = {}
     var onDevChat: () -> Void = {}
@@ -71,6 +72,7 @@ struct SettingsView: View {
                 gameplaySection
                 notificationsSection
                 // appearanceSection: hidden while the app has one (light) theme; dark mode comes back as a second token set (docs/DESIGN.md).
+                adminSection
                 developerSection
                 aboutSection
                 resetButton
@@ -134,6 +136,20 @@ struct SettingsView: View {
     private var appearanceSection: some View {
         settingsSection(title: "Appearance", icon: "paintbrush") {
             clickableSetting("Theme", viewModel.theme.rawValue) { showThemeDialog = true }
+        }
+    }
+
+    /// Jay 12-16: "on the admin dashboard of all my websites and apps, I should be able to add new students, edit their
+    /// info, and organize them". The students live on the website's admin page (same hub, same list as Android 1.4.153's
+    /// Students row); only the owner's own addresses see this (isAdmin reads the signed-in email).
+    @ViewBuilder
+    private var adminSection: some View {
+        if container.userSessionProvider.isAdmin() {
+            settingsSection(title: "Admin", icon: "person.2") {
+                clickableSetting("Students", "Add, edit and organize students") {
+                    if let url = URL(string: "https://kanji.tutoringjay.com/admin") { openURL(url) }
+                }
+            }
         }
     }
 
