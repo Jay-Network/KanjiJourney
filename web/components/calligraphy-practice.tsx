@@ -2,24 +2,23 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { samplePath, strokePaths } from "@/lib/writing";
-import { ENDINGS, expectedEndings, gradeCalligraphy, type CalligraphyGrade, type InkPoint } from "@/lib/calligraphy";
+import { brushWidths, ENDINGS, expectedEndings, gradeCalligraphy, type CalligraphyGrade, type EndingRead, type InkPoint } from "@/lib/calligraphy";
 import type { AlbumKanji } from "@/lib/collection";
 import styles from "./writing-practice.module.css";
 
 type Live = { pointer: number; start: number; points: InkPoint[] };
 
-// Brush width: with a pen it follows pressure; with a finger or mouse it follows speed (slow = wide), like a brush.
-function widths(points: InkPoint[]): number[] {
-  return points.map((p, i) => {
-    if (p.p > 0) return 1.2 + p.p * 5.2;
-    const q = points[Math.max(0, i - 2)], dt = Math.max(1, p.t - q.t);
-    const speed = Math.hypot(p.x - q.x, p.y - q.y) / dt; // board units per ms
-    return Math.max(1.4, Math.min(5.5, 5.5 - speed * 9));
-  });
+// Brush width is the iPad's FudeBrushEngine (lib/calligraphy brushWidths): a pen follows its pressure on the iPad's
+// power curve; a finger or mouse follows its speed (slow = pressed = wide), as the iPad does for a finger.
+// The result row's data-read: what the reader saw, and which reader (a pen goes to the iPad port, a finger or mouse to
+// the website's own reader).
+function readLine(read: EndingRead): string {
+  const scores = read.scores ? ` c=${read.confidence?.toFixed(2)} tome=${read.scores.tome.toFixed(2)} hane=${read.scores.hane.toFixed(2)} harai=${read.scores.harai.toFixed(2)}` : "";
+  return `${read.ending ?? "unknown"}${scores} turn=${read.turn.toFixed(0)} end=${read.endSpeed.toFixed(2)} taper=${read.taper?.toFixed(2) ?? "-"} reader=${read.reader}`;
 }
 
 function Brush({ points, className }: { points: InkPoint[]; className: string }) {
-  const w = widths(points);
+  const w = brushWidths(points);
   return <g className={className}>
     {points.slice(1).map((p, i) => <line key={i} x1={points[i].x} y1={points[i].y} x2={p.x} y2={p.y}
       strokeWidth={(w[i] + w[i + 1]) / 2} strokeLinecap="round" />)}
@@ -90,7 +89,11 @@ export default function CalligraphyPractice({ kanji, onComplete, onClose }: {
   function finish(event: PointerEvent<SVGSVGElement>) {
     const g = live.current;
     if (!g || g.pointer !== event.pointerId) return;
-    const drawn = [...g.points, at(event.currentTarget, event, g.start)];
+    const lift = at(event.currentTarget, event, g.start), last = g.points[g.points.length - 1];
+    // A pen's pointerup reports pressure 0 (no contact), which at() floors to 0.05: keep the last measured pressure,
+    // or every pen stroke would end in a fake taper for the iPad's はらい check. Finger and mouse points are unchanged.
+    if (event.pointerType === "pen" && !(event.pressure > 0) && last) lift.p = last.p;
+    const drawn = [...g.points, lift];
     live.current = null;
     try { event.currentTarget.releasePointerCapture(event.pointerId); } catch { /* already released */ }
     setStrokes(previous => [...previous, drawn]);
@@ -133,10 +136,10 @@ export default function CalligraphyPractice({ kanji, onComplete, onClose }: {
         {grade.strokes.map(s => {
           const want = s.expected.map(e => ENDINGS[e].jp).join(" / ");
           return <li key={s.index} className={s.right ? styles.endingRight : styles.endingWrong}
-            data-read={s.read ? `${s.read.ending} turn=${s.read.turn.toFixed(0)} end=${s.read.endSpeed.toFixed(2)} taper=${s.read.taper?.toFixed(2) ?? "-"}` : "unmatched"}>
+            data-read={s.read ? readLine(s.read) : "unmatched"}>
             <span className={styles.endingNo}>{s.index + 1}</span>
             <span lang="ja">{want}</span>
-            <span>{!s.matched ? "stroke shape or order not matched" : s.right ? "✓" : `you made ${ENDINGS[s.drawn!].jp} (${ENDINGS[s.drawn!].en})`}</span>
+            <span>{!s.matched ? "stroke shape or order not matched" : s.right ? "✓" : s.drawn ? `you made ${ENDINGS[s.drawn].jp} (${ENDINGS[s.drawn].en})` : "the ending was not clear"}</span>
           </li>;
         })}
       </ol>
@@ -154,7 +157,7 @@ export default function CalligraphyPractice({ kanji, onComplete, onClose }: {
     <details className={styles.credit}>
       <summary className="info-toggle" aria-label="About brush practice">i</summary>
       <p>Brush opens when a kanji reaches level 2. Each stroke is checked in this browser: its shape and order, then how it ends. Every right ending earns 5 points; all endings right earns 20 more.</p>
-      <p>A stop slows down and stays pressed; a flick turns sharply at the very end; a sweep keeps moving and lightens as it lifts. With a pen, pressure counts too.</p>
+      <p>A stop slows down and stays pressed; a flick turns sharply at the very end; a sweep keeps moving and lightens as it lifts. The ink is the brush from the KanjiJourney iPad app. With a pen, endings are read as the iPad app reads them, pressure included.</p>
       <p>The guide is the kanji in Yuji Syuku, a brush calligraphy typeface: © 2021 The Yuji Project Authors, <a href="/fonts/YujiSyuku-OFL.txt">SIL Open Font License 1.1</a>.</p>
       <p>Stroke paths and stroke types: <a href="https://kanjivg.tagaini.net/">KanjiVG</a>, © 2009–2026 Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
     </details>

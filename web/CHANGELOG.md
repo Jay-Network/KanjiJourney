@@ -1,5 +1,9 @@
 # KanjiJourney Web changelog
 
+## 0.38.0 — 2026-12-19
+
+- Brush uses the iPad app's calligraphy (Jay 12-18 18:58: "can't we use the actual calligraphy mode we developed for iPad mode?"). The ink follows the iPad brush's width model (BrushEngine.swift: pressure curve for a pen, speed for a finger, the brush's soft edge), so sweeps taper to a fine tip. A pen stroke's ending (とめ, はね, はらい) is read by a line-for-line port of the iPad's StrokeEndingDetector (velocity, direction and pressure profile, the same thresholds; 1 board unit = 7.34 pt of the iPad canvas). A finger or mouse stroke keeps the website's own reader, unchanged, because the iPad's is built on pressure and read finger sweeps as stops in our check. Not ported: Pencil tilt, dry-brush texture. lib/calligraphy.ts (ipadEnding, fingerEnding, brushWidths), tests/stroke-ending.test.mjs.
+
 ## 0.37.0 — 2026-12-19
 
 - Owner page: a Community card at the top of /admin (tutoringjay:0's community plan, approved by Jay 12-18: "people signed in this week, battles between real players, friend links. Counts only from the hub, no tracker"). Last 7 days: people signed in on any of Jay's sites, battles between players and how many were word battles; all time: players, battles between players, friend links. One owner-only hub read, kanji_community_counts (013, jayhub:110, 12-19 04:18): plain counts, no names, test accounts never counted; anyone else gets nothing. components/community-card.tsx.

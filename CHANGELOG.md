@@ -1,5 +1,9 @@
 # KanjiJourney Changelog
 
+## 1.4.157 — 2026-12-19
+
+- Web 0.38.0: Brush draws with the iPad app's brush ink, and reads pen endings with the iPad's StrokeEndingDetector (finger and mouse keep the website's reader). EigoJourney 0.3.2 same build. Android and iPad unchanged.
+
 ## 1.4.156 — 2026-12-19
 
 - Web 0.37.0 and EigoJourney 0.3.1: a Community card on Jay's admin page (sign-ins this week, battles between players, word battles, friend links), counted by the hub (013). Android and iPad unchanged.

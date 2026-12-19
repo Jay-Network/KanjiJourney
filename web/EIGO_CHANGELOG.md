@@ -2,6 +2,10 @@
 
 EigoJourney (eigo.tutoringjay.com): English words for Japanese speakers, built from the KanjiJourney web engine with NEXT_PUBLIC_APP=eigo and VERSION_FILE=EIGO_VERSION (one codebase, jworks:47; the Android app and its word lists are jworks:45's).
 
+## 0.3.2 — 2026-12-19
+
+- Same build as KanjiJourney 0.38.0 (Brush changes; EigoJourney does not show Brush).
+
 ## 0.3.1 — 2026-12-19
 
 - /admin: the same Community card as KanjiJourney 0.37.0 (owner only).
