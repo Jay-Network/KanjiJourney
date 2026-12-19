@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "./auth-provider";
+import { BRAND } from "@/lib/app";
 import SignInPanel from "./sign-in-panel";
 import AgentChat from "./agent-chat";
 import StudentsAdmin from "./students-admin";
@@ -72,7 +73,7 @@ export default function AdminView() {
   return <main className="flex-1 bg-paper text-ink">
     <div className="mx-auto max-w-2xl px-4 py-8">
       <div className="flex items-baseline justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">KanjiJourney admin</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{BRAND.first}{BRAND.second} admin</h1>
         <button type="button" onClick={() => void signOut()} className="min-h-11 text-sm text-muted hover:text-ink">Sign out</button>
       </div>
 

@@ -1,17 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAuth } from "./auth-provider";
 import { signInConfigured } from "@/lib/auth";
 import { APP, BRAND } from "@/lib/app";
 
+const LAST_ACCOUNT = "kanjijourney-header-account";
+const noSubscribe = () => () => {};
+function readLast(): string | null {
+  try { return localStorage.getItem(LAST_ACCOUNT); } catch { return null; }
+}
+function parseLast(raw: string | null): { href: string; label: string } | null {
+  try {
+    const v = JSON.parse(raw ?? "null") as { href?: unknown; label?: unknown } | null;
+    return v && (v.href === "/admin" || v.href === "/sign-in") && ["Admin", "Account", "Sign in"].includes(String(v.label))
+      ? { href: v.href, label: String(v.label) } : null;
+  } catch { return null; }
+}
+
 function AccountLink() {
   const { user, owner, loading } = useAuth();
-  if (loading || !signInConfigured()) return null;
+  // While sign-in is still being checked, show what this browser showed last time, so "Admin" does not vanish for a
+  // moment on every reload (jayhub:31, 12-18). It is only a label; the real answer replaces it a moment later.
+  const raw = useSyncExternalStore(noSubscribe, readLast, () => null);
+  const last = useMemo(() => parseLast(raw), [raw]);
   const href = owner ? "/admin" : "/sign-in";
   const label = owner ? "Admin" : user ? "Account" : "Sign in";
-  return <Link href={href} className="inline-flex min-h-11 items-center px-1 text-sm text-muted hover:text-ink">{label}</Link>;
+  useEffect(() => {
+    if (!loading) try { localStorage.setItem(LAST_ACCOUNT, JSON.stringify({ href, label })); } catch { /* fine */ }
+  }, [loading, href, label]);
+  if (!signInConfigured()) return null;
+  const shown = loading ? last : { href, label };
+  if (!shown) return null;
+  return <Link href={shown.href} className="inline-flex min-h-11 items-center px-1 text-sm text-muted hover:text-ink">{shown.label}</Link>;
 }
 
 export default function SiteHeader({ version }: { version: string }) {

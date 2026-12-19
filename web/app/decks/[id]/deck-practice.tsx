@@ -11,6 +11,12 @@ const ROUND = 10;
 
 type Round = { queue: DeckRow[]; done: number; total: number; shown: boolean };
 
+/** EigoJourney: the Japanese label over the English one, so a two-language button never wraps mid-phrase. */
+function Stacked({ k, en, eigo }: { k: keyof typeof EIGO_TEXT; en: string; eigo: boolean }) {
+  if (!eigo || !EIGO_TEXT[k].ja) return <>{en}</>;
+  return <span className="flex flex-col items-center leading-tight"><span lang="ja">{EIGO_TEXT[k].ja}</span><span className="text-xs opacity-80">{EIGO_TEXT[k].en}</span></span>;
+}
+
 /** Practice cards for a deck, either way round: the Japanese word first (a tap shows its reading and meaning) or the
  *  English first (a tap shows the Japanese and its reading). "Again" brings a card back at the end. */
 export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: string; rows: DeckRow[]; eigo?: boolean }) {
@@ -36,7 +42,7 @@ export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: s
   const card = round?.queue[0];
   return <section aria-label="Practice" className="mt-6 border border-line bg-card p-5">
     {battle && <DeckBattle deckId={deckId} rows={rows.filter(r => !level || r.level === level)} all={rows}
-      japaneseFirst={japaneseFirst} onDone={() => setBattle(false)} />}
+      japaneseFirst={japaneseFirst} eigo={eigo} onDone={() => setBattle(false)} />}
     {!round && !battle && <>
       <h2 className="font-semibold">Practice</h2>
       {/* Two closed dropdowns in one row, not two rows of buttons (Jay 12-19 00:28: "Don't clutter the UI"). */}
@@ -58,7 +64,7 @@ export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: s
       </button>
       {/* Words level up when a battle is won (Jay 12-19 00:03). */}
       <button type="button" onClick={() => setBattle(true)} disabled={rows.filter(r => !level || r.level === level).length < 2}
-        className="mt-2 w-full rounded-sm border border-ink px-4 font-semibold">Word battle</button>
+        className="mt-2 w-full rounded-sm border border-ink px-4 font-semibold"><Stacked k="battle" en="Word battle" eigo={eigo} /></button>
     </>}
     {round && card && <>
       <p className="text-xs text-muted">{round.done} of {round.total}</p>
@@ -72,8 +78,8 @@ export default function DeckPractice({ deckId, rows, eigo = false }: { deckId: s
               ? <><p lang="ja" className="text-lg text-muted">{card.reading}</p><p className="mt-1 text-lg">{card.en}</p></>
               : <><p lang="ja" className="font-kanji text-3xl">{card.term_ja}</p><p lang="ja" className="mt-1 text-lg text-muted">{card.reading}</p></>}
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => answer(true)} className="rounded-sm border border-line px-4">{say("again", "Again")}</button>
-              <button type="button" onClick={() => answer(false)} className="rounded-sm bg-accent px-4 font-semibold text-card">{say("got_it", "Got it")}</button>
+              <button type="button" onClick={() => answer(true)} className="rounded-sm border border-line px-4"><Stacked k="again" en="Again" eigo={eigo} /></button>
+              <button type="button" onClick={() => answer(false)} className="rounded-sm bg-accent px-4 font-semibold text-card"><Stacked k="got_it" en="Got it" eigo={eigo} /></button>
             </div>
           </div>
         : <button type="button" onClick={() => setRound({ ...round, shown: true })} className="mt-6 w-full rounded-sm border border-ink px-4">{japaneseFirst ? (eigo ? say("show", "Show the English") : "Show reading and meaning") : "Show the Japanese"}</button>}

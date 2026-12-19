@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth";
+import { BRAND } from "@/lib/app";
 
 // Jay 12-14 01:19: "I need agents whom I can talk to inside the app". The panel talks only to this site's
 // /api/admin/agent-chat, which checks the owner on the server and forwards to the private chat service.
@@ -123,7 +124,7 @@ export default function AgentChat() {
 
   return <section id="agent-chat" className="mt-6 border border-line bg-card p-4" aria-labelledby="agent-chat-heading">
     <div className="flex items-baseline justify-between gap-3">
-      <h2 id="agent-chat-heading" className="text-lg font-semibold">Talk with the KanjiJourney team</h2>
+      <h2 id="agent-chat-heading" className="text-lg font-semibold">Talk with the {BRAND.first}{BRAND.second} team</h2>
       {unread > 0 && <span className="rounded-sm bg-accent px-2 text-xs font-semibold text-paper">{unread} new</span>}
     </div>
 

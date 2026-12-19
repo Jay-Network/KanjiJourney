@@ -1,5 +1,10 @@
 # KanjiJourney Web changelog
 
+## 0.35.1 — 2026-12-19
+
+- Header: while sign-in is being checked after a reload, the account link shows what it showed last time on this browser (Admin for Jay) instead of vanishing for a moment (jayhub:31's 12-18 check); the real answer replaces it.
+- The admin page and its team chat name the app they are on (EigoJourney said KanjiJourney).
+
 ## 0.35.0 — 2026-12-19
 
 - Words level up when a battle is won (Jay 12-19 00:03: "Let words level up when battle is won"). Word battle on every word deck: five words from the deck (Other words draws again) against five rival words from the same deck. Each turn asks one of your words, Japanese first or English first as chosen, with four answers: the right one knocks out a rival word, a wrong one loses yours and shows the right answer. Win, and every word in your deck goes up one level (words start at level 1, top level 10): the result shows Lv 1 → Lv 2 for each, and the deck list shows Lv beside every word that has won. Levels are kept in this browser for now (lib/word-battle.ts, app/decks/[id]/deck-battle.tsx, tests/word-battle.test.mjs).

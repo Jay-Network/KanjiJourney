@@ -2,6 +2,12 @@
 
 EigoJourney (eigo.tutoringjay.com): English words for Japanese speakers, built from the KanjiJourney web engine with NEXT_PUBLIC_APP=eigo and VERSION_FILE=EIGO_VERSION (one codebase, jworks:47; the Android app and its word lists are jworks:45's).
 
+## 0.2.1 — 2026-12-19
+
+- Word battle in Japanese with the English under it, from JDialogs (jdialogs:0, dlg-ad4765d3): 単語バトル, はじめる, 意味を選ぼう, あなたの勝ち！ and the rest.
+- Practice: もう一度 / 覚えた sit over Again / Got it, so neither button wraps mid-phrase at 390 px (jayhub:31's 12-18 check).
+- /admin says EigoJourney admin; the header's Admin link no longer vanishes for a moment on reload.
+
 ## 0.2.0 — 2026-12-19
 
 - Words level up when a battle is won (Jay 12-19 00:03: "Let words level up when battle is won"): the same word battle on every deck, English A1 and A2 too. Its labels are in English for now; their Japanese comes from JDialogs.
